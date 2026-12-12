@@ -1,0 +1,68 @@
+// 週のふりかえり：先週5日・今週3日学習して、分析の「今週のふりかえり」の数字と、新しい週の最初だけ出る「先週のふりかえり」を確かめる
+const {chromium,devices}=require('playwright');
+const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone SE'],deviceScaleFactor:1,timezoneId:'Asia/Tokyo'});
+await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.clock.install({time:new Date('2026-12-09T08:00:00+09:00')});   // 水曜
+const U='http://localhost:'+(process.env.PMP_PORT||8766)+'/';const SHOTS=process.env.PMP_SHOTS;
+const open=async()=>{await p.goto(U);await p.clock.runFor(1500);await p.waitForSelector('text=今日の学習');};
+const play=async(stop,max=400)=>{for(let i=0;i<max;i++){
+  if(await p.locator('text='+stop).count()) return i;
+  if(await p.locator('.opt').count()){await p.locator('.opt').first().click();await p.locator('.conf button').nth(2).click();await p.clock.runFor(500);
+     if(await p.locator('#bar button:has-text("次へ")').count()) await p.locator('#bar button:has-text("次へ")').click(); else await p.locator('.grades button').nth(1).click();}
+  else {await p.locator('.conf button').nth(2).click();await p.clock.runFor(500);await p.locator('.grades button').nth(2).click();}
+  await p.clock.runFor(60000);} return max;};
+const full=async()=>{await p.click('text=学習を始める');const n=await play('今日の画面に戻る');await p.click('text=今日の画面に戻る');return n;};
+const mini=async()=>{await p.click('text=まず5問だけ');const n=await play('今日はここまで');await p.click('text=今日はここまで');return n;};
+const nextDay=async()=>{await p.clock.runFor(24*3600e3);await open();};
+const card=()=>p.locator('#last-week').count();
+const settings=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('pmpv1:settings')||'{}'));
+const overflow=sel=>p.evaluate(s=>{const W=innerWidth;const bad=[];const el=document.querySelector(s);if(!el)return['なし'];
+  for(const x of [el,...el.querySelectorAll('*')]){const r=x.getBoundingClientRect();if(r.right>W+0.5||r.left<-0.5)bad.push((x.className||x.tagName)+':'+(x.textContent||'').slice(0,16));}
+  if(document.documentElement.scrollWidth>W)bad.push('scrollWidth '+document.documentElement.scrollWidth);return bad;},sel);
+const cells=async()=>(await p.locator('#week-review tbody tr').allInnerTexts()).map(t=>t.split(/\t|\n/).map(x=>x.trim()).filter(Boolean));
+const num=s=>s==='–'?null:Number(String(s).replace(/[^\d]/g,''));
+
+await open();
+ok(await card()===0,'初めて開いた日に先週のふりかえりが出た');
+// 先週：水〜日の5日（12/9〜12/13）
+let last=0;
+for(let d=0;d<5;d++){ if(d)await nextDay(); last+=d%2?await mini():await full(); ok(await card()===0,`先週の${d+1}日目に先週のふりかえりが出た`); }
+console.log('last week answers',last);
+// 月曜：新しい週の最初
+await nextDay();
+ok(await card()===1,'新しい週の最初に先週のふりかえりが出ない');
+const lw=await p.locator('#last-week').innerText();console.log('card:',lw.replace(/\n/g,' / '));
+ok(lw.includes('5\n学習した日'),'先週の学習した日が5でない');
+ok(lw.includes(String(last)),'先週の回答数が合わない');
+ok(!(await overflow('#last-week')).length,'先週のふりかえりがはみ出す: '+(await overflow('#last-week')).join(','));
+if(SHOTS){await p.evaluate(()=>document.getElementById('last-week').scrollIntoView({block:'center'}));await p.screenshot({path:SHOTS+'/weekly_home.png'});}
+await open(); ok(await card()===1,'閉じる前に開き直すと消えた');
+await p.click('#last-week >> text=閉じる'); ok(await card()===0,'閉じても消えない');
+ok((await settings()).weekSeen==='2026-12-14','weekSeen が記録されていない: '+(await settings()).weekSeen);
+const st=await settings();ok(Array.isArray(st.fullDays)&&st.fullDays.length>=3&&st.startDay==='2026-12-09','既存の設定の値が変わった: '+JSON.stringify(st));
+await open(); ok(await card()===0,'閉じたのに開き直すとまた出た');
+// 今週：月・火・（水は休み）・木
+let cur=0; cur+=await mini(); ok(await card()===0,'閉じたあと学習後に再び出た');
+await nextDay(); cur+=await mini(); await nextDay(); await nextDay(); cur+=await full();
+console.log('this week answers',cur);
+await p.click('#tab-stats'); await p.waitForSelector('#week-review');
+const rows=await cells();console.log('stats:',JSON.stringify(rows));
+const note=await p.locator('#week-review .wk-note').innerText();console.log('note:',note);
+const R=Object.fromEntries(rows.map(r=>[r[0],[num(r[1]),num(r[2])]]));
+ok(R['学習した日']&&R['学習した日'][0]===5&&R['学習した日'][1]===3,'学習した日が 先週5・今週3 でない');
+ok(R['回答数']&&R['回答数'][0]===last&&R['回答数'][1]===cur,'回答数が実際と合わない');
+ok(R['新しく始めた用語']&&R['新しく始めた用語'][0]>0&&R['新しく始めた用語'][0]<=last&&R['新しく始めた用語'][1]<=cur,'新しく始めた用語の数がおかしい');
+ok(R['復習の正答率']&&R['復習の正答率'].every(x=>x===null||(x>=0&&x<=100))&&R['復習の正答率'][1]!==null,'復習の正答率がおかしい');
+ok(/先週は5日。今週はあと3日あります/.test(note),'ひとことが想定と違う: '+note);
+ok(!(await overflow('#week-review')).length,'今週のふりかえりがはみ出す: '+(await overflow('#week-review')).join(','));
+if(SHOTS){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:SHOTS+'/weekly_stats.png'});}
+// 次の月曜：また1回だけ出て、「分析で詳しく見る」で分析へ
+await p.click('#tab-home'); await p.clock.runFor(4*24*3600e3); await open();
+ok(await card()===1,'次の週の最初に先週のふりかえりが出ない');
+await p.click('#last-week >> text=分析で詳しく見る'); await p.waitForSelector('#week-review');
+ok((await settings()).weekSeen==='2026-12-21','分析へ進んだのに weekSeen が記録されない');
+await p.click('#tab-home'); ok(await card()===0,'分析から戻るとまた出た');
+ok(errs.length===0,'画面のエラー: '+errs.join(' | '));
+console.log(fails.length?'WEEKLY NG\n- '+fails.join('\n- '):'WEEKLY OK');await b.close();process.exit(fails.length?1:0)})();
