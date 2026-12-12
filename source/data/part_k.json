@@ -1,0 +1,2277 @@
+[
+ {
+  "id": "organizational_strategy",
+  "ja": "組織戦略",
+  "en": "Organizational Strategy",
+  "abbr": "",
+  "aliases": [
+   "企業戦略",
+   "事業戦略"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "組織がミッションとビジョンを実現するために、中長期で何に資源を投じ、どう競争するかを示す方針。ポートフォリオやプロジェクトを選ぶ拠り所になる。",
+  "formula": "",
+  "point": "プロジェクトは戦略を実行する手段。戦略が変われば優先度や継続可否を見直す。",
+  "examples": [
+   "「3年で海外売上比率を5割に」という方針に沿って案件を選ぶ",
+   "方針転換を受けて実行中の案件の優先度を見直す"
+  ],
+  "situation": "経営陣が今後5年で国内中心から海外市場へ軸足を移すと決め、どの事業に投資し、どの事業を縮小するかの方針を全社に示した。各部門はこれを受けて案件の優先度を見直した。",
+  "confusable": [
+   "strategic_alignment",
+   "portfolio_management",
+   "mission_vision"
+  ]
+ },
+ {
+  "id": "strategic_alignment",
+  "ja": "戦略との整合",
+  "en": "Strategic Alignment",
+  "abbr": "",
+  "aliases": [
+   "戦略的整合性",
+   "戦略整合"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "状況判断型",
+  "tier": 1,
+  "definition": "プロジェクトの目的や成果が組織の戦略目標に結びついている状態。また、それを立ち上げ時から継続的に確かめること。",
+  "formula": "",
+  "point": "戦略から外れた案件に気づいたら、PMはスポンサーに提起し継続可否の判断を仰ぐ。",
+  "examples": [
+   "四半期ごとに案件の目的が経営目標に沿うかを確認する",
+   "中期計画の変更後、スポンサーと案件の目的を見直す"
+  ],
+  "situation": "実行中の案件の目標が、会社が先月発表した新しい中期方針と食い違っていることにPMが気づいた。PMはスポンサーと協議し、目的を方針に沿って再設定するか、継続をやめるかを判断してもらった。",
+  "confusable": [
+   "organizational_strategy",
+   "business_value",
+   "project_selection"
+  ]
+ },
+ {
+  "id": "business_value",
+  "ja": "ビジネス価値",
+  "en": "Business Value",
+  "abbr": "",
+  "aliases": [
+   "事業価値"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "取り組みによって組織や利害関係者が得る正味の便益。売上や利益などの有形のものと、ブランドや信頼などの無形のものを含む。",
+  "formula": "",
+  "point": "成果物を作ること自体ではなく、価値を生むことが目的。アジャイルでは価値の高い順に提供する。",
+  "examples": [
+   "問い合わせ対応時間の短縮で顧客の継続率が上がる",
+   "新機能を早く出して市場シェアを獲得する"
+  ],
+  "situation": "経営会議で、システム刷新が完了したかどうかではなく、それによって顧客の継続率や社員の生産性がどれだけ高まり、会社にとって正味でどんな得があったのかを問われた。",
+  "confusable": [
+   "benefits_realization",
+   "tangible_intangible_benefits",
+   "value_delivery_system"
+  ]
+ },
+ {
+  "id": "benefits_realization",
+  "ja": "ベネフィット実現",
+  "en": "Benefits Realization",
+  "abbr": "",
+  "aliases": [
+   "便益実現",
+   "ベネフィットの実現"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "成果物が運用で使われ、計画した便益が実際に生まれて定着するまでを管理すること。便益の多くはプロジェクト終了後に現れる。",
+  "formula": "",
+  "point": "便益は引き渡し後に実現することが多い。測定と定着の責任を誰が持つかが鍵。",
+  "examples": [
+   "導入半年後に処理件数の増加を測り、計画値と比べる",
+   "新しい業務手順が定着するよう利用部門が追跡を続ける"
+  ],
+  "situation": "新しい受注システムを引き渡して3か月後、計画段階で見込んだ処理時間の短縮が実際に達成されているかを測定し、効果が出ていない部門には使い方の定着を支援した。",
+  "confusable": [
+   "benefits_plan",
+   "benefit_owner",
+   "business_value"
+  ]
+ },
+ {
+  "id": "benefit_owner",
+  "ja": "ベネフィット・オーナー",
+  "en": "Benefit Owner",
+  "abbr": "",
+  "aliases": [
+   "便益オーナー",
+   "ベネフィット責任者"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "関係型",
+  "tier": 2,
+  "definition": "特定の便益が実現されるまで、その測定と達成に責任を持つ人。成果を使う事業部門の管理者が担うことが多く、責任はプロジェクト終了後も続く。",
+  "formula": "",
+  "point": "PMではなく、成果を使う事業側が便益の実現に責任を持つのが一般的。",
+  "examples": [
+   "新CRMによる成約率向上の達成責任を営業部長が負う",
+   "物流部長が配送コスト削減の効果を四半期ごとに報告する"
+  ],
+  "situation": "プロジェクトが解散した後も、新システムで見込んだ在庫削減が達成されるまで、物流部門の部長が効果の測定と経営層への報告を担うことが計画書に明記された。",
+  "confusable": [
+   "sponsor",
+   "benefits_realization",
+   "product_owner"
+  ]
+ },
+ {
+  "id": "needs_assessment",
+  "ja": "ニーズ評価",
+  "en": "Needs Assessment",
+  "abbr": "",
+  "aliases": [
+   "ニーズ・アセスメント"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "事業上の問題や機会を分析し、現状と望ましい状態の差や根本の必要性を明らかにする活動。ビジネスケースの作成や立ち上げの前に行う。",
+  "formula": "",
+  "point": "ビジネスケースの前段。解決策を決める前に本当の必要性を確かめる。",
+  "examples": [
+   "顧客離れの原因を調べ、取り組むべき課題を特定する",
+   "規制変更への対応で組織に何が不足しているかを洗い出す"
+  ],
+  "situation": "解約率の上昇を受け、どんな解決策を作るかを決める前に、データ分析や現場への聞き取りで、何が本当の問題で、組織として何を満たす必要があるのかを明らかにした。",
+  "confusable": [
+   "business_case",
+   "gap_analysis"
+  ]
+ },
+ {
+  "id": "okr",
+  "ja": "OKR",
+  "en": "Objectives and Key Results",
+  "abbr": "OKR",
+  "aliases": [
+   "目標と主要な成果"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "意欲的で定性的な目標と、その達成度を測る数個の定量的な主要成果を組にして設定する目標管理の手法。短い周期で見直し、組織内で共有する。",
+  "formula": "",
+  "point": "目標は意欲的に、主要成果は測定可能に。日常業務を監視するKPIと区別する。",
+  "examples": [
+   "「最高の顧客体験」という目標に数値の成果を3つ付ける",
+   "四半期ごとにチームの目標と成果を全社に公開する"
+  ],
+  "situation": "チームは四半期ごとに「業界で最も使いやすいアプリにする」という意欲的な目標を掲げ、その達成度を測るため、継続率や評価点など数個の数値の到達点を組にして全社に公開した。",
+  "confusable": [
+   "kpi",
+   "balanced_scorecard",
+   "smart_criteria"
+  ]
+ },
+ {
+  "id": "kpi",
+  "ja": "KPI",
+  "en": "Key Performance Indicator",
+  "abbr": "KPI",
+  "aliases": [
+   "重要業績評価指標"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "目標の達成に向けて、業績や進捗が順調かを継続的に監視するために選ぶ重要な指標。目標値と比べて状況を判断する。",
+  "formula": "",
+  "point": "何でも測るのでなく、目標に直結する少数の指標を選ぶ。先行指標と遅行指標を組み合わせる。",
+  "examples": [
+   "コールセンターで平均応答時間と一次解決率を毎週追う",
+   "案件のCPIとSPIを月次で経営層に報告する"
+  ],
+  "situation": "営業部門は、売上目標の達成状況を毎週確かめるため、新規商談数や成約率など目標に直結する数個の数値を選び、目標値と並べて画面に表示した。",
+  "confusable": [
+   "okr",
+   "leading_indicator",
+   "balanced_scorecard"
+  ]
+ },
+ {
+  "id": "portfolio_management",
+  "ja": "ポートフォリオ・マネジメント",
+  "en": "Portfolio Management",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "関係型",
+  "tier": 1,
+  "definition": "戦略目標を達成するため、プロジェクトやプログラム、定常業務の集合を一元的に選定・優先順位付けし、資源配分を最適化するマネジメント。",
+  "formula": "",
+  "point": "「正しいことを選ぶ」視点。個々の案件を正しく行うのはプロジェクト・マネジメント。",
+  "examples": [
+   "全社の候補案件を戦略への貢献度で順位付けし予算を配分する",
+   "業績不振の案件を中止し、資源を有望な案件へ移す"
+  ],
+  "situation": "全社に30件ある候補案件と実行中の案件について、戦略への貢献度や資源の制約を基に、どれに予算と人を配分し、どれを保留・中止するかを経営層が四半期ごとに決めている。",
+  "confusable": [
+   "program_management",
+   "portfolio",
+   "project_selection"
+  ]
+ },
+ {
+  "id": "program_management",
+  "ja": "プログラム・マネジメント",
+  "en": "Program Management",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "関係型",
+  "tier": 1,
+  "definition": "相互に関連するプロジェクトなどをまとめて調整し、個別に管理するだけでは得られない便益を実現するマネジメント。依存関係や共有資源を調整する。",
+  "formula": "",
+  "point": "鍵は関連する案件の協調で得る便益。関連のない案件の集合はポートフォリオ。",
+  "examples": [
+   "新工場建設、設備導入、人材育成の各案件を調整して稼働を早める",
+   "共通部品の開発日程を複数の案件の間で調整する"
+  ],
+  "situation": "新サービス開始のため、システム開発、店舗改装、販売員の教育という三つの関連する案件を一人の責任者のもとで束ね、依存関係を調整して、単独では得られない相乗効果を狙った。",
+  "confusable": [
+   "portfolio_management",
+   "program"
+  ]
+ },
+ {
+  "id": "project_selection",
+  "ja": "プロジェクト選定手法",
+  "en": "Project Selection Methods",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト選定"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "複数の候補案件から実施するものを選ぶための評価手法。NPVやROIなどの財務的な尺度と、戦略適合度などを点数化する評価モデルがある。",
+  "formula": "",
+  "point": "NPV・IRR・BCR・ROIは大きいほど、回収期間は短いほど有利。指標が食い違えばNPVを優先。",
+  "examples": [
+   "候補案件を戦略適合度・リスク・NPVで点数化し比較する",
+   "予算枠内で最も価値の高い案件の組み合わせを選ぶ"
+  ],
+  "situation": "予算に限りがあるため、候補となる5つの案件を、見込まれる収益の現在価値や戦略への貢献度、リスクなどの基準で点数化し、どれに着手するかを比較して決めた。",
+  "confusable": [
+   "portfolio_management",
+   "multicriteria_decision",
+   "npv"
+  ]
+ },
+ {
+  "id": "value_delivery_system",
+  "ja": "価値実現システム",
+  "en": "Value Delivery System",
+  "abbr": "",
+  "aliases": [
+   "価値提供システム",
+   "価値デリバリー・システム"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "関係型",
+  "tier": 2,
+  "definition": "組織が戦略に基づき、ポートフォリオ、プログラム、プロジェクト、プロダクト、運用を組み合わせて価値を継続的に生み出す仕組み全体。",
+  "formula": "",
+  "point": "組織全体で価値を生む仕組みという考え方。プロジェクトはその一部として位置づく。",
+  "examples": [
+   "戦略から案件、運用へと至る価値の流れを設計する",
+   "運用で得た利用状況の情報を次の案件の選定に生かす"
+  ],
+  "situation": "経営戦略から案件を選び、成果物を運用部門が使い、その利用状況の情報が再び経営判断に戻るという、価値を生み出し続ける組織全体の仕組みの一部として案件を位置づけて説明した。",
+  "confusable": [
+   "business_value",
+   "organizational_project_management",
+   "portfolio_management"
+  ]
+ },
+ {
+  "id": "lean_startup",
+  "ja": "リーン・スタートアップ",
+  "en": "Lean Startup",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "仮説を最小限の製品で素早く検証し、構築・計測・学習の循環を繰り返して、事業が成り立つかを学びながら進める手法。結果次第で方向転換する。",
+  "formula": "",
+  "point": "不確実性の高い新規事業で、作り込む前に仮説を検証する。MVPと結びつけて覚える。",
+  "examples": [
+   "簡易な申込ページで需要を測ってから開発に着手する",
+   "利用データが仮説と違ったため対象顧客を変更する"
+  ],
+  "situation": "新規事業チームは、顧客が本当にお金を払うかという仮説を確かめるため、最低限の機能だけの試作品を出し、反応を計測して学び、結果に応じて方向転換を繰り返した。",
+  "confusable": [
+   "mvp",
+   "lean",
+   "business_model_canvas"
+  ]
+ },
+ {
+  "id": "business_model_canvas",
+  "ja": "ビジネスモデル・キャンバス",
+  "en": "Business Model Canvas",
+  "abbr": "BMC",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "顧客セグメント、価値提案、チャネル、収益の流れ、コスト構造など9つの要素で、事業の仕組みを1枚に可視化する枠組み。",
+  "formula": "",
+  "point": "9つの要素で事業全体を1枚に描く。仮説を共有・検討する道具として使う。",
+  "examples": [
+   "新サービスの顧客、提供価値、収益源を1枚に整理する",
+   "要素ごとに仮説を書き出し、検証の優先度を決める"
+  ],
+  "situation": "新事業の検討会で、顧客層、提供する価値、販売経路、収益源、主要な活動、コスト構造など9つの枠に分けた1枚の図を作り、事業の全体像と仮説を関係者で共有した。",
+  "confusable": [
+   "value_proposition",
+   "lean_startup"
+  ]
+ },
+ {
+  "id": "mission_vision",
+  "ja": "ミッションとビジョン",
+  "en": "Mission and Vision",
+  "abbr": "",
+  "aliases": [
+   "ミッション・ステートメント",
+   "ビジョン・ステートメント"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "ミッションは組織が存在する目的と果たす役割、ビジョンは将来に実現したい理想の姿を示す。戦略や目標を定める出発点になる。",
+  "formula": "",
+  "point": "ミッションは「なぜ存在するか」、ビジョンは「どこを目指すか」。",
+  "examples": [
+   "「安全な移動を誰にでも」を存在目的として掲げる",
+   "「10年後に地域で最も信頼される病院」を将来像に掲げる"
+  ],
+  "situation": "新任の社長が、会社が社会に対して何のために存在するのかという目的と、10年後にどのような姿になっていたいかという将来像を言葉にし、全社の戦略の出発点として示した。",
+  "confusable": [
+   "organizational_strategy",
+   "okr"
+  ]
+ },
+ {
+  "id": "balanced_scorecard",
+  "ja": "バランスト・スコアカード",
+  "en": "Balanced Scorecard",
+  "abbr": "BSC",
+  "aliases": [
+   "バランス・スコアカード"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "財務、顧客、業務プロセス、学習と成長の4つの視点で目標と指標を設定し、戦略の実行を多面的に管理する手法。",
+  "formula": "",
+  "point": "財務だけに偏らず4つの視点で評価する。KPIを体系づける枠組みとして使う。",
+  "examples": [
+   "財務指標に加え、顧客満足度や社員の研修時間も目標にする",
+   "4つの視点の目標の因果関係を図に描いて共有する"
+  ],
+  "situation": "経営企画部は、利益だけで業績を評価する仕組みを改め、財務、顧客、社内の業務、人材の学習と成長という4つの視点ごとに目標と指標を設けて、戦略の進み具合を管理し始めた。",
+  "confusable": [
+   "kpi",
+   "okr"
+  ]
+ },
+ {
+  "id": "value_proposition",
+  "ja": "価値提案",
+  "en": "Value Proposition",
+  "abbr": "",
+  "aliases": [
+   "バリュー・プロポジション"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "製品やサービスが、対象とする顧客のどんな課題を解決し、どんな便益を他より優れた形で提供するかを簡潔に示したもの。",
+  "formula": "",
+  "point": "「誰の、どんな課題を、なぜ他より良く解決するか」を表す。",
+  "examples": [
+   "「中小企業が1日で導入できる会計ソフト」と打ち出す",
+   "競合と比べ、自社だけが提供できる便益を定める"
+  ],
+  "situation": "新製品の企画で、対象とする顧客が抱える課題と、それを競合より優れた形で解決できる理由を一文にまとめ、開発や広告の方針がぶれないよう関係者で共有した。",
+  "confusable": [
+   "business_model_canvas",
+   "business_value"
+  ]
+ },
+ {
+  "id": "tangible_intangible_benefits",
+  "ja": "有形・無形のベネフィット",
+  "en": "Tangible and Intangible Benefits",
+  "abbr": "",
+  "aliases": [
+   "有形便益",
+   "無形便益"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "有形のベネフィットは売上増やコスト削減など金額や数量で測りやすい便益、無形のベネフィットはブランドや士気、信頼など直接は測りにくい便益。",
+  "formula": "",
+  "point": "無形のものも価値として扱い、調査などの代理の指標で測る工夫をする。",
+  "examples": [
+   "年間の人件費削減額を有形の効果として算定する",
+   "社員の士気向上を無形の効果とし、意識調査で測る"
+  ],
+  "situation": "業務改善の効果を報告する際、人件費の削減額のように金額で示せるものと、顧客の信頼や社員の士気のように数値化しにくいものとを分けて整理し、後者も調査で測ることにした。",
+  "confusable": [
+   "business_value",
+   "benefits_realization"
+  ]
+ },
+ {
+  "id": "gap_analysis",
+  "ja": "ギャップ分析",
+  "en": "Gap Analysis",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "現在の状態と望ましい将来の状態を比べ、その差を埋めるのに必要な能力や施策を明らかにする分析。ニーズ評価や変革の計画で使う。",
+  "formula": "",
+  "point": "「現状」と「あるべき姿」の差を見る。差異分析は計画値と実績の差を見る。",
+  "examples": [
+   "現行業務と目標の業務を比べ、不足するスキルを特定する",
+   "新しい規制基準と現行の管理体制を比べ、対応項目を洗い出す"
+  ],
+  "situation": "業務改革の前に、現在の業務の進め方と3年後に目指す業務の姿を並べて比較し、その差を埋めるために必要な仕組みや人材の能力を一覧にした。",
+  "confusable": [
+   "needs_assessment",
+   "variance_analysis"
+  ]
+ },
+ {
+  "id": "product_management",
+  "ja": "プロダクト・マネジメント",
+  "en": "Product Management",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "関係型",
+  "tier": 3,
+  "definition": "プロダクトの構想から成長、衰退、廃止までのライフサイクル全体を通じ、その価値と戦略に責任を持つマネジメント。プロジェクトは期間を区切ってこれを支える。",
+  "formula": "",
+  "point": "プロダクトは継続、プロジェクトは有期。複数のプロジェクトが一つのプロダクトに貢献する。",
+  "examples": [
+   "アプリの機能拡張を何年にもわたり計画し、優先順位を付ける",
+   "需要が落ちた製品の販売終了時期を決める"
+  ],
+  "situation": "スマートフォン向けアプリの責任者は、発売から何年にもわたり市場の変化を見て機能追加の方向を決め、複数の開発案件を順次立ち上げ、将来は提供終了の時期も判断する。",
+  "confusable": [
+   "product_life_cycle",
+   "product_owner",
+   "program_management"
+  ]
+ },
+ {
+  "id": "organizational_readiness",
+  "ja": "組織の準備度",
+  "en": "Organizational Readiness",
+  "abbr": "",
+  "aliases": [
+   "変革への準備度",
+   "チェンジ・レディネス"
+  ],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "組織や利用者が、成果物を受け入れて新しいやり方で業務を行える状態にどれだけ整っているかの度合い。文化、能力、資源、支援体制などで評価する。",
+  "formula": "",
+  "point": "成果物を作るだけでは価値は出ない。受け手の準備を評価し、教育や支援を計画に入れる。",
+  "examples": [
+   "導入前に利用部門のスキルと意欲を調べ研修計画を作る",
+   "準備が整わない拠点の本番開始を延期する"
+  ],
+  "situation": "新システムの稼働を前に、PMは各拠点の利用者が新しい手順を理解しているか、支援する担当者がいるか、現場の受け止め方はどうかを調査し、遅れている拠点には追加の研修を組んだ。",
+  "confusable": [
+   "organizational_change_management",
+   "resistance_to_change",
+   "handover"
+  ]
+ },
+ {
+  "id": "pestle",
+  "ja": "PESTLE分析",
+  "en": "PESTLE Analysis",
+  "abbr": "PESTLE",
+  "aliases": [],
+  "domain": "business",
+  "area": "戦略と価値",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "政治、経済、社会、技術、法律、環境の6つの観点から、組織やプロジェクトを取り巻く外部のマクロ環境を分析する手法。",
+  "formula": "",
+  "point": "外部環境だけを見る。内部の強み・弱みも扱うのはSWOT分析。",
+  "examples": [
+   "海外進出案件で現地の政情、為替、法規制を整理する",
+   "技術の普及や人口動態が需要に与える影響を洗い出す"
+  ],
+  "situation": "海外工場の建設を検討するにあたり、現地の政治情勢、経済動向、社会や人口の変化、技術水準、法制度、環境面の規制という6つの観点から、外部の事業環境を整理した。",
+  "confusable": [
+   "swot",
+   "eef"
+  ]
+ },
+ {
+  "id": "roi",
+  "ja": "投資収益率（ROI）",
+  "en": "Return on Investment",
+  "abbr": "ROI",
+  "aliases": [
+   "投資利益率"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "投資額に対してどれだけの利益が得られたかを比率で示す指標。単純で分かりやすいが、貨幣の時間的価値は考慮しない。",
+  "formula": "ROI =（得られた便益 − 投資額）÷ 投資額 × 100%",
+  "point": "高いほど有利。時間的価値を考えないため、長期案件の比較ではNPVを優先する。",
+  "examples": [
+   "1,000万円の投資で1,300万円の便益なら30%",
+   "比率の高い改善案を優先して予算を付ける"
+  ],
+  "situation": "1,000万円を投じた業務システムが、3年間で合計1,300万円の便益を生んだ。経営層は、投じた金額に対して何割の儲けが出たかという比率で、他の投資案件と比べた。",
+  "confusable": [
+   "irr",
+   "npv",
+   "bcr"
+  ]
+ },
+ {
+  "id": "npv",
+  "ja": "正味現在価値（NPV）",
+  "en": "Net Present Value",
+  "abbr": "NPV",
+  "aliases": [
+   "純現在価値"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "将来の各期のキャッシュフローを割引率で現在価値に換算して合計し、初期投資額を差し引いた値。投資が価値を生むかを判断する。",
+  "formula": "NPV = Σ［各期のCF ÷（1 + r）^t］− 初期投資額",
+  "point": "0より大きければ採算あり。比較では大きい案を選ぶ。期間の長さは計算に反映済み。",
+  "examples": [
+   "将来の収入を5%で換算し、投資額を引くと200万円",
+   "NPVが350万円と120万円の2案なら前者を選ぶ"
+  ],
+  "situation": "5年間にわたり毎年入る見込みの収入を、資本コストの率で今日の価値に置き直して合計し、最初に必要な投資額を差し引いたところ、プラス300万円となった。",
+  "confusable": [
+   "irr",
+   "present_value_fin",
+   "roi"
+  ]
+ },
+ {
+  "id": "irr",
+  "ja": "内部収益率（IRR）",
+  "en": "Internal Rate of Return",
+  "abbr": "IRR",
+  "aliases": [],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "投資から生じる将来キャッシュフローの現在価値の合計が、初期投資額と等しくなる割引率。投資の利回りを示す。",
+  "formula": "NPV = 0 となる割引率 r が IRR",
+  "point": "高いほど有利。会社が求める利回り（資本コスト）を上回れば投資する価値がある。",
+  "examples": [
+   "IRR 12%の案は資本コスト8%を上回るので採用候補",
+   "2案のIRRが15%と10%なら前者が有利"
+  ],
+  "situation": "新設備への投資について、将来の収入を今日の価値に割り戻した合計が投資額とちょうど等しくなる率を求めたところ12%で、会社が求める最低利回りの8%を上回った。",
+  "confusable": [
+   "npv",
+   "roi",
+   "discount_rate"
+  ]
+ },
+ {
+  "id": "payback_period",
+  "ja": "投資回収期間",
+  "en": "Payback Period",
+  "abbr": "",
+  "aliases": [
+   "回収期間",
+   "ペイバック期間"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "投資から得られるキャッシュフローで初期投資額を回収するまでにかかる期間。短いほど資金を回収できないリスクが小さい。",
+  "formula": "回収期間 = 初期投資額 ÷ 1年あたりのキャッシュフロー（毎年一定の場合）",
+  "point": "短いほど有利。ただし回収後の収益と貨幣の時間的価値は考慮しない。",
+  "examples": [
+   "600万円の投資で毎年200万円の節減なら3年",
+   "回収まで2年の案と4年の案なら前者を選ぶ"
+  ],
+  "situation": "600万円の設備を導入すると毎年200万円の経費が浮く見込みである。経営層は、投じたお金が何年で手元に戻るかを確かめ、3年なら許容できると判断した。",
+  "confusable": [
+   "roi",
+   "npv",
+   "break_even_point"
+  ]
+ },
+ {
+  "id": "bcr",
+  "ja": "費用便益比（BCR）",
+  "en": "Benefit-Cost Ratio",
+  "abbr": "BCR",
+  "aliases": [
+   "便益費用比",
+   "B/C"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "得られる便益をかかる費用で割った比率。通常は両者を現在価値に換算して比べ、1を超えれば便益が費用を上回る。",
+  "formula": "BCR = 便益（の現在価値）÷ 費用（の現在価値）",
+  "point": "1より大きければ採算あり、大きいほど有利。分子と分母を取り違えない。",
+  "examples": [
+   "便益1,500万円、費用1,000万円なら1.5",
+   "比率が0.8の案は費用が便益を上回るので見送る"
+  ],
+  "situation": "道路改良の案件で、見込まれる効果の金額1,500万円を必要な費用1,000万円で割ると1.5になった。行政の担当者は、この比率が1を上回ることを根拠に着手を提案した。",
+  "confusable": [
+   "roi",
+   "cost_benefit_analysis",
+   "npv"
+  ]
+ },
+ {
+  "id": "present_value_fin",
+  "ja": "現在価値（財務）",
+  "en": "Present Value",
+  "abbr": "PV",
+  "aliases": [
+   "割引現在価値"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 1,
+  "definition": "将来受け取る金額を、割引率を用いて今日の時点の価値に換算した値。将来のお金は今のお金より価値が低いという考えに基づく。",
+  "formula": "PV = FV ÷（1 + r）^n",
+  "point": "アーンド・バリューの計画価値（PV）と略語が同じなので混同しない。",
+  "examples": [
+   "3年後の110万円を割引率5%で換算すると約95万円",
+   "将来の保守費の節減額を今日の価値に直して比べる"
+  ],
+  "situation": "2年後に受け取る予定の121万円が、年10%の利回りを前提にすると今日の時点ではいくらに相当するかを計算し、100万円であることを確かめた。",
+  "confusable": [
+   "future_value",
+   "npv",
+   "pv"
+  ]
+ },
+ {
+  "id": "future_value",
+  "ja": "将来価値",
+  "en": "Future Value",
+  "abbr": "FV",
+  "aliases": [],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 2,
+  "definition": "現在の金額を一定の利率で運用した場合に、将来のある時点で持つ価値。現在価値の計算と逆向きの関係にある。",
+  "formula": "FV = PV ×（1 + r）^n",
+  "point": "現在価値と逆の計算。複利で増える点に注意する。",
+  "examples": [
+   "100万円を年5%で2年運用すると110.25万円",
+   "今の投資額が5年後にいくらになるかを比較の材料にする"
+  ],
+  "situation": "今手元にある100万円を年利5%で2年間複利で運用した場合、2年後に手元の金額がいくらになっているかを計算し、110万2,500円という結果を得た。",
+  "confusable": [
+   "present_value_fin",
+   "time_value_of_money"
+  ]
+ },
+ {
+  "id": "time_value_of_money",
+  "ja": "貨幣の時間的価値",
+  "en": "Time Value of Money",
+  "abbr": "TVM",
+  "aliases": [
+   "お金の時間価値"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "同じ金額でも、今受け取るお金は運用や利息の機会があるため、将来受け取るお金より価値が高いという考え方。NPVなどの割引計算の前提になる。",
+  "formula": "",
+  "point": "考慮する指標（NPV、IRR）と、考慮しない指標（単純なROI、回収期間）を区別する。",
+  "examples": [
+   "今の100万円と1年後の100万円なら前者を選ぶ",
+   "同じ支払額でも時期の遅い案の負担を軽く評価する"
+  ],
+  "situation": "同じ100万円でも、今すぐ受け取れば預けて利息を得られるため、1年後に受け取るよりも得だと考えた。財務担当者はこの前提で、将来の収入を割り引いて案件を評価した。",
+  "confusable": [
+   "present_value_fin",
+   "discount_rate",
+   "future_value"
+  ]
+ },
+ {
+  "id": "discount_rate",
+  "ja": "割引率",
+  "en": "Discount Rate",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "将来のキャッシュフローを現在価値に換算する際に用いる率。資本コストや投資家が求める利回り、リスクを反映して設定する。",
+  "formula": "",
+  "point": "この率が高いほど将来の金額の現在価値は小さくなり、NPVは下がる。",
+  "examples": [
+   "資本コスト6%を使って案件のNPVを計算する",
+   "リスクの高い新規事業には高めの率を用いる"
+  ],
+  "situation": "財務部は、案件の将来収入を今日の価値に換算する際、会社の資金調達コストとリスクを踏まえて年8%を用いると決めた。この率を上げるほど案件の評価額は下がる。",
+  "confusable": [
+   "irr",
+   "present_value_fin",
+   "time_value_of_money"
+  ]
+ },
+ {
+  "id": "cash_flow",
+  "ja": "キャッシュフロー",
+  "en": "Cash Flow",
+  "abbr": "CF",
+  "aliases": [
+   "現金収支"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "一定期間に実際に入ってくる現金と出ていく現金の流れ。会計上の利益とは異なり、資金繰りや投資評価の基礎になる。",
+  "formula": "",
+  "point": "投資評価は利益でなく現金の出入りを基にする。出入りの時期も重要。",
+  "examples": [
+   "開発費の支払いと導入後の節減額を年ごとに並べる",
+   "利益は出ているが入金が遅れて資金が不足する"
+  ],
+  "situation": "案件の採算を評価するため、毎年実際に支払う開発費や保守費と、導入後に実際に入ってくる収入や節約できる現金の額を、年ごとに表にまとめた。",
+  "confusable": [
+   "funding_requirements",
+   "npv"
+  ]
+ },
+ {
+  "id": "capex_opex",
+  "ja": "設備投資と運用費（CAPEX/OPEX）",
+  "en": "Capital Expenditure and Operating Expenditure",
+  "abbr": "CAPEX/OPEX",
+  "aliases": [
+   "資本的支出と運営費"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "CAPEXは設備やシステムなど長期に使う資産を取得する支出で、資産計上され減価償却される。OPEXは日々の運営にかかる費用で、その期の費用になる。",
+  "formula": "",
+  "point": "クラウド利用は、資産の購入から利用料の支払いへ移る典型例。",
+  "examples": [
+   "サーバーを購入し、5年かけて費用化する",
+   "クラウドの月額利用料を毎月の経費として処理する"
+  ],
+  "situation": "社内でサーバーを買って何年かかけて費用化するか、クラウドの月額料金として毎期の経費で払うかを比較した。財務部は、両者で財務諸表への載り方が違うと説明した。",
+  "confusable": [
+   "depreciation",
+   "tco",
+   "fixed_cost"
+  ]
+ },
+ {
+  "id": "break_even_point",
+  "ja": "損益分岐点",
+  "en": "Break-Even Point",
+  "abbr": "BEP",
+  "aliases": [],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "数式型",
+  "tier": 3,
+  "definition": "売上高と総費用が等しくなり、利益も損失も出ない売上高または販売数量。これを超えると利益が生まれる。",
+  "formula": "損益分岐点の販売数量 = 固定費 ÷（販売単価 − 1単位あたり変動費）",
+  "point": "固定費が大きいほど、また1単位あたりの利幅が小さいほど到達が遅れる。",
+  "examples": [
+   "固定費600万円、1個あたりの利幅3,000円なら2,000個",
+   "値下げで到達に必要な販売数を見直す"
+  ],
+  "situation": "新商品は固定費が600万円かかり、1個売るごとに価格から材料費を引いて3,000円が残る。2,000個売れば赤字でも黒字でもない状態になると計算した。",
+  "confusable": [
+   "payback_period",
+   "fixed_cost",
+   "variable_cost"
+  ]
+ },
+ {
+  "id": "tco",
+  "ja": "総所有コスト（TCO）",
+  "en": "Total Cost of Ownership",
+  "abbr": "TCO",
+  "aliases": [
+   "総保有コスト"
+  ],
+  "domain": "business",
+  "area": "財務指標",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "製品やシステムを取得してから廃棄するまでにかかる費用の総額。購入費だけでなく、導入、運用、保守、教育、廃棄の費用を含む。",
+  "formula": "",
+  "point": "購入価格の安さだけで選ばない。ライフサイクル・コスティングと考え方が近い。",
+  "examples": [
+   "安い機器でも保守費が高く、5年総額では割高と判明する",
+   "クラウドと自社運用を5年間の総額で比べる"
+  ],
+  "situation": "2社の業務システムを比較したところ、導入価格はA社が安いが、5年間の保守料、利用者の教育、将来の入れ替え費用まで含めた総額ではB社のほうが安いと分かった。",
+  "confusable": [
+   "life_cycle_costing",
+   "capex_opex"
+  ]
+ },
+ {
+  "id": "project_governance",
+  "ja": "プロジェクト・ガバナンス",
+  "en": "Project Governance",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "プロジェクトを方向づけ、監督し、意思決定と説明責任を果たすための枠組み。役割、権限、承認やエスカレーションの経路、方針などを定める。",
+  "formula": "",
+  "point": "誰が何を決め、どこへ上げるかの仕組み。PMは権限を超える判断を独断で下さない。",
+  "examples": [
+   "予算超過が10%を超えたら運営委員会の承認を要すると定める",
+   "フェーズ終了ごとに継続可否を審査する体制を作る"
+  ],
+  "situation": "案件の開始時に、どの金額までの変更をPMが承認でき、それを超える場合は誰の承認が要るか、問題をどの会議体へ上げるか、どの時点で継続可否を審査するかを定めた。",
+  "confusable": [
+   "organizational_governance",
+   "ccb",
+   "steering_committee"
+  ]
+ },
+ {
+  "id": "pmo",
+  "ja": "PMO",
+  "en": "Project Management Office",
+  "abbr": "PMO",
+  "aliases": [
+   "プロジェクトマネジメント・オフィス"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "組織内のプロジェクトに関するガバナンスを標準化し、資源、手法、ツールの共有を促す組織部門。統制の強さによって型が分かれる。",
+  "formula": "",
+  "point": "支援型・コントロール型・指揮型の3つの型があり、違いは統制の強さ。",
+  "examples": [
+   "全社共通の計画書テンプレートと報告様式を整備する",
+   "複数の案件の状況を集約して経営層へ報告する"
+  ],
+  "situation": "社内の多数の案件で手法や報告形式がばらばらだったため、標準の手順やテンプレートを整え、各案件の状況を集めて経営層に報告する専門の部署が設けられた。",
+  "confusable": [
+   "pmo_supportive",
+   "pmo_controlling",
+   "pmo_directive"
+  ]
+ },
+ {
+  "id": "pmo_supportive",
+  "ja": "支援型PMO",
+  "en": "Supportive PMO",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "テンプレート、ベストプラクティス、研修、過去の教訓などを提供して各プロジェクトを手助けする型のPMO。統制の度合いは低い。",
+  "formula": "",
+  "point": "3つの型で最も統制が弱い。助言役であり、従うことを強制しない。",
+  "examples": [
+   "計画書のひな型を社内ポータルで公開する",
+   "依頼に応じて他の案件の教訓を紹介する"
+  ],
+  "situation": "その部署は各案件に計画書のひな型や過去の教訓を提供し、相談があれば助言する。ただし、それらを使うかどうかは各PMの判断に任されており、遵守状況の確認もしない。",
+  "confusable": [
+   "pmo_controlling",
+   "pmo_directive",
+   "pmo"
+  ]
+ },
+ {
+  "id": "pmo_controlling",
+  "ja": "コントロール型PMO",
+  "en": "Controlling PMO",
+  "abbr": "",
+  "aliases": [
+   "管理型PMO"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "支援に加え、定めた手法、テンプレート、ガバナンスへの準拠を求め、監査やレビューで確認する型のPMO。統制の度合いは中程度。",
+  "formula": "",
+  "point": "支援型と指揮型の中間。準拠を求めて確認するのが特徴。",
+  "examples": [
+   "所定の様式での月次報告を全案件に義務づける",
+   "標準の手順に沿っているかを定期的にレビューする"
+  ],
+  "situation": "その部署は全案件に対し、定められた手法と報告様式の使用を義務づけ、定期的なレビューで準拠しているかを確認している。ただし各案件の運営は各部門のPMが行う。",
+  "confusable": [
+   "pmo_supportive",
+   "pmo_directive",
+   "pmo"
+  ]
+ },
+ {
+  "id": "pmo_directive",
+  "ja": "指揮型PMO",
+  "en": "Directive PMO",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "プロジェクトを直接マネジメントして管理する型のPMO。PMはこの部署に所属して各案件に配置される。統制の度合いは最も高い。",
+  "formula": "",
+  "point": "3つの型で最も統制が強い。PMOがPMを抱え、案件を直接運営する。",
+  "examples": [
+   "PMOに所属するPMを各事業部の案件へ配置する",
+   "PMOが案件の計画と実行に直接責任を負う"
+  ],
+  "situation": "その部署には専任のPMが所属しており、各事業部の案件にPMを配置して計画から完了まで直接運営する。案件の成否についても、この部署が直接責任を負う。",
+  "confusable": [
+   "pmo_controlling",
+   "pmo_supportive",
+   "projectized_org"
+  ]
+ },
+ {
+  "id": "organizational_governance",
+  "ja": "組織ガバナンス",
+  "en": "Organizational Governance",
+  "abbr": "",
+  "aliases": [
+   "組織統治"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "関係型",
+  "tier": 3,
+  "definition": "組織全体の方向づけと監督を行い、方針、規則、意思決定の仕組みを定める枠組み。プロジェクト・ガバナンスはこの中で設計される。",
+  "formula": "",
+  "point": "案件のガバナンスは、組織全体のガバナンスに整合するよう設計する。",
+  "examples": [
+   "取締役会が投資承認の基準と決裁権限の範囲を定める",
+   "全社の調達規程に沿って案件の契約手続きを決める"
+  ],
+  "situation": "取締役会は全社の投資承認の基準、職位ごとの決裁権限、内部監査の仕組みを定めている。各案件の承認手順や報告の仕組みも、この全社の枠組みに沿って設計される。",
+  "confusable": [
+   "project_governance",
+   "compliance"
+  ]
+ },
+ {
+  "id": "organizational_project_management",
+  "ja": "組織的プロジェクトマネジメント（OPM）",
+  "en": "Organizational Project Management",
+  "abbr": "OPM",
+  "aliases": [],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "ポートフォリオ、プログラム、プロジェクトのマネジメントを組織の能力と結びつけ、戦略目標を一貫して達成するための枠組み。",
+  "formula": "",
+  "point": "個々の案件ではなく、組織全体で戦略を実行する能力を高める考え方。",
+  "examples": [
+   "案件の選定から実行、便益実現までの全社手順を整える",
+   "案件の実績をもとに組織のマネジメント能力を評価・改善する"
+  ],
+  "situation": "会社は、戦略に沿った案件の選定、各案件の実行、成果の定着までを一貫した仕組みとして整え、組織としてどれだけ確実に戦略を実行できるかという能力を高めようとしている。",
+  "confusable": [
+   "portfolio_management",
+   "value_delivery_system",
+   "pmo"
+  ]
+ },
+ {
+  "id": "accountability",
+  "ja": "説明責任（アカウンタビリティ）",
+  "en": "Accountability",
+  "abbr": "",
+  "aliases": [
+   "結果責任",
+   "最終責任"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "成果について最終的に責任を負い、結果を説明する義務。作業を実行する責任とは区別され、1つの事柄に1人を定めるのが原則。",
+  "formula": "",
+  "point": "RACIのAは1つの作業に1人だけ。実行責任のRは複数人でもよい。",
+  "examples": [
+   "成果物の承認者を1人に定め、結果を説明させる",
+   "作業の担当は3人でも、最終的な責任者は課長1人とする"
+  ],
+  "situation": "設計書の作成は3人の担当者が分担して行うが、その出来ばえについて最終的に責任を負い、承認して経営層に結果を報告するのは設計課長1人だけと決めた。",
+  "confusable": [
+   "raci",
+   "delegation"
+  ]
+ },
+ {
+  "id": "go_no_go_decision",
+  "ja": "Go/No-Go判断",
+  "en": "Go/No-Go Decision",
+  "abbr": "",
+  "aliases": [
+   "継続可否判断",
+   "ゲート判断"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "フェーズの終わりなど決められた時点で、事前の基準に照らし、次へ進むか、修正して進むか、中止するかを判断すること。",
+  "formula": "",
+  "point": "判断基準は事前に決めておく。継続の根拠が失われたなら中止も正当な判断。",
+  "examples": [
+   "試作の評価が基準を満たすかで量産への移行を決める",
+   "市場調査の結果を受けて次の段階への投資を止める"
+  ],
+  "situation": "設計フェーズの終わりに、事前に合意した品質と採算の基準を満たしているかを審査会で確認し、次の開発段階へ進めるか、条件付きで進めるか、ここで打ち切るかを決めた。",
+  "confusable": [
+   "phase_gate",
+   "project_termination"
+  ]
+ },
+ {
+  "id": "project_termination",
+  "ja": "プロジェクトの中止",
+  "en": "Project Termination",
+  "abbr": "",
+  "aliases": [
+   "早期終了",
+   "打ち切り"
+  ],
+  "domain": "business",
+  "area": "ガバナンス",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "事業環境の変化などでプロジェクトの存在理由が失われた場合に、完了を待たずに計画的に終わらせること。中止時も終結の手続きを行う。",
+  "formula": "",
+  "point": "価値が見込めなくなればスポンサーに中止を提言する。中止時も教訓を記録し終結手続きを行う。",
+  "examples": [
+   "競合の先行で事業性がなくなり、スポンサーが打ち切りを決める",
+   "途中までの成果物と教訓を文書化して保管する"
+  ],
+  "situation": "規制の変更で計画中の製品が販売できなくなった。PMはスポンサーに事情を説明して承認を得たうえで作業を止め、途中までの成果物と教訓を整理し、契約や要員を解放した。",
+  "confusable": [
+   "project_closure",
+   "go_no_go_decision",
+   "business_case"
+  ]
+ },
+ {
+  "id": "functional_org",
+  "ja": "機能型組織",
+  "en": "Functional Organization",
+  "abbr": "",
+  "aliases": [
+   "職能型組織",
+   "機能別組織"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "営業、設計、製造など専門機能ごとに部門が分かれた組織。案件は部門内で行われ、PMの権限はほとんどなく、資源と予算は機能部門長が握る。",
+  "formula": "",
+  "point": "PMの権限は最小。メンバーは部門長に報告し、案件は兼務で進む。",
+  "examples": [
+   "設計部内で部長の指示のもと改善案件を進める",
+   "他部門の協力は部長同士の調整を経て得る"
+  ],
+  "situation": "社員は設計、製造、営業などの専門部署に所属し、各部長に報告する。案件は各部署の中で兼務として進められ、予算や人の割り当ては部長が決め、案件の調整役にはほとんど権限がない。",
+  "confusable": [
+   "weak_matrix",
+   "projectized_org",
+   "functional_manager"
+  ]
+ },
+ {
+  "id": "weak_matrix",
+  "ja": "弱いマトリックス組織",
+  "en": "Weak Matrix Organization",
+  "abbr": "",
+  "aliases": [
+   "ウィーク・マトリックス"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "機能型組織の性格が強いマトリックス組織。PMの権限は小さく、調整役や連絡役に近い。予算は主に機能部門長が管理する。",
+  "formula": "",
+  "point": "PMはコーディネーターやエクスペダイターに近い役割にとどまる。",
+  "examples": [
+   "部門横断の案件だが、調整役は部長の決定に従う",
+   "案件の担当者は兼務で、予算は各部門が持つ"
+  ],
+  "situation": "会社は部門横断の案件にも調整役を置くだけで、メンバーは各部に所属したまま部長に報告し、予算と人の割り当ても部長が決める。組織の力は部門側に大きく偏り、案件側の権限は小さい。",
+  "confusable": [
+   "functional_org",
+   "balanced_matrix",
+   "project_expediter"
+  ]
+ },
+ {
+  "id": "balanced_matrix",
+  "ja": "バランス・マトリックス組織",
+  "en": "Balanced Matrix Organization",
+  "abbr": "",
+  "aliases": [
+   "バランス型マトリックス"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "機能部門長とPMが権限を分け合うマトリックス組織。PMの権限は低から中程度で、予算の管理も両者が分担する。",
+  "formula": "",
+  "point": "権限は機能部門長とPMで分担。メンバーには実質2人の上司がいる。",
+  "examples": [
+   "作業の優先度はPMが、人事評価は部長が決める",
+   "予算を案件側と部門側で分担して管理する"
+  ],
+  "situation": "専任のPMが置かれて案件の作業を指示するが、メンバーの人事評価や配置は各部の部長が行う。予算の管理もPMと部長が分担し、重要な決定は両者が協議して行う。",
+  "confusable": [
+   "weak_matrix",
+   "strong_matrix"
+  ]
+ },
+ {
+  "id": "strong_matrix",
+  "ja": "強いマトリックス組織",
+  "en": "Strong Matrix Organization",
+  "abbr": "",
+  "aliases": [
+   "ストロング・マトリックス"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "プロジェクト型組織の性格が強いマトリックス組織。専任PMが中程度から高い権限を持ち、予算も主にPMが管理する。メンバーは機能部門にも所属する。",
+  "formula": "",
+  "point": "PM側の権限が強いが、メンバーの所属が機能部門に残る点がプロジェクト型と違う。",
+  "examples": [
+   "専任PMが予算と作業の優先度を決める",
+   "メンバーは案件の終了後、元の部署の業務へ戻る"
+  ],
+  "situation": "専任のPMがPM専門の部署に属し、案件の予算と作業の優先度を決める権限を持つ。メンバーは各技術部に所属したまま案件に参加し、終了後は元の部署の仕事に戻る。",
+  "confusable": [
+   "balanced_matrix",
+   "projectized_org"
+  ]
+ },
+ {
+  "id": "projectized_org",
+  "ja": "プロジェクト型組織",
+  "en": "Projectized Organization",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト化組織"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "組織の資源の大半がプロジェクト単位で編成される組織。PMが高い権限と予算の管理権を持ち、メンバーは専任で案件に属する。",
+  "formula": "",
+  "point": "PMの権限は最大。案件終了後にメンバーの戻る部署がないことが課題になる。",
+  "examples": [
+   "建設会社が現場ごとに専任チームを編成する",
+   "案件の終了とともにメンバーを次の案件へ再配置する"
+  ],
+  "situation": "会社は受注した案件ごとにチームを編成し、PMが予算、人選、作業の指示まで全権を持つ。メンバーは専任で、案件が終わると戻る部署がないため次の案件へ再配置される。",
+  "confusable": [
+   "strong_matrix",
+   "functional_org",
+   "composite_org"
+  ]
+ },
+ {
+  "id": "composite_org",
+  "ja": "複合型組織",
+  "en": "Composite Organization",
+  "abbr": "",
+  "aliases": [
+   "ハイブリッド型組織"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "機能型、マトリックス型、プロジェクト型などの構造を、部門や階層、案件の重要度に応じて組み合わせた組織。",
+  "formula": "",
+  "point": "多くの組織の実態は単一の型ではなく複合型。案件ごとにPMの権限が異なりうる。",
+  "examples": [
+   "通常の案件は部門内で行い、重要案件だけ専任チームを作る",
+   "本社は機能別、新規事業部は案件単位の編成をとる"
+  ],
+  "situation": "その会社では日常の改善案件は各部署の中で行う一方、経営上重要な案件に限って専任チームを組みPMに大きな権限を与えるなど、複数の構造を使い分けている。",
+  "confusable": [
+   "projectized_org",
+   "balanced_matrix"
+  ]
+ },
+ {
+  "id": "project_coordinator",
+  "ja": "プロジェクト・コーディネーター",
+  "en": "Project Coordinator",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト調整役"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "弱いマトリックスなどで置かれる調整役。エクスペダイターより権限があり、限られた範囲で意思決定でき、上位の管理者に報告する。",
+  "formula": "",
+  "point": "エクスペダイターより権限が強く、限定的な決定ができる。",
+  "examples": [
+   "部門間の日程を調整し、小さな変更は自ら決める",
+   "上位の部長に案件の状況を報告して判断を仰ぐ"
+  ],
+  "situation": "部門横断の案件で、ある担当者が各部の日程を調整し、軽微な事項なら自分で決めることもできる。ただし大きな判断は上位の管理者に報告して委ねている。",
+  "confusable": [
+   "project_expediter",
+   "weak_matrix",
+   "project_manager_role"
+  ]
+ },
+ {
+  "id": "project_expediter",
+  "ja": "プロジェクト・エクスペダイター",
+  "en": "Project Expediter",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト推進役"
+  ],
+  "domain": "business",
+  "area": "組織構造",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "弱いマトリックスなどで置かれる推進役。意思決定の権限はなく、情報の伝達、進捗の確認、関係者間の連絡を担うスタッフ的な役割。",
+  "formula": "",
+  "point": "コーディネーターより弱く、決定権はない。連絡・伝達係と覚える。",
+  "examples": [
+   "各部門の進捗を集めて部長に伝える",
+   "依頼事項を関係者に伝え、期限を確認して回る"
+  ],
+  "situation": "部門横断の案件で、ある担当者は各部の進捗を集めて部長に伝え、部長の指示を関係者に連絡する役割を担う。自分で決められることはなく、判断はすべて部長が行う。",
+  "confusable": [
+   "project_coordinator",
+   "weak_matrix"
+  ]
+ },
+ {
+  "id": "compliance",
+  "ja": "コンプライアンス",
+  "en": "Compliance",
+  "abbr": "",
+  "aliases": [
+   "法令遵守",
+   "規範遵守"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "状況判断型",
+  "tier": 1,
+  "definition": "法令、規制、業界基準、契約、社内規程などの要求事項を守ること。プロジェクトでは要求事項を特定して計画に組み込み、遵守を監視する。",
+  "formula": "",
+  "point": "遵守は交渉の対象外。違反の恐れに気づいたら隠さず是正し、必要に応じて報告する。",
+  "examples": [
+   "医療機器の開発で当局の承認手順を計画に組み込む",
+   "新しい法令への対応状況を定期的に点検する"
+  ],
+  "situation": "製品の出荷直前に、ある部品が輸出先の国の安全基準を満たしていないと判明した。PMはスケジュールが遅れても出荷を止め、基準を満たすよう是正して関係部署に報告した。",
+  "confusable": [
+   "regulatory_requirements",
+   "quality_audit",
+   "ethics_code"
+  ]
+ },
+ {
+  "id": "data_privacy",
+  "ja": "個人情報保護",
+  "en": "Data Privacy",
+  "abbr": "",
+  "aliases": [
+   "プライバシー保護",
+   "データ・プライバシー"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "個人を特定できる情報を、本人の権利を尊重し法令に従って収集、利用、保管、廃棄すること。目的外の利用や漏えいを防ぐ。",
+  "formula": "",
+  "point": "収集は目的に必要な範囲に限る。テストに本番の個人データをそのまま使わない。",
+  "examples": [
+   "テスト環境では氏名や住所を仮の値に置き換える",
+   "利用目的を明示し、本人の同意を得てから情報を集める"
+  ],
+  "situation": "顧客の氏名や住所、購入履歴を扱う新システムの開発で、チームは利用目的を明示し、必要な項目だけを集め、テストには架空の値に置き換えたデータを使うことにした。",
+  "confusable": [
+   "information_security",
+   "data_governance",
+   "compliance"
+  ]
+ },
+ {
+  "id": "intellectual_property",
+  "ja": "知的財産",
+  "en": "Intellectual Property",
+  "abbr": "IP",
+  "aliases": [
+   "知的財産権",
+   "知財"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "発明、著作物、ブランド、ノウハウなど、人の知的な創作活動から生まれた無形の財産。特許権、著作権、商標権などで保護される。",
+  "formula": "",
+  "point": "成果物の権利の帰属を契約で明確にする。他者の権利を侵害しない確認も要る。",
+  "examples": [
+   "委託開発の契約で成果物の権利が発注者に帰属すると定める",
+   "新製品名が他社の商標と重ならないか確認する"
+  ],
+  "situation": "外部の会社に開発を委託する契約で、完成したプログラムや設計の工夫、製品名などの無形の成果について、権利がどちらに帰属し、どの範囲で利用できるかを取り決めた。",
+  "confusable": [
+   "copyright",
+   "patent",
+   "trade_secret"
+  ]
+ },
+ {
+  "id": "regulatory_requirements",
+  "ja": "規制要求事項",
+  "en": "Regulatory Requirements",
+  "abbr": "",
+  "aliases": [
+   "法規制要件",
+   "法的要求事項"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "法律、政府の規制、業界の強制的な基準など、外部の権威によって課され、満たさなければならない要求事項。プロジェクトの制約となる。",
+  "formula": "",
+  "point": "任意の要望と違い、守らない選択肢はない。早期に特定してスコープと計画に入れる。",
+  "examples": [
+   "食品工場の建設で衛生基準を設計に反映する",
+   "金融システムで当局が求める記録の保存期間を満たす"
+  ],
+  "situation": "新しい医薬品の製造ラインを作る案件で、国の定める製造管理の基準を満たすことが販売許可の条件となっており、チームは計画の初期にこれらを洗い出してスコープに入れた。",
+  "confusable": [
+   "compliance",
+   "constraint",
+   "requirements"
+  ]
+ },
+ {
+  "id": "copyright",
+  "ja": "著作権",
+  "en": "Copyright",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "文章、音楽、画像、プログラムなどの創作的な表現を保護する権利。創作した時点で自動的に発生し、登録は不要。アイデアそのものは保護しない。",
+  "formula": "",
+  "point": "表現を守る権利で登録不要。技術的な発明を守るのは特許。",
+  "examples": [
+   "外部の画像を資料に使う前に利用許諾を確認する",
+   "委託開発したプログラムの権利の譲渡を契約に定める"
+  ],
+  "situation": "研修資料に、インターネットで見つけた他社のイラストと文章をそのまま載せようとした担当者に、法務部は作者が創作した時点で権利が生じているため許諾が必要だと指摘した。",
+  "confusable": [
+   "patent",
+   "intellectual_property",
+   "trade_secret"
+  ]
+ },
+ {
+  "id": "patent",
+  "ja": "特許",
+  "en": "Patent",
+  "abbr": "",
+  "aliases": [
+   "特許権"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "新規性と進歩性のある技術的な発明を、出願と審査を経て一定期間独占的に実施できるようにする権利。発明の内容は公開される。",
+  "formula": "",
+  "point": "出願と審査が必要で、内容は公開される。秘密のまま守るなら営業秘密。",
+  "examples": [
+   "新しい製造方法を出願し、他社の無断使用を防ぐ",
+   "開発前に他社の権利に抵触しないか調査する"
+  ],
+  "situation": "開発チームが考案した新しい冷却の仕組みについて、会社は内容を公開する代わりに一定期間他社に使わせない権利を得るため、国に出願して審査を受けることにした。",
+  "confusable": [
+   "copyright",
+   "trade_secret",
+   "intellectual_property"
+  ]
+ },
+ {
+  "id": "trade_secret",
+  "ja": "営業秘密",
+  "en": "Trade Secret",
+  "abbr": "",
+  "aliases": [
+   "企業秘密"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "秘密として管理され、事業に有用で、公に知られていない技術上や営業上の情報。秘密として管理される限り保護され、登録は不要。",
+  "formula": "",
+  "point": "公開せず秘密管理で守る。管理を怠ると保護されない。",
+  "examples": [
+   "製品の配合を限られた社員だけが閲覧できるようにする",
+   "協力会社に開示する前に秘密保持の契約を結ぶ"
+  ],
+  "situation": "飲料会社は看板商品の配合を国に出願して公開することはせず、閲覧できる社員を限定し、記録に機密の表示を付けて厳重に管理し続けることで守っている。",
+  "confusable": [
+   "patent",
+   "nda",
+   "intellectual_property"
+  ]
+ },
+ {
+  "id": "nda",
+  "ja": "秘密保持契約（NDA）",
+  "en": "Non-Disclosure Agreement",
+  "abbr": "NDA",
+  "aliases": [
+   "機密保持契約",
+   "守秘義務契約"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "取引や検討の過程で開示する機密情報について、目的外の利用や第三者への開示を禁じる契約。協業や発注の前に結ぶことが多い。",
+  "formula": "",
+  "point": "機密情報を渡す前に結ぶ。開示の範囲、目的、期間を明確にする。",
+  "examples": [
+   "提案依頼の前に候補ベンダーと結び、仕様を開示する",
+   "共同研究の開始前に双方の情報の扱いを取り決める"
+  ],
+  "situation": "新製品の詳細な仕様を候補の委託先数社に見せて見積りを取る前に、法務部は、受け取った情報を検討以外の目的に使わず他社に漏らさないと約束する書面を各社と交わした。",
+  "confusable": [
+   "trade_secret",
+   "letter_of_intent"
+  ]
+ },
+ {
+  "id": "information_security",
+  "ja": "情報セキュリティ",
+  "en": "Information Security",
+  "abbr": "",
+  "aliases": [
+   "InfoSec"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "情報の機密性、完全性、可用性を保ち、不正アクセス、改ざん、漏えい、停止などの脅威から情報資産を守ること。",
+  "formula": "",
+  "point": "機密性・完全性・可用性の3要素で考える。設計段階から対策を組み込む。",
+  "examples": [
+   "権限のある人だけが設計データを閲覧できるようにする",
+   "重要システムの障害に備えて予備の環境を用意する"
+  ],
+  "situation": "案件で扱う設計データについて、許可された人だけが閲覧でき、内容が不正に書き換えられず、必要な時にいつでも使えるよう、アクセス権の設定や暗号化、予備環境の準備を行った。",
+  "confusable": [
+   "data_privacy",
+   "data_governance",
+   "business_continuity"
+  ]
+ },
+ {
+  "id": "business_continuity",
+  "ja": "事業継続計画（BCP）",
+  "en": "Business Continuity Plan",
+  "abbr": "BCP",
+  "aliases": [
+   "事業継続"
+  ],
+  "domain": "business",
+  "area": "コンプライアンス",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "災害、システム障害、感染症などの重大な事態が起きても、重要な業務を中断させないか、早期に再開するための方針と手順を定めた計画。",
+  "formula": "",
+  "point": "組織全体の重要業務が対象。個別リスクへの備えであるコンティンジェンシー計画と区別する。",
+  "examples": [
+   "本社が被災したら別拠点で受注業務を再開する手順を定める",
+   "停電時に重要システムを予備電源で動かす"
+  ],
+  "situation": "地震や大規模な停電で本社が使えなくなった場合に備え、受注や出荷などの重要な業務を何時間以内に、どの拠点で、誰が再開するかを定めた全社の計画を整備した。",
+  "confusable": [
+   "contingency_plan",
+   "information_security"
+  ]
+ },
+ {
+  "id": "ai_in_pm",
+  "ja": "プロジェクトマネジメントにおけるAI",
+  "en": "AI in Project Management",
+  "abbr": "",
+  "aliases": [
+   "AI活用"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "見積り、スケジュール作成、リスクの予兆検知、議事録や報告書の作成などのマネジメント業務を、AIで支援・自動化すること。最終判断と責任は人に残る。",
+  "formula": "",
+  "point": "AIは判断を支援する道具。出力は人が検証し、責任はPMが負う。",
+  "examples": [
+   "過去の案件データから遅延リスクの高い作業を示させる",
+   "会議の録音から議事録の下書きを自動で作らせる"
+  ],
+  "situation": "PMはツールに過去の案件の実績データを読み込ませ、遅れそうな作業の予測や報告書の下書きを自動で出させている。ただし内容は自分で確かめてから関係者に共有している。",
+  "confusable": [
+   "generative_ai",
+   "predictive_analytics",
+   "human_in_the_loop"
+  ]
+ },
+ {
+  "id": "generative_ai",
+  "ja": "生成AI",
+  "en": "Generative AI",
+  "abbr": "GenAI",
+  "aliases": [
+   "ジェネレーティブAI"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "大量のデータから学習したパターンをもとに、文章、画像、プログラムなどの新しいコンテンツを作り出すAI。指示文に応じて出力する。",
+  "formula": "",
+  "point": "便利だが誤りや機密漏えいのリスクがある。出力の検証と入力情報の管理が要る。",
+  "examples": [
+   "聞き取りメモから利用者ストーリーの案を作らせる",
+   "報告書の要約や翻訳の下書きを作らせる"
+  ],
+  "situation": "チームは、指示の文章を入力すると会議資料の文章や図の案、簡単なプログラムまで新たに作り出してくれるツールを使い始めた。ただし社外秘の情報は入力しない規則を設けた。",
+  "confusable": [
+   "large_language_model",
+   "ai_in_pm",
+   "machine_learning"
+  ]
+ },
+ {
+  "id": "responsible_ai",
+  "ja": "責任あるAI",
+  "en": "Responsible AI",
+  "abbr": "",
+  "aliases": [
+   "AI倫理",
+   "信頼できるAI"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "公平性、透明性、説明可能性、プライバシー、安全性、説明責任などに配慮してAIを開発・利用すること。そのための方針や体制も含む。",
+  "formula": "",
+  "point": "AIの利用でも倫理と法令が優先。偏りや不透明さを放置せず、人が責任を持つ。",
+  "examples": [
+   "採用選考の支援ツールに性別による偏りがないか検証する",
+   "AIの利用方針と承認手続きを社内で定める"
+  ],
+  "situation": "融資審査を支援するツールの導入にあたり、会社は特定の属性の申込者が不利に扱われないかを検証し、判断の根拠を説明できるようにし、最終決定は担当者が行う方針を定めた。",
+  "confusable": [
+   "ai_bias",
+   "explainable_ai",
+   "data_governance"
+  ]
+ },
+ {
+  "id": "data_driven_decision",
+  "ja": "データに基づく意思決定",
+  "en": "Data-Driven Decision Making",
+  "abbr": "",
+  "aliases": [
+   "データドリブン",
+   "エビデンスに基づく意思決定"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "状況判断型",
+  "tier": 2,
+  "definition": "勘や経験だけに頼らず、収集・分析したデータや事実を根拠に判断すること。仮説を立て、データで検証しながら決める。",
+  "formula": "",
+  "point": "意見が対立したらデータで確かめる。データの質と偏りにも注意する。",
+  "examples": [
+   "利用ログを分析して先に改善する画面を決める",
+   "過去の実績データから見積りの精度を見直す"
+  ],
+  "situation": "どの機能を先に改善するかでチーム内の意見が割れたため、PMは声の大きい人の意見に従わず、利用記録や問い合わせ件数を分析し、その結果を根拠に優先順位を決めた。",
+  "confusable": [
+   "predictive_analytics",
+   "alternatives_analysis"
+  ]
+ },
+ {
+  "id": "digital_transformation",
+  "ja": "デジタル・トランスフォーメーション（DX）",
+  "en": "Digital Transformation",
+  "abbr": "DX",
+  "aliases": [],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "デジタル技術を活用して、業務プロセスだけでなく製品やサービス、ビジネスモデル、組織文化までを変革し、新たな価値を生み出すこと。",
+  "formula": "",
+  "point": "単なるIT化や電子化ではなく、事業と組織の変革が本質。人への配慮が鍵。",
+  "examples": [
+   "店舗販売中心の会社が利用データを生かした定額制サービスへ転換する",
+   "紙の申請業務を見直し、手続き全体を作り直す"
+  ],
+  "situation": "老舗の製造業が、紙の帳票を電子化するだけでなく、製品に通信機能を付けて稼働データを集め、保守を定額のサービスとして売る事業へと、ビジネスの形そのものを変え始めた。",
+  "confusable": [
+   "organizational_change_management",
+   "rpa"
+  ]
+ },
+ {
+  "id": "machine_learning",
+  "ja": "機械学習",
+  "en": "Machine Learning",
+  "abbr": "ML",
+  "aliases": [],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "規則を人が明示的にプログラムするのではなく、データからパターンを学習させて予測や分類を行わせるAIの技術。学習データの質が結果を左右する。",
+  "formula": "",
+  "point": "データから規則を学ぶ。データの偏りはそのまま結果の偏りになる。",
+  "examples": [
+   "過去の不良品データから欠陥の発生を予測する",
+   "問い合わせの内容を自動で分類する"
+  ],
+  "situation": "担当者が判定の規則を一つずつ書く代わりに、過去数万件の不良品の検査記録をコンピューターに読み込ませ、データから傾向をつかませて新しい製品の不良を予測させた。",
+  "confusable": [
+   "generative_ai",
+   "predictive_analytics"
+  ]
+ },
+ {
+  "id": "large_language_model",
+  "ja": "大規模言語モデル（LLM）",
+  "en": "Large Language Model",
+  "abbr": "LLM",
+  "aliases": [],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "膨大な文章データで学習し、文脈から次に来る語を予測することで、自然な文章の理解と生成を行うAIモデル。対話型の生成AIの中核技術。",
+  "formula": "",
+  "point": "もっともらしい文章を作るが、事実の正しさは保証されない。",
+  "examples": [
+   "対話型の支援ツールに議事録の要約を依頼する",
+   "仕様書の文章から確認すべき質問の案を出させる"
+  ],
+  "situation": "社内の支援ツールは、膨大な量の文章で学習した仕組みを使い、入力された質問の文脈から続く言葉を予測して、人が書いたような自然な回答文を組み立てている。",
+  "confusable": [
+   "generative_ai",
+   "hallucination"
+  ]
+ },
+ {
+  "id": "prompt_engineering",
+  "ja": "プロンプト・エンジニアリング",
+  "en": "Prompt Engineering",
+  "abbr": "",
+  "aliases": [
+   "プロンプト設計"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "生成AIから目的に合った出力を得るため、指示文に役割、目的、条件、例、出力形式などを明確に盛り込んで設計・改善すること。",
+  "formula": "",
+  "point": "指示が具体的なほど出力の質が上がる。機密情報は入力しない。",
+  "examples": [
+   "「PMの立場で、3点に絞り、表形式で」と条件を付ける",
+   "良い出力の例を示してから同じ形式で作らせる"
+  ],
+  "situation": "生成AIに報告書の要約を頼んだら的外れだったため、担当者は、読み手が経営層であること、3点に絞ること、表で出すことを明記し、良い例も添えて指示の文章を作り直した。",
+  "confusable": [
+   "generative_ai",
+   "large_language_model"
+  ]
+ },
+ {
+  "id": "hallucination",
+  "ja": "ハルシネーション",
+  "en": "Hallucination",
+  "abbr": "",
+  "aliases": [
+   "幻覚"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "生成AIが、事実に基づかない内容や存在しない情報を、もっともらしく自信ありげに出力してしまう現象。",
+  "formula": "",
+  "point": "AIの出力は一次情報で裏付けを取る。重要な判断にそのまま使わない。",
+  "examples": [
+   "AIが示した法令の条文番号が実在しなかった",
+   "AIの要約に元の資料にない数値が加わっていた"
+  ],
+  "situation": "生成AIに業界の規制をまとめさせたところ、存在しない条文や架空の統計数値が、もっともらしい文章で自信ありげに含まれていた。担当者は原典で一つずつ確認した。",
+  "confusable": [
+   "ai_bias",
+   "large_language_model"
+  ]
+ },
+ {
+  "id": "ai_bias",
+  "ja": "AIバイアス",
+  "en": "AI Bias",
+  "abbr": "",
+  "aliases": [
+   "アルゴリズム・バイアス"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "学習データの偏りや設計上の問題により、AIの出力が特定の集団に不公平な結果をもたらす傾向。差別や誤った判断につながる。",
+  "formula": "",
+  "point": "データの偏りは結果の偏りになる。導入前と運用中に公平性を検証する。",
+  "examples": [
+   "過去の採用実績で学習したAIが特定の性別を低く評価した",
+   "一部地域のデータしかなく、他地域で予測精度が低い"
+  ],
+  "situation": "過去10年の採用実績を学習させた書類選考の支援ツールが、同じ経歴でも特定の性別の応募者を一貫して低く評価していることが、導入前の検証で判明した。",
+  "confusable": [
+   "hallucination",
+   "responsible_ai",
+   "cognitive_bias"
+  ]
+ },
+ {
+  "id": "human_in_the_loop",
+  "ja": "ヒューマン・イン・ザ・ループ",
+  "en": "Human-in-the-Loop",
+  "abbr": "HITL",
+  "aliases": [
+   "人間参加型"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "AIによる処理や判断の過程に人が関与し、出力の確認、修正、最終承認を行う仕組み。誤りや偏りのリスクを抑え、責任の所在を明確にする。",
+  "formula": "",
+  "point": "重要な判断はAI任せにせず、人が確認・承認する段階を組み込む。",
+  "examples": [
+   "AIが作った契約書の案を法務担当者が確認してから送る",
+   "不正検知の結果を担当者が審査して最終判断する"
+  ],
+  "situation": "保険金の請求審査で、ツールが不正の疑いがある案件を自動で振り分けるが、支払いを拒否するかどうかは必ず担当者が内容を確認し、最終的に承認する流れにした。",
+  "confusable": [
+   "responsible_ai",
+   "explainable_ai",
+   "ai_in_pm"
+  ]
+ },
+ {
+  "id": "explainable_ai",
+  "ja": "説明可能なAI（XAI）",
+  "en": "Explainable AI",
+  "abbr": "XAI",
+  "aliases": [],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "AIがなぜその出力や判断に至ったのかを、人が理解できる形で示せるようにする技術や考え方。透明性と信頼の確保に役立つ。",
+  "formula": "",
+  "point": "判断理由を示せないAIは、重要な意思決定での利用に課題がある。",
+  "examples": [
+   "融資判断に影響した主な要因を画面に表示する",
+   "需要予測の根拠となった変数を利用者に示す"
+  ],
+  "situation": "与信審査を支援するツールに、なぜその申込者の評価が低くなったのかを、収入や返済履歴など影響の大きかった要因とともに担当者が理解できる形で示す機能を加えた。",
+  "confusable": [
+   "responsible_ai",
+   "human_in_the_loop"
+  ]
+ },
+ {
+  "id": "predictive_analytics",
+  "ja": "予測分析",
+  "en": "Predictive Analytics",
+  "abbr": "",
+  "aliases": [
+   "予測アナリティクス"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "過去と現在のデータを統計手法や機械学習で分析し、将来の結果や起こりうる事象を予測すること。リスクの予兆把握や需要予測に使う。",
+  "formula": "",
+  "point": "過去の傾向から将来を推定する。前提が変われば精度が落ちる点に注意。",
+  "examples": [
+   "過去の案件データから完了が遅れる確率を推定する",
+   "販売履歴から来月の需要を見込む"
+  ],
+  "situation": "PMOは過去200件の案件の実績データを分析し、規模や要員の変動などの特徴から、現在進行中の案件のうち完了が遅れる可能性が高いものを事前に洗い出した。",
+  "confusable": [
+   "forecasting",
+   "machine_learning",
+   "data_driven_decision"
+  ]
+ },
+ {
+  "id": "rpa",
+  "ja": "RPA",
+  "en": "Robotic Process Automation",
+  "abbr": "RPA",
+  "aliases": [
+   "ロボティック・プロセス・オートメーション"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "人がパソコン上で行う定型的な操作を、ソフトウェアのロボットに記録・再現させて自動化する技術。規則が明確な繰り返し作業に向く。",
+  "formula": "",
+  "point": "定型作業の自動化。判断を伴う業務や業務自体の見直しは別に必要。",
+  "examples": [
+   "毎朝の売上データの集計と転記を自動化する",
+   "請求書の情報を基幹システムへ入力する作業を任せる"
+  ],
+  "situation": "経理部では毎月、複数のシステムから数字を写して表を作る単純作業に数日かかっていたため、画面操作を記録して再現するソフトに任せ、担当者は確認だけを行うようにした。",
+  "confusable": [
+   "digital_transformation",
+   "machine_learning"
+  ]
+ },
+ {
+  "id": "ai_agent",
+  "ja": "AIエージェント",
+  "en": "AI Agent",
+  "abbr": "",
+  "aliases": [
+   "エージェント型AI"
+  ],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "与えられた目標に向けて自ら手順を計画し、ツールの利用や情報の検索などの行動を複数段階にわたり実行するAI。人の監督のもとで使う。",
+  "formula": "",
+  "point": "単発の回答でなく行動を連続して実行する。権限の範囲と人の確認点を定める。",
+  "examples": [
+   "資料を調べ、報告書の案を作り、送付の準備までさせる",
+   "会議の日程候補を調べ、招待の下書きを作らせる"
+  ],
+  "situation": "担当者が「来週の顧客訪問を準備して」と頼むと、ツールが自分で手順を組み立て、関連資料を検索し、日程表を確認して、訪問資料の案と連絡文の下書きまでを順に作った。",
+  "confusable": [
+   "generative_ai",
+   "rpa",
+   "human_in_the_loop"
+  ]
+ },
+ {
+  "id": "data_governance",
+  "ja": "データ・ガバナンス",
+  "en": "Data Governance",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "AI・デジタル",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "組織がデータを資産として扱うため、データの品質、責任者、利用権限、保管、セキュリティなどの方針と責任を定めて管理する仕組み。",
+  "formula": "",
+  "point": "データ活用やAI導入の前提。データごとの責任者と品質基準を明確にする。",
+  "examples": [
+   "顧客データごとに責任部署と更新ルールを定める",
+   "AIの学習に使えるデータの範囲と承認手順を決める"
+  ],
+  "situation": "部署ごとに顧客情報の定義や更新方法がばらばらで分析結果が食い違ったため、会社はデータごとの責任者、品質の基準、誰がどの情報を使えるかの方針を全社で定めた。",
+  "confusable": [
+   "data_privacy",
+   "information_security",
+   "responsible_ai"
+  ]
+ },
+ {
+  "id": "sustainability",
+  "ja": "サステナビリティ",
+  "en": "Sustainability",
+  "abbr": "",
+  "aliases": [
+   "持続可能性"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "将来の世代の必要を損なわずに現在の必要を満たすという考え方。環境、社会、経済のバランスをとり、長期的に価値を生み続けることを目指す。",
+  "formula": "",
+  "point": "成果物のライフサイクル全体で、環境と社会への影響を考慮する。",
+  "examples": [
+   "建物の設計で運用時のエネルギー消費を抑える仕様を選ぶ",
+   "資材の調達先に労働環境と環境配慮の基準を求める"
+  ],
+  "situation": "新しい物流センターの計画で、建設時だけでなく何十年にわたる運用で環境や地域社会に与える影響を考え、将来の世代に負担を残さず長く価値を生み続ける設計方針を定めた。",
+  "confusable": [
+   "esg",
+   "triple_bottom_line",
+   "sdgs"
+  ]
+ },
+ {
+  "id": "esg",
+  "ja": "ESG",
+  "en": "Environmental, Social, and Governance",
+  "abbr": "ESG",
+  "aliases": [],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "環境、社会、ガバナンスの3つの観点で、企業の非財務的な取り組みや長期的なリスクを評価する枠組み。投資家の評価や企業の情報開示で使われる。",
+  "formula": "",
+  "point": "投資家による評価の視点が強い。3つ目は利益ではなくガバナンス。",
+  "examples": [
+   "投資家に温室効果ガス排出量や取締役会の構成を開示する",
+   "案件の選定で環境と人権のリスクを評価項目に加える"
+  ],
+  "situation": "機関投資家から、財務情報に加えて、温室効果ガスの排出削減、従業員の人権や多様性への対応、取締役会の監督体制という3つの観点での取り組みを開示するよう求められた。",
+  "confusable": [
+   "triple_bottom_line",
+   "sustainability",
+   "csr"
+  ]
+ },
+ {
+  "id": "triple_bottom_line",
+  "ja": "トリプル・ボトムライン",
+  "en": "Triple Bottom Line",
+  "abbr": "TBL",
+  "aliases": [
+   "3P（人・地球・利益）"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "企業の成果を、経済（利益）だけでなく、社会（人）と環境（地球）を加えた3つの側面で評価する考え方。",
+  "formula": "",
+  "point": "People・Planet・Profitの3つ。ESGの3要素（環境・社会・ガバナンス）と区別する。",
+  "examples": [
+   "案件の評価に利益、地域雇用、CO2削減の3指標を置く",
+   "報告書で財務成果と社会・環境の成果を併記する"
+  ],
+  "situation": "経営陣は、新工場の成功を利益の額だけで判断せず、地域の雇用や住民の暮らしへの貢献、自然環境への負荷の小ささを加えた3つの側面で評価すると決めた。",
+  "confusable": [
+   "esg",
+   "sustainability"
+  ]
+ },
+ {
+  "id": "sdgs",
+  "ja": "SDGs（持続可能な開発目標）",
+  "en": "Sustainable Development Goals",
+  "abbr": "SDGs",
+  "aliases": [],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "2015年に国連で採択された、2030年までの達成を目指す17の国際目標。貧困、教育、気候変動、ジェンダー平等など幅広い課題を扱う。",
+  "formula": "",
+  "point": "17の目標で期限は2030年。自らの活動をどの目標に結びつけるかを示す。",
+  "examples": [
+   "案件の目的を気候変動対策の目標に関連づけて説明する",
+   "調達方針で児童労働の排除をうたう"
+  ],
+  "situation": "会社は、2030年を期限として国際社会が合意した17の目標のうち、気候変動対策と働きがいに関する目標に自社の新事業がどう貢献するかを、統合報告書で示した。",
+  "confusable": [
+   "sustainability",
+   "esg"
+  ]
+ },
+ {
+  "id": "carbon_footprint",
+  "ja": "カーボン・フットプリント",
+  "en": "Carbon Footprint",
+  "abbr": "",
+  "aliases": [
+   "炭素の足跡"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "製品、活動、組織などが原材料の調達から廃棄までに排出する温室効果ガスの量を、CO2に換算して表したもの。",
+  "formula": "",
+  "point": "ライフサイクル全体の排出量をCO2換算で示す。削減目標の基準値になる。",
+  "examples": [
+   "製品1台の製造から廃棄までの排出量を算定して表示する",
+   "出張をオンライン会議に替えた削減量を記録する"
+  ],
+  "situation": "案件で調達する資材の生産、輸送、建設作業、将来の解体までに出る温室効果ガスの量を二酸化炭素に換算して合計し、資材の選定で減らせる量を比較した。",
+  "confusable": [
+   "ghg_scopes",
+   "life_cycle_assessment"
+  ]
+ },
+ {
+  "id": "ghg_scopes",
+  "ja": "スコープ1・2・3排出量",
+  "en": "Scope 1, 2, and 3 Emissions",
+  "abbr": "",
+  "aliases": [
+   "GHG排出量の区分"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "温室効果ガス排出の区分。1は自社の直接排出、2は購入した電気や熱の使用に伴う間接排出、3はそれ以外の取引先や製品使用などの間接排出。",
+  "formula": "",
+  "point": "プロジェクトのスコープとは無関係。取引先や製品使用の排出は3に入る。",
+  "examples": [
+   "自社工場のボイラーの燃焼による排出は1",
+   "部品メーカーが製造時に出す排出は3"
+  ],
+  "situation": "排出量を集計する際、自社工場の燃料燃焼による分、購入した電力の使用に伴う分、部品の仕入先や販売後の製品使用で生じる分の3つに区分して報告した。",
+  "confusable": [
+   "carbon_footprint",
+   "esg"
+  ]
+ },
+ {
+  "id": "circular_economy",
+  "ja": "サーキュラー・エコノミー",
+  "en": "Circular Economy",
+  "abbr": "",
+  "aliases": [
+   "循環型経済",
+   "循環経済"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "資源を採って作り捨てる一方向の経済ではなく、製品や素材を再利用、修理、再資源化して循環させ、廃棄物と資源消費を最小にする経済の仕組み。",
+  "formula": "",
+  "point": "設計段階から再利用や分解のしやすさを考える。単なるリサイクルより広い。",
+  "examples": [
+   "分解しやすい設計にして部品を回収・再利用する",
+   "製品を貸し出し、回収後に修理して再提供する"
+  ],
+  "situation": "家具メーカーは、製品を売り切って終わりにせず、使い終えた製品を回収して修理し再販し、使えない部材は素材に戻して新製品に使う事業の仕組みを設計した。",
+  "confusable": [
+   "sustainability",
+   "life_cycle_assessment"
+  ]
+ },
+ {
+  "id": "csr",
+  "ja": "企業の社会的責任（CSR）",
+  "en": "Corporate Social Responsibility",
+  "abbr": "CSR",
+  "aliases": [],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "企業が利益の追求だけでなく、従業員、地域社会、環境など幅広い利害関係者への影響に責任を持ち、自主的に社会に配慮した行動をとること。",
+  "formula": "",
+  "point": "企業側の自主的な責任の考え方。投資家が評価する観点のESGと区別する。",
+  "examples": [
+   "工場周辺の地域で環境保全活動を行う",
+   "取引先に人権と労働環境の基準を守るよう求める"
+  ],
+  "situation": "建設会社は法令で求められていなくても、工事現場の周辺住民への騒音の配慮や地域の清掃活動、下請け企業の労働環境の改善に、自らの務めとして取り組むことを宣言した。",
+  "confusable": [
+   "esg",
+   "sustainability",
+   "ethics_code"
+  ]
+ },
+ {
+  "id": "greenwashing",
+  "ja": "グリーンウォッシング",
+  "en": "Greenwashing",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "実態が伴わないのに、製品や企業の活動を環境に配慮しているかのように誇張して見せること。信頼の失墜や規制上の問題につながる。",
+  "formula": "",
+  "point": "根拠のない環境配慮の主張は避ける。主張にはデータの裏付けが要る。",
+  "examples": [
+   "一部の部品を再生材にしただけで「地球にやさしい」と広告する",
+   "根拠を示さずに排出ゼロをうたう"
+  ],
+  "situation": "ある企業が、製品のごく一部に再生素材を使っただけなのに、全体が環境にやさしいかのような広告を大々的に打ち、根拠を問われて答えられず批判を受けた。",
+  "confusable": [
+   "csr",
+   "esg"
+  ]
+ },
+ {
+  "id": "life_cycle_assessment",
+  "ja": "ライフサイクル・アセスメント（LCA）",
+  "en": "Life Cycle Assessment",
+  "abbr": "LCA",
+  "aliases": [],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "製品やサービスの原材料の採取から製造、輸送、使用、廃棄までの全段階で、環境に与える影響を定量的に評価する手法。",
+  "formula": "",
+  "point": "環境への影響を全段階で評価する。費用の総額を見るライフサイクル・コスティングと区別する。",
+  "examples": [
+   "2種類の包装材の環境負荷を製造から廃棄まで比べる",
+   "建材の選定で全段階の資源消費と排出を評価する"
+  ],
+  "situation": "2種類の外装材のどちらを使うかを決めるため、原料の採掘、製造、輸送、建物での使用、解体と廃棄までの各段階で生じる環境への負荷を定量的に評価し比較した。",
+  "confusable": [
+   "life_cycle_costing",
+   "carbon_footprint",
+   "circular_economy"
+  ]
+ },
+ {
+  "id": "sustainable_procurement",
+  "ja": "持続可能な調達",
+  "en": "Sustainable Procurement",
+  "abbr": "",
+  "aliases": [
+   "グリーン調達",
+   "責任ある調達"
+  ],
+  "domain": "business",
+  "area": "サステナビリティ",
+  "type": "状況判断型",
+  "tier": 3,
+  "definition": "価格や品質だけでなく、環境への負荷、人権、労働環境、地域社会への影響も考慮して、調達先や調達品を選ぶこと。",
+  "formula": "",
+  "point": "発注先の選定基準に環境・社会の項目を入れ、価格だけで選ばない。",
+  "examples": [
+   "選定基準に再生材の使用率と労働環境の監査結果を加える",
+   "取引先に行動規範への同意を求める"
+  ],
+  "situation": "制服の発注先を選ぶにあたり、価格と品質に加えて、工場の労働環境や児童労働がないこと、素材の環境負荷を評価項目に入れ、取引先に現地監査の受け入れを求めた。",
+  "confusable": [
+   "source_selection_criteria",
+   "csr"
+  ]
+ }
+]

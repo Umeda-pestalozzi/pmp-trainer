@@ -1,0 +1,1875 @@
+[
+ {
+  "id": "project",
+  "ja": "プロジェクト",
+  "en": "Project",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "独自のプロダクト、サービス、所産を創造するために行う有期的な取り組み。始まりと終わりがあり、目的を達成するか中止されると終わる。",
+  "formula": "",
+  "point": "「有期性」と「独自性」が決め手。終わりなく繰り返す業務は定常業務でありこれに当たらない。",
+  "examples": [
+   "新製品の開発を1年間で行い市場に投入する",
+   "社屋の移転を期限までに完了させる"
+  ],
+  "situation": "会社が新しい会員向けアプリを作ることを決めた。開始日と終了予定日が決まり、他社にない独自の機能を備えた一度きりの成果を生み出すため、各部署から人を集めて取り組む。",
+  "confusable": [
+   "operations",
+   "program"
+  ]
+ },
+ {
+  "id": "operations",
+  "ja": "定常業務",
+  "en": "Operations",
+  "abbr": "",
+  "aliases": [
+   "オペレーション",
+   "継続業務"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "組織が継続的に繰り返し行う業務。終わりを定めず、既存の製品やサービスを提供し続けることで事業を維持する。",
+  "formula": "",
+  "point": "終わりがなく反復的なのが特徴。プロジェクトの成果は終結時にこちらへ引き継がれる。",
+  "examples": [
+   "コールセンターが毎日問い合わせに対応する",
+   "経理部が毎月の決算処理を行う"
+  ],
+  "situation": "工場では同じ製品を毎日同じ手順で製造し、出荷している。終了日は定められておらず、事業が続く限り繰り返し行われる仕事である。",
+  "confusable": [
+   "project",
+   "handover"
+  ]
+ },
+ {
+  "id": "program",
+  "ja": "プログラム",
+  "en": "Program",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "個別に管理するよりも大きなベネフィットを得るため、互いに関連するプロジェクトや補助的な活動をまとめて調整・管理するもの。",
+  "formula": "",
+  "point": "構成要素が「相互に関連」し共通のベネフィット実現を目指すのが決め手。関連が不要ならポートフォリオ。",
+  "examples": [
+   "新空港の開業に向け滑走路・ターミナル・交通網の事業を一体で管理",
+   "全社システム刷新で依存し合う複数の開発を束ねる"
+  ],
+  "situation": "新しい都市交通網の開業に向け、線路建設、車両調達、駅舎建設、運行システム開発を、互いの依存関係を調整しながら一体で管理し、開業による便益をまとめて実現しようとしている。",
+  "confusable": [
+   "portfolio",
+   "project",
+   "program_management"
+  ]
+ },
+ {
+  "id": "portfolio",
+  "ja": "ポートフォリオ",
+  "en": "Portfolio",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "戦略目標を達成するために、ひとまとまりで管理されるプロジェクト、プログラム、定常業務などの集まり。構成要素どうしが関連している必要はない。",
+  "formula": "",
+  "point": "戦略との整合と投資の優先順位付けが目的。構成要素が互いに無関係でもよい点がプログラムとの違い。",
+  "examples": [
+   "経営企画部が全社の投資案件を評価して優先順位を決める",
+   "戦略変更に合わせ一部案件を中止し別案件に資源を回す"
+  ],
+  "situation": "経営層が社内の新製品開発、基幹システム更新、海外拠点設立など互いに関係のない案件を並べ、会社の戦略にどれだけ貢献するかで評価し、どれに投資するかの優先順位を決めている。",
+  "confusable": [
+   "program",
+   "portfolio_management"
+  ]
+ },
+ {
+  "id": "project_life_cycle",
+  "ja": "プロジェクト・ライフサイクル",
+  "en": "Project Life Cycle",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト・ライフ・サイクル"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "プロジェクトが開始から完了までにたどる一連のフェーズ。予測型、反復型、漸進型、適応型、ハイブリッドなど、開発アプローチによって形が変わる。",
+  "formula": "",
+  "point": "取り組みの始まりから終わりまでの段階。製品の誕生から撤退までを指す語とは範囲が違う。",
+  "examples": [
+   "構想→設計→構築→テスト→移行の各フェーズで進める",
+   "立ち上げ後、短い反復を繰り返して段階的にリリースする"
+  ],
+  "situation": "計画の初めに、この取り組みを構想、設計、構築、テスト、本番移行という段階に分け、開始から完了までどの順に進めるかを決めた。完了後の製品の販売や撤退までは含めない。",
+  "confusable": [
+   "product_life_cycle",
+   "phase_gate",
+   "predictive_approach"
+  ]
+ },
+ {
+  "id": "phase_gate",
+  "ja": "フェーズ・ゲート",
+  "en": "Phase Gate",
+  "abbr": "",
+  "aliases": [
+   "ステージ・ゲート",
+   "フェーズ・レビュー",
+   "キル・ポイント"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "フェーズの終わりに設けるレビューの場。それまでの成果や状況を評価し、次のフェーズへ進むか、修正して続けるか、中止するかを判断する。",
+  "formula": "",
+  "point": "「続行・修正・中止」を判断する節目。ビジネスケースに照らして継続の妥当性を確かめる。",
+  "examples": [
+   "設計フェーズ終了時に経営層が次の開発投資を承認する",
+   "試作評価の結果が悪く、次の段階に進まず中止を決める"
+  ],
+  "situation": "設計段階が終わった時点で、スポンサーと経営層が成果物と事業性を見直す会議を開いた。ここで次の段階へ進むか、やり直すか、取りやめるかを決める。",
+  "confusable": [
+   "project_life_cycle",
+   "milestone"
+  ]
+ },
+ {
+  "id": "product_life_cycle",
+  "ja": "プロダクト・ライフサイクル",
+  "en": "Product Life Cycle",
+  "abbr": "",
+  "aliases": [
+   "製品ライフサイクル"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "プロダクトが構想・開発・導入から成長、成熟を経て、衰退・撤退に至るまでの一連の段階。通常はその中に複数のプロジェクトを含む。",
+  "formula": "",
+  "point": "製品の一生を指し、その中に複数のプロジェクトが入りうる。プロジェクトの段階とは範囲が異なる。",
+  "examples": [
+   "新機種の開発、改良版の投入、販売終了までを一連で捉える",
+   "成熟期に入った製品の延命策を検討する"
+  ],
+  "situation": "ある家電製品について、企画・開発から市場投入、改良版の追加、売上の伸び悩み、販売終了とサポート打ち切りまで、製品の誕生から退場までの流れ全体を整理している。",
+  "confusable": [
+   "project_life_cycle"
+  ]
+ },
+ {
+  "id": "deliverable",
+  "ja": "成果物",
+  "en": "Deliverable",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "プロセスやフェーズ、プロジェクトを完了するために作り出す、検証可能な固有のプロダクト、所産、サービス提供能力。",
+  "formula": "",
+  "point": "作り出す「モノ」そのもの。それを使って得られる便益や変化はアウトカムとして区別する。",
+  "examples": [
+   "設計書、試作品、完成したソフトウェア",
+   "研修教材と実施済みの研修"
+  ],
+  "situation": "契約に従い、チームは完成した業務システム、操作マニュアル、テスト結果報告書を作成して顧客に提出した。どれも検証できる具体的な作り物である。",
+  "confusable": [
+   "outcome",
+   "verified_deliverables",
+   "work_package"
+  ]
+ },
+ {
+  "id": "outcome",
+  "ja": "成果（アウトカム）",
+  "en": "Outcome",
+  "abbr": "",
+  "aliases": [
+   "アウトカム"
+  ],
+  "domain": "business",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "プロセスやプロジェクトの結果として生じる最終的な結果や影響。作り出した物そのものではなく、それがもたらす変化や便益を指す。",
+  "formula": "",
+  "point": "現行試験は作った物の提出より価値の実現を重視する。「何を作ったか」ではなく「何が変わったか」。",
+  "examples": [
+   "新システム導入で受注処理時間が半減した",
+   "研修後に顧客満足度が向上した"
+  ],
+  "situation": "新しい予約システムは予定どおり納品された。スポンサーが本当に評価しているのは、その導入によって電話受付の待ち時間が減り、来店客数が増えたという変化である。",
+  "confusable": [
+   "deliverable",
+   "business_value",
+   "benefits_realization"
+  ]
+ },
+ {
+  "id": "requirements",
+  "ja": "要求事項",
+  "en": "Requirements",
+  "abbr": "",
+  "aliases": [
+   "要件",
+   "要求"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "ビジネスニーズを満たすために、プロダクト、サービス、所産が備えなければならない条件や能力。",
+  "formula": "",
+  "point": "測定・検証できる形で文書化する。ビジネス、ステークホルダー、ソリューション、移行などの種類がある。",
+  "examples": [
+   "「1秒以内に検索結果を表示する」という条件",
+   "「既存会員データを移行できる」という条件"
+  ],
+  "situation": "顧客は「月末の締め処理を2時間以内で終えたい」「スマホからも承認したい」と述べた。どちらも事業上のニーズを満たすために完成品が備えるべき個々の条件や能力で、のちに満たしたかを確かめる対象となる。",
+  "confusable": [
+   "acceptance_criteria",
+   "project_scope",
+   "requirements_documentation"
+  ]
+ },
+ {
+  "id": "requirements_management_plan",
+  "ja": "要求事項マネジメント計画書",
+  "en": "Requirements Management Plan",
+  "abbr": "",
+  "aliases": [
+   "要求事項管理計画書"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "要求事項をどのように分析し、文書化し、管理するかを定めた計画。優先順位付けの手順、追跡の方法、構成管理の進め方も含む。",
+  "formula": "",
+  "point": "要求事項「の管理方法」を定める文書。要求事項そのものの一覧ではない点に注意。",
+  "examples": [
+   "要求事項の優先度の付け方と承認者を定める",
+   "要求変更の記録方法と追跡する属性を決める"
+  ],
+  "situation": "計画段階で、顧客の要望をどう分析し、どう優先順位を付け、変更が出たらどう記録して追跡するかという進め方を文書にまとめた。個々の要望の中身はまだ書かれていない。",
+  "confusable": [
+   "scope_management_plan",
+   "requirements_documentation",
+   "rtm"
+  ]
+ },
+ {
+  "id": "scope_management_plan",
+  "ja": "スコープ・マネジメント計画書",
+  "en": "Scope Management Plan",
+  "abbr": "",
+  "aliases": [
+   "スコープ管理計画書"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "スコープをどのように定義し、作業を分解し、完成した成果物を受け入れ、管理するかを定めた計画。PM計画書の一部をなす。",
+  "formula": "",
+  "point": "記述書やWBSの作り方・受入れ方を定める「方法」の文書。範囲の中身自体は記述書に書く。",
+  "examples": [
+   "WBSの作成手順と承認者を定める",
+   "成果物の公式な受入れ手続きを決めておく"
+  ],
+  "situation": "計画の初期に、作業範囲の記述をどう作り、作業をどう分解して階層化し、完成した成果物を誰がどの手続きで正式に受け取るかという進め方を文書にした。",
+  "confusable": [
+   "requirements_management_plan",
+   "scope_statement",
+   "change_management_plan"
+  ]
+ },
+ {
+  "id": "rtm",
+  "ja": "要求事項トレーサビリティ・マトリックス",
+  "en": "Requirements Traceability Matrix",
+  "abbr": "RTM",
+  "aliases": [
+   "トレーサビリティ・マトリックス"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "各要求事項を、その発生元から、対応する成果物、設計、テストまで結び付けて追跡できるようにした表。",
+  "formula": "",
+  "point": "要求が漏れなく成果物に反映され、事業目標につながっているかを確認する道具。",
+  "examples": [
+   "要求ごとに対応する設計書の章とテストケース番号を記録",
+   "要求の出どころの部署と承認日を追跡する"
+  ],
+  "situation": "顧客から出た要望の一つひとつに番号を振り、どの事業目標から出たものか、どの設計とテストで扱われるかを行と列で結び付けた表を作った。抜け漏れがあればすぐに分かる。",
+  "confusable": [
+   "requirements_documentation",
+   "wbs_dictionary",
+   "requirements_management_plan"
+  ]
+ },
+ {
+  "id": "scope_statement",
+  "ja": "プロジェクト・スコープ記述書",
+  "en": "Project Scope Statement",
+  "abbr": "",
+  "aliases": [
+   "スコープ記述書"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "プロジェクトのスコープ、主要な成果物、受入れ基準、除外事項を記述した文書。何を作り何を作らないかの共通理解の土台となる。",
+  "formula": "",
+  "point": "「何をやらないか（除外事項）」を明記するのが特徴。WBS・WBS辞書と合わせてベースラインを構成する。",
+  "examples": [
+   "範囲外としてデータ移行を明記する",
+   "主要成果物とその受入れ基準を一覧化する"
+  ],
+  "situation": "計画段階で、作る製品の特徴、主要な成果物とその合格条件、そして「旧システムのデータ移行は含まない」という対象外の事項を一つの文書に明記した。",
+  "confusable": [
+   "project_charter",
+   "scope_management_plan",
+   "wbs_dictionary"
+  ]
+ },
+ {
+  "id": "wbs_dictionary",
+  "ja": "WBS辞書",
+  "en": "WBS Dictionary",
+  "abbr": "",
+  "aliases": [
+   "WBSディクショナリー"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "WBSの各要素について、作業内容、担当組織、マイルストーン、必要な資源、品質要求などの詳細情報をまとめた文書。",
+  "formula": "",
+  "point": "WBSの各要素を補足説明する文書。WBS・スコープ記述書と並ぶスコープ・ベースラインの構成要素。",
+  "examples": [
+   "作業パッケージごとに作業内容と完了基準を記載する",
+   "コントロール・アカウント番号と担当者を記す"
+  ],
+  "situation": "作業を階層に分けた図だけでは各箱の中身が分からないため、それぞれの作業について内容、担当部署、完了基準、必要な資源、期限を記した詳細な説明書を作った。",
+  "confusable": [
+   "wbs",
+   "scope_statement",
+   "work_package"
+  ]
+ },
+ {
+  "id": "decomposition",
+  "ja": "要素分解",
+  "en": "Decomposition",
+  "abbr": "",
+  "aliases": [
+   "分解"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "プロジェクトのスコープや成果物を、管理しやすい小さな構成要素へと段階的に分割していく技法。",
+  "formula": "",
+  "point": "WBS作成の主要技法。作業パッケージの水準まで分けるが、細かくしすぎると管理負担が増える。",
+  "examples": [
+   "「新Webサイト」をページ設計、開発、テストへ分割する",
+   "「研修」を教材作成、会場手配、実施に分ける"
+  ],
+  "situation": "「新店舗開設」という大きな成果を、内装、設備、採用、販促へと分け、さらにそれぞれを見積りと担当割当てができる大きさになるまで細かく分割していった。",
+  "confusable": [
+   "wbs",
+   "work_package",
+   "product_analysis"
+  ]
+ },
+ {
+  "id": "hundred_percent_rule",
+  "ja": "100%ルール",
+  "en": "100% Rule",
+  "abbr": "",
+  "aliases": [
+   "100パーセント・ルール"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "WBSの下位要素の合計が、上位要素の作業範囲を過不足なく表すべきだという原則。WBS全体ではプロジェクトの全作業を含む。",
+  "formula": "",
+  "point": "範囲外の作業は含めず、必要な作業は漏らさない。プロジェクト管理の作業も含めるのがポイント。",
+  "examples": [
+   "子要素の合計で親要素の作業をちょうど表す",
+   "プロジェクト管理の作業もWBSに入れる"
+  ],
+  "situation": "作業分解の図をレビューしたところ、ある親要素の下位の作業を全部足しても親が表す作業に足りない部分があった。逆に範囲外の作業も紛れ込んでいたため、両方を修正した。",
+  "confusable": [
+   "decomposition",
+   "wbs"
+  ]
+ },
+ {
+  "id": "accepted_deliverables",
+  "ja": "受入れ済み成果物",
+  "en": "Accepted Deliverables",
+  "abbr": "",
+  "aliases": [
+   "受け入れ済み成果物"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "スコープの妥当性確認で、顧客やスポンサーが受入れ基準を満たすと正式に承認し、署名した成果物。",
+  "formula": "",
+  "point": "品質コントロールで検証済み→妥当性確認で受入れ済みの順。受け入れるのは顧客側。",
+  "examples": [
+   "顧客がレビューで検収書に署名した完成画面",
+   "スポンサーが承認した最終報告書"
+  ],
+  "situation": "顧客が合意済みの基準に照らして確認し、検収書に署名した完成品と、その署名済み書類がPMの手元にそろった。これらは終結の手続きに回され、正式な引き渡しと契約の締めの根拠として使われる。",
+  "confusable": [
+   "verified_deliverables",
+   "validate_scope"
+  ]
+ },
+ {
+  "id": "verified_deliverables",
+  "ja": "検証済み成果物",
+  "en": "Verified Deliverables",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "品質のコントロールで、要求事項や仕様に適合していることが確かめられた完成済みの成果物。スコープの妥当性確認へのインプットとなる。",
+  "formula": "",
+  "point": "チーム内部の品質チェックを通った段階。顧客の正式な承認はまだで、次に妥当性確認へ回す。",
+  "examples": [
+   "社内テストで全項目に合格した機能",
+   "検査部門が寸法を確認した部品"
+  ],
+  "situation": "開発チームが作った画面を品質担当が仕様書と照らしてテストし、すべての項目で合格を確認した。まだ顧客には見せておらず、次は顧客のレビューにかける予定である。",
+  "confusable": [
+   "accepted_deliverables",
+   "control_quality",
+   "verification"
+  ]
+ },
+ {
+  "id": "context_diagram",
+  "ja": "コンテキスト・ダイアグラム",
+  "en": "Context Diagram",
+  "abbr": "",
+  "aliases": [
+   "コンテキスト図",
+   "システム・コンテキスト図"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "業務システムとそれに関わる人や他システムとの間の入出力のやり取りを図示し、プロダクト・スコープの境界を視覚化する図。",
+  "formula": "",
+  "point": "スコープ・モデルの一つ。システムを中心に置き、外部の関係者とのやり取りを矢印で表す。",
+  "examples": [
+   "受注システムと顧客、倉庫、会計システムのやり取りを描く",
+   "新アプリとどの外部サービスがつながるか示す"
+  ],
+  "situation": "要望を整理するため、中央に新しい受注システムを置き、その周りに顧客、倉庫担当者、会計システムを配置して、それぞれと何をやり取りするかを矢印で描いた。",
+  "confusable": [
+   "prototype",
+   "product_analysis"
+  ]
+ },
+ {
+  "id": "prototype",
+  "ja": "プロトタイプ",
+  "en": "Prototype",
+  "abbr": "",
+  "aliases": [
+   "試作品",
+   "モックアップ"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "本番のものを作る前に、期待するプロダクトの模型や試作版を提供し、要求事項についてのフィードバックを早期に得る手法。",
+  "formula": "",
+  "point": "抽象的な要求を具体的な形にして早く反応を得る。試作と反応の反復が段階的詳細化を支える。",
+  "examples": [
+   "画面の動きだけを再現した簡易版を利用者に触ってもらう",
+   "外形の模型を作り操作感を確認する"
+  ],
+  "situation": "利用者が文章の説明だけでは要望を固められなかったため、チームは画面遷移だけ動く簡易版を作って触ってもらい、その反応をもとに要望を見直した。",
+  "confusable": [
+   "mvp",
+   "context_diagram"
+  ]
+ },
+ {
+  "id": "focus_group",
+  "ja": "フォーカス・グループ",
+  "en": "Focus Group",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "事前に選んだステークホルダーや専門家を集め、進行役のもとで、提案された製品やサービスへの期待や意見を引き出す手法。",
+  "formula": "",
+  "point": "進行役が進める対話形式の意見収集。部門横断で要求を定義・調整する場は別の手法。",
+  "examples": [
+   "想定利用者8人を集め新サービスの印象を話し合ってもらう",
+   "子育て世代の代表に試作品の感想を聞く"
+  ],
+  "situation": "新しい家計簿アプリについて、対象となる利用者層から選んだ数名を集め、進行役が質問を投げかけながら期待や不満を自由に語ってもらう場を設けた。",
+  "confusable": [
+   "facilitated_workshop",
+   "interviews"
+  ]
+ },
+ {
+  "id": "facilitated_workshop",
+  "ja": "ファシリテーション型ワークショップ",
+  "en": "Facilitated Workshop",
+  "abbr": "",
+  "aliases": [
+   "ファシリテーション・ワークショップ"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "部門横断の主要なステークホルダーを集め、集中的に議論して要求事項を定義し、意見の相違を早期に調整する場。",
+  "formula": "",
+  "point": "立場の異なる関係者の合意形成と要求の調整に強い。JADやQFDはこの代表例。",
+  "examples": [
+   "営業・開発・保守の代表を集め要件を2日で固める",
+   "業務部門とIT部門が一緒に優先要件を決める"
+  ],
+  "situation": "営業、製造、品質保証の各部の代表者が一堂に会し、進行役のもとで集中的に議論して、互いに食い違っていた要望を調整し、共通の要求として合意した。",
+  "confusable": [
+   "focus_group",
+   "brainstorming"
+  ]
+ },
+ {
+  "id": "moscow",
+  "ja": "MoSCoW法",
+  "en": "MoSCoW Method",
+  "abbr": "MoSCoW",
+  "aliases": [
+   "MoSCoW分析"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "要求事項を「必須」「すべき」「できれば」「今回はしない」の4分類に分けて優先順位を付ける手法。",
+  "formula": "",
+  "point": "Must／Should／Could／Won'tの頭文字。期限内に何を必ず届けるかを決めるのに使う。",
+  "examples": [
+   "リリース1でログインを必須、デザイン変更を今回対象外とする",
+   "予算削減時に「できれば」の機能から外す"
+  ],
+  "situation": "限られた期限で何を届けるか決めるため、機能を「絶対に必要」「入れるべき」「余裕があれば」「今回は見送る」の4つの箱に分けてステークホルダーと合意した。",
+  "confusable": [
+   "kano_model",
+   "value_based_prioritization"
+  ]
+ },
+ {
+  "id": "kano_model",
+  "ja": "狩野モデル",
+  "en": "Kano Model",
+  "abbr": "",
+  "aliases": [
+   "カノ・モデル"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "顧客満足に与える影響の違いから、製品の特性を当たり前品質、一元的品質、魅力品質などに分類する考え方。",
+  "formula": "",
+  "point": "「無くて当然不満」「多いほど満足」「あると感動」の区別。満たしても満足が上がらない特性もある。",
+  "examples": [
+   "スマホで通話できるのは当然、想定外の便利機能は感動を生む",
+   "予約確認メールは無ければ不満、あっても加点にならない"
+  ],
+  "situation": "機能の優先度を決めるため、利用者調査で「あると嬉しいが無くても不満はない機能」と「無いと強い不満が出るがあっても当然視される機能」を区別して整理した。",
+  "confusable": [
+   "moscow"
+  ]
+ },
+ {
+  "id": "integrated_change_control",
+  "ja": "統合変更管理",
+  "en": "Perform Integrated Change Control",
+  "abbr": "",
+  "aliases": [
+   "統合変更管理プロセス"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "状況判断型",
+  "tier": 1,
+  "definition": "すべての変更要求をレビューし、承認・却下を判断し、成果物、計画書、文書への変更を管理して結果を伝えるプロセス。",
+  "formula": "",
+  "point": "まず影響を分析し、定められた承認者（CCBなど）の判断を経てからベースラインに反映する。独断で実施しない。",
+  "examples": [
+   "顧客からの機能追加要求をCCBで審議する",
+   "承認された変更を計画書に反映し関係者に通知する"
+  ],
+  "situation": "顧客から機能追加の申し入れがあった。PMはすぐに作業へ着手せず、スケジュールやコストへの影響を分析し、所定の委員会で承認された後に計画を更新して関係者へ知らせた。",
+  "confusable": [
+   "change_request",
+   "ccb",
+   "configuration_management"
+  ]
+ },
+ {
+  "id": "change_log",
+  "ja": "変更ログ",
+  "en": "Change Log",
+  "abbr": "",
+  "aliases": [
+   "変更履歴"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "プロジェクト中に提出された変更要求とその状態（承認、却下、保留など）を記録した文書。",
+  "formula": "",
+  "point": "却下された変更も含めて記録し、関係者に結果を伝える根拠にする。課題ログとは別物。",
+  "examples": [
+   "変更要求ごとに提出日、内容、判断結果を一覧化する",
+   "却下された仕様追加も理由とともに残す"
+  ],
+  "situation": "プロジェクトで出されたすべての修正の申し入れについて、提出日、内容、承認・却下・保留の判断、判断日を一覧にして記録している。却下されたものも消さずに残す。",
+  "confusable": [
+   "issue_log",
+   "change_request",
+   "approved_change_requests"
+  ]
+ },
+ {
+  "id": "configuration_management",
+  "ja": "構成管理",
+  "en": "Configuration Management",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "成果物や文書の版と仕様を識別・記録し、どの版が最新で承認済みかを管理する活動。変更が正しく反映されているかの確認も含む。",
+  "formula": "",
+  "point": "「版と仕様」の管理が中心。変更を承認するかどうかの判断を扱う変更管理とは区別する。",
+  "examples": [
+   "設計書の版番号と承認日を管理する",
+   "ソースコードのリリース版を識別して保管する"
+  ],
+  "situation": "設計書が何度も改訂され、どれが承認済みの最新版か分からなくなった。そこで各文書と部品に識別番号と版を付けて記録し、変更が正しい版に反映されているかを監査する仕組みを作った。",
+  "confusable": [
+   "integrated_change_control",
+   "change_log"
+  ]
+ },
+ {
+  "id": "issue_log",
+  "ja": "課題ログ",
+  "en": "Issue Log",
+  "abbr": "",
+  "aliases": [
+   "課題登録簿",
+   "課題管理表"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "すでに発生している課題を記録し、担当者、期限、対応状況、解決策を追跡して、解決まで管理するための文書。",
+  "formula": "",
+  "point": "起きている問題を管理するのがこれ。まだ起きていない不確実な事象はリスク登録簿で扱う。",
+  "examples": [
+   "「テスト環境が未整備」を担当者と期限付きで記録",
+   "部署間の意見対立を追跡して解決まで管理する"
+  ],
+  "situation": "テスト用の機器が届かず作業が止まっているという問題が発生した。PMはこれを一覧表に書き込み、対応の担当者と解決期限を決め、毎週の会議で状況を更新している。",
+  "confusable": [
+   "risk_register",
+   "issue",
+   "change_log"
+  ]
+ },
+ {
+  "id": "assumption_log",
+  "ja": "前提条件ログ",
+  "en": "Assumption Log",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "プロジェクトで置いた前提条件と制約条件を記録し、その妥当性を継続的に確認するための文書。",
+  "formula": "",
+  "point": "立ち上げ時から作り、前提が崩れればリスクや課題として扱う。前提も制約も記録する。",
+  "examples": [
+   "「主要メンバーは4月から専任」という仮定を記録する",
+   "「予算上限1億円」という制限を記す"
+  ],
+  "situation": "立ち上げ時、「必要な人材は4月から専任で参加できる」「既存サーバーをそのまま使える」と仮定した事項と、予算上限などの制限を一覧に書き出し、定期的に正しいか見直すことにした。",
+  "confusable": [
+   "assumption",
+   "constraint",
+   "issue_log"
+  ]
+ },
+ {
+  "id": "pmis",
+  "ja": "プロジェクトマネジメント情報システム（PMIS）",
+  "en": "Project Management Information System",
+  "abbr": "PMIS",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "スケジュール作成ソフト、構成管理システム、情報の収集・配布システムなど、プロジェクトの情報を扱うITツール群。",
+  "formula": "",
+  "point": "組織のプロセス資産ではなく組織体の環境要因に分類される点が問われやすい。",
+  "examples": [
+   "クラウドの工程管理ツールで進捗を共有する",
+   "課題と変更要求を一元管理するシステム"
+  ],
+  "situation": "社内では、スケジュール作成ソフト、課題管理ツール、文書の版管理、自動通知機能をつないだ共通のITシステムを導入しており、各チームが進捗データを入力して共有している。",
+  "confusable": [
+   "eef",
+   "dashboard"
+  ]
+ },
+ {
+  "id": "work_performance_data",
+  "ja": "作業パフォーマンス・データ",
+  "en": "Work Performance Data",
+  "abbr": "WPD",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "順序型",
+  "tier": 1,
+  "definition": "作業を実行する中で集めた、加工前の観測値や測定値。完了したアクティビティ、実際の開始日・終了日、実コストなど。",
+  "formula": "",
+  "point": "データ（生の値）→情報（計画と比較・分析）→報告書（伝達用に編集）の順。",
+  "examples": [
+   "今週完了したタスク数と実際の作業時間",
+   "発見された欠陥の件数"
+  ],
+  "situation": "実行中のチームから、今週終わった作業の数、実際にかかった時間、使った金額、見つかった不具合の件数が、まだ計画と比べられることなく、そのままの数値で集まってきた。",
+  "confusable": [
+   "work_performance_information",
+   "work_performance_reports"
+  ]
+ },
+ {
+  "id": "work_performance_information",
+  "ja": "作業パフォーマンス情報",
+  "en": "Work Performance Information",
+  "abbr": "WPI",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "順序型",
+  "tier": 1,
+  "definition": "作業パフォーマンス・データを計画と比較・分析し、状況を判断できるようにしたもの。監視・コントロールの活動で生み出される。",
+  "formula": "",
+  "point": "計画と比べて意味づけされた段階。差異や指数が算出されていればこの段階と考える。",
+  "examples": [
+   "「実績は計画より5日遅れ」という分析結果",
+   "「CPIが0.9で予算超過傾向」という判断"
+  ],
+  "situation": "集まった実績値をベースラインと比べた結果、「設計作業は予定より5日遅れ、費用は計画の110%」と分かった。まだ上層部向けの資料には仕立てていない。",
+  "confusable": [
+   "work_performance_data",
+   "work_performance_reports",
+   "variance_analysis"
+  ]
+ },
+ {
+  "id": "work_performance_reports",
+  "ja": "作業パフォーマンス報告書",
+  "en": "Work Performance Reports",
+  "abbr": "WPR",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "順序型",
+  "tier": 1,
+  "definition": "作業パフォーマンス情報を、意思決定や対応のために関係者へ伝えられる形にまとめた物理的・電子的な表現。",
+  "formula": "",
+  "point": "状況報告書やダッシュボードなどの形で関係者に伝える最終段階。",
+  "examples": [
+   "週次の状況報告書をスポンサーに送る",
+   "進捗とリスクをまとめた月次報告を経営会議に提出する"
+  ],
+  "situation": "計画との比較で分かった遅れと予算超過の状況を、グラフと要約、今後の見通しを付けた資料にまとめ、スポンサーと関係部署へ配布した。",
+  "confusable": [
+   "work_performance_information",
+   "status_report"
+  ]
+ },
+ {
+  "id": "kickoff_meeting",
+  "ja": "キックオフ・ミーティング",
+  "en": "Kick-off Meeting",
+  "abbr": "",
+  "aliases": [
+   "キックオフ会議"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "計画が固まり実行に移る時点などに開く会合。目的、計画、役割を共有し、チームと主要ステークホルダーの協力と意欲を得る。",
+  "formula": "",
+  "point": "計画の終わりから実行の始めに開くのが一般的。目標の共有とコミットメントの確保が目的。",
+  "examples": [
+   "主要関係者を集め目標と役割分担を説明する",
+   "新フェーズ開始時にチームで進め方を確認する"
+  ],
+  "situation": "計画書が承認された直後、スポンサー、チームメンバー、主要な関係部署の代表を集め、目的、マイルストーン、役割分担、連絡の取り方を説明し、全員で始動を確認した。",
+  "confusable": [
+   "team_charter",
+   "meeting_management"
+  ]
+ },
+ {
+  "id": "project_closure",
+  "ja": "プロジェクトの終結",
+  "en": "Close Project or Phase",
+  "abbr": "",
+  "aliases": [
+   "プロジェクトやフェーズの終結",
+   "終結"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "プロジェクトやフェーズのすべての活動を完了させる取り組み。成果の引き渡し、契約の終了、教訓の整理、記録の保管、資源の解放などを行う。",
+  "formula": "",
+  "point": "途中で中止になった場合も終結手続きは行う。教訓の記録と資源の解放を忘れない。",
+  "examples": [
+   "最終成果物を引き渡し、契約を正式に締める",
+   "記録を保管庫に移し、メンバーを元の部署に戻す"
+  ],
+  "situation": "最終成果物の正式な受け取りが済んだので、PMは未完了の契約を締め、教訓をまとめ、文書を保管し、メンバーを元の部署へ戻す手続きを進めている。途中で打ち切られた場合も同じ手続きが必要だ。",
+  "confusable": [
+   "final_report",
+   "handover",
+   "lessons_learned_register"
+  ]
+ },
+ {
+  "id": "final_report",
+  "ja": "最終報告書",
+  "en": "Final Report",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "終結時に作成するプロジェクトのパフォーマンスの要約。スコープ、品質、コスト、スケジュールの目標達成度やベネフィットの見通しなどを示す。",
+  "formula": "",
+  "point": "終結時の総括文書。目標の達成状況と、成果が事業目的を満たしたかを要約する。",
+  "examples": [
+   "予算・期間の実績と目標達成度を一冊にまとめる",
+   "今後のベネフィット実現の見込みを報告する"
+  ],
+  "situation": "すべての作業が終わった後、PMは当初の目標に対する範囲・品質・費用・期間の達成度と、今後見込まれる事業上の効果を一つの文書に要約し、スポンサーに提出した。",
+  "confusable": [
+   "work_performance_reports",
+   "project_closure"
+  ]
+ },
+ {
+  "id": "handover",
+  "ja": "運用への移行（引き継ぎ）",
+  "en": "Transition to Operations",
+  "abbr": "",
+  "aliases": [
+   "移行",
+   "引き継ぎ",
+   "トランジション"
+  ],
+  "domain": "business",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "プロジェクトで作った成果を、それを使い続ける定常業務の部門や顧客へ渡し、運用・保守できる状態にすること。",
+  "formula": "",
+  "point": "価値は運用されて初めて実現する。研修・文書・支援体制など渡す準備を計画段階から考える。",
+  "examples": [
+   "新システムの運用手順書と研修を運用部門へ提供する",
+   "完成した建物の鍵と保守契約を施設管理部へ渡す"
+  ],
+  "situation": "新しい在庫システムの開発が完了し、日々それを使う物流部門に、操作手順書、保守窓口、研修を添えて渡した。以後の日常的な運用と保守は物流部門が担う。",
+  "confusable": [
+   "operations",
+   "project_closure"
+  ]
+ },
+ {
+  "id": "knowledge_management",
+  "ja": "知識マネジメント",
+  "en": "Knowledge Management",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト知識のマネジメント",
+   "ナレッジ・マネジメント"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "既存の知識を活用し、新たな知識を生み出して共有することで、プロジェクトの目標達成と組織の学習を促す活動。",
+  "formula": "",
+  "point": "文書化だけでなく、人と人の交流で言葉にしにくい知識を共有することが重要。",
+  "examples": [
+   "過去案件の教訓を検索できるようにする",
+   "経験者と新人が一緒に作業する場を設ける"
+  ],
+  "situation": "過去の案件で得た知見が個人の頭の中に眠っていることを問題視したPMは、教訓の文書化に加え、勉強会や経験者との同行作業を組み合わせ、ノウハウが組織に広がる仕組みを作った。",
+  "confusable": [
+   "explicit_knowledge",
+   "tacit_knowledge",
+   "lessons_learned_register"
+  ]
+ },
+ {
+  "id": "explicit_knowledge",
+  "ja": "形式知",
+  "en": "Explicit Knowledge",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "言葉、数字、図などで表現でき、文書やデータとして記録・伝達しやすい知識。手順書や報告書などの形で共有される。",
+  "formula": "",
+  "point": "文書やデータベースで共有できる。ただし文脈が抜け落ちやすく、解釈には経験に基づく知識が要る。",
+  "examples": [
+   "手順書に書かれた設定方法",
+   "教訓登録簿に記録された対処策"
+  ],
+  "situation": "熟練者のサーバー設定手順を、手順書と図に書き起こして共有フォルダに置いた。新しいメンバーもそれを読めば同じ設定ができるようになった。",
+  "confusable": [
+   "tacit_knowledge",
+   "knowledge_management"
+  ]
+ },
+ {
+  "id": "tacit_knowledge",
+  "ja": "暗黙知",
+  "en": "Tacit Knowledge",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "個人の経験や勘、信念、洞察に基づく知識で、言葉や文書で表現しにくいもの。人と人との交流を通じて伝わる。",
+  "formula": "",
+  "point": "文書化が難しいため、対話、ネットワーキング、メンタリング、同行作業など人の交流で共有する。",
+  "examples": [
+   "ベテランが顧客の表情から不満を察する勘",
+   "交渉の場で相手の出方を読むコツ"
+  ],
+  "situation": "ベテラン技術者は、機械の音を聞いただけで故障の予兆に気づく。本人もうまく説明できないため、若手を横につけて一緒に作業させることで伝えることにした。",
+  "confusable": [
+   "explicit_knowledge",
+   "knowledge_management",
+   "mentoring"
+  ]
+ },
+ {
+  "id": "resource_management_plan",
+  "ja": "資源マネジメント計画書",
+  "en": "Resource Management Plan",
+  "abbr": "",
+  "aliases": [
+   "資源管理計画書"
+  ],
+  "domain": "process",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "チームや物的資源をどのように見積り、獲得し、管理し、解放するかを定めた計画。役割と責任、チーム育成や表彰の方針なども含む。",
+  "formula": "",
+  "point": "人と物の両方の資源を扱う。役割・責任、獲得方法、解放の時期などを決める「方法」の文書。",
+  "examples": [
+   "要員の調達方法と解放時期を定める",
+   "機材の手配手順と表彰の方針を決める"
+  ],
+  "situation": "計画段階で、どの役割の人を何人、どこからどう確保するか、機材をどう手配するか、メンバーの育成と表彰をどう行い、作業が終わったらいつ元に戻すかを文書にまとめた。",
+  "confusable": [
+   "team_charter",
+   "resource_breakdown_structure",
+   "communication_management_plan"
+  ]
+ },
+ {
+  "id": "team_charter",
+  "ja": "チーム憲章",
+  "en": "Team Charter",
+  "abbr": "",
+  "aliases": [
+   "チーム・チャーター"
+  ],
+  "domain": "people",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "チームの価値観、合意事項、行動の指針を定めた文書。コミュニケーションの方法、意思決定や対立解決のやり方、会議の進め方などを含む。",
+  "formula": "",
+  "point": "チーム自身が作成に参加するのが望ましい。全員の行動に対する共通の期待を明確にする。",
+  "examples": [
+   "「会議は時間厳守」「対立はまず当事者間で話す」と決める",
+   "意思決定の方法を全員で合意して記す"
+  ],
+  "situation": "発足したばかりのチームが集まり、連絡手段、会議の時間の守り方、意見が割れたときの決め方、互いに尊重する価値観を自分たちで話し合い、文書にまとめた。",
+  "confusable": [
+   "ground_rules",
+   "working_agreements",
+   "project_charter"
+  ]
+ },
+ {
+  "id": "resource_breakdown_structure",
+  "ja": "資源ブレークダウン・ストラクチャー",
+  "en": "Resource Breakdown Structure",
+  "abbr": "RBS",
+  "aliases": [
+   "資源分解構成図"
+  ],
+  "domain": "process",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "資源をカテゴリーや種類ごとに階層的に分類した表現。人材、資材、機器などを技能や等級別に整理する。",
+  "formula": "",
+  "point": "同じRBSでもリスクの分類構造と区別する。組織の部署階層を示すOBSとも別物。",
+  "examples": [
+   "人材を設計者・開発者・テスターに分け、さらに等級別に整理",
+   "機器をクレーン、重機、車両に分類する"
+  ],
+  "situation": "必要な資源を見積もるため、人材、資材、機器という大分類の下に、職種や技能レベル、機材の種類別の小分類を設けて階層的に整理した。",
+  "confusable": [
+   "obs",
+   "wbs",
+   "risk_breakdown_structure"
+  ]
+ },
+ {
+  "id": "obs",
+  "ja": "組織ブレークダウン・ストラクチャー（OBS）",
+  "en": "Organizational Breakdown Structure",
+  "abbr": "OBS",
+  "aliases": [],
+  "domain": "process",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "組織の既存の部署や部門を階層的に示し、各部署に、担当するプロジェクトの作業やパッケージを関連づけた表現。",
+  "formula": "",
+  "point": "「部署ごとに何を担当するか」を見る図。作業を分解した構造や資源を分類した構造と区別する。",
+  "examples": [
+   "設計部の下に担当する作業パッケージを並べる",
+   "各部門長が自部門の担当作業を一覧で確認する"
+  ],
+  "situation": "各部門長から「自分の部署はどの作業を受け持つのか」と問われたため、会社の部署の階層に沿って、それぞれが担当する作業を紐づけた図を作成した。",
+  "confusable": [
+   "resource_breakdown_structure",
+   "ram",
+   "wbs"
+  ]
+ },
+ {
+  "id": "ram",
+  "ja": "責任分担マトリックス（RAM）",
+  "en": "Responsibility Assignment Matrix",
+  "abbr": "RAM",
+  "aliases": [],
+  "domain": "process",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "作業パッケージやアクティビティと、それを担当する人やチームとの対応を行列形式で示した表。",
+  "formula": "",
+  "point": "役割と作業を対応づける表の総称。RACIチャートはその代表的な一形式。",
+  "examples": [
+   "行に作業、列に担当者を並べ担当箇所に印を付ける",
+   "部署別に担当する作業パッケージを一覧化する"
+  ],
+  "situation": "誰がどの作業を担当するのかを明確にするため、縦に作業項目、横にメンバーの名前を並べた表を作り、対応する箇所に担当を示す印を付けた。",
+  "confusable": [
+   "raci",
+   "obs"
+  ]
+ },
+ {
+  "id": "pre_assignment",
+  "ja": "事前割当て",
+  "en": "Pre-assignment",
+  "abbr": "",
+  "aliases": [
+   "事前任命",
+   "事前アサイン"
+  ],
+  "domain": "process",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "プロジェクトのメンバーをあらかじめ決めておくこと。提案時に約束した人材や、特定の専門技能を持つ人が必要な場合などに行う。",
+  "formula": "",
+  "point": "提案書や憲章で特定の人の参加が決まっている場合に当たる。交渉して獲得するのとは区別する。",
+  "examples": [
+   "入札で約束した主任技術者を最初から配置する",
+   "憲章でキーパーソンを指名しておく"
+  ],
+  "situation": "顧客への提案書で特定の主任設計者の参加を約束していたため、計画の詳細が固まる前から、その人がメンバーになることが確定していた。",
+  "confusable": [
+   "acquire_resources",
+   "virtual_team"
+  ]
+ },
+ {
+  "id": "virtual_team",
+  "ja": "バーチャル・チーム",
+  "en": "Virtual Team",
+  "abbr": "",
+  "aliases": [
+   "仮想チーム"
+  ],
+  "domain": "people",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "共通の目標を持ちながら、物理的に離れた場所で働き、主にオンラインの手段で協働するチーム。",
+  "formula": "",
+  "point": "遠隔地の人材を活用できる反面、意思疎通や信頼構築が難しい。伝達の計画がより重要になる。",
+  "examples": [
+   "東京、大阪、シンガポールのメンバーがビデオ会議で協働",
+   "在宅勤務の専門家をチームに加える"
+  ],
+  "situation": "必要な専門家が国内外の複数拠点に散らばっているため、メンバーは一度も同じ場所に集まることなく、チャットとビデオ会議で日々協力して作業を進めている。",
+  "confusable": [
+   "colocation",
+   "distributed_team"
+  ]
+ },
+ {
+  "id": "colocation",
+  "ja": "コロケーション",
+  "en": "Colocation",
+  "abbr": "",
+  "aliases": [
+   "タイト・マトリックス"
+  ],
+  "domain": "people",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "チームメンバーの多くまたは全員を同じ物理的な場所に集めて作業させること。一時的な場合も全期間の場合もある。",
+  "formula": "",
+  "point": "対面のやり取りで協働と一体感が高まる。離れて働くチームとの対比で問われる。",
+  "examples": [
+   "プロジェクト専用の部屋に全員の席を用意する",
+   "重要な統合テスト期間だけ全員を一か所に集める"
+  ],
+  "situation": "部署ごとに離れた階で働いていたメンバーを、プロジェクト専用の部屋に集めて同じ机の島で作業させるようにしたところ、相談がすぐできるようになり意思疎通が改善した。",
+  "confusable": [
+   "virtual_team",
+   "osmotic_communication"
+  ]
+ },
+ {
+  "id": "recognition_rewards",
+  "ja": "表彰と報酬",
+  "en": "Recognition and Rewards",
+  "abbr": "",
+  "aliases": [
+   "承認と報酬"
+  ],
+  "domain": "people",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "望ましい行動や成果をあげたメンバーを認め、報いる仕組み。チームの動機づけを高める目的で計画し、プロジェクトを通じて行う。",
+  "formula": "",
+  "point": "本人が価値を感じるものでないと効果がない。終了時だけでなく期間中にも行う。",
+  "examples": [
+   "難しい障害を解決したメンバーを全体会議で称える",
+   "マイルストーン達成時にチームで食事会を開く"
+  ],
+  "situation": "厳しい納期を守ったメンバーの頑張りに対し、PMは全体会議で具体的な貢献を挙げて感謝を伝え、本人が希望していた研修への参加機会を与えた。",
+  "confusable": [
+   "herzberg",
+   "extrinsic_motivation"
+  ]
+ },
+ {
+  "id": "communication_management_plan",
+  "ja": "コミュニケーション・マネジメント計画書",
+  "en": "Communications Management Plan",
+  "abbr": "",
+  "aliases": [
+   "コミュニケーション計画書"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 1,
+  "definition": "誰に、どの情報を、いつ、どの方法で、誰が伝えるかを定めた計画。エスカレーションの手順や用語集なども含む。",
+  "formula": "",
+  "point": "関係者の情報ニーズに合わせて作る。情報伝達で問題が起きたら、まずこの計画を確認する。",
+  "examples": [
+   "週次報告はメールで部長へ、月次は経営会議で報告と定める",
+   "緊急時の連絡経路と責任者を決める"
+  ],
+  "situation": "情報の行き違いが起きないよう、誰にどんな情報を、どの頻度と手段で、誰が届けるのかを一覧にまとめ、問題が解決しないときの上申の手順も決めた。",
+  "confusable": [
+   "stakeholder_engagement_plan",
+   "communication_requirements_analysis"
+  ]
+ },
+ {
+  "id": "push_communication",
+  "ja": "プッシュ型コミュニケーション",
+  "en": "Push Communication",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "情報を必要とする特定の受け手に、送り手から一方的に送り届ける方法。相手に届いたことは確かめられても、理解されたかは分からない。",
+  "formula": "",
+  "point": "メール、手紙、報告書の配布など。届いても読まれ理解されたかは確認できない点に注意。",
+  "examples": [
+   "週次報告書を関係者にメールで送る",
+   "変更の通知を文書で配布する"
+  ],
+  "situation": "PMは毎週金曜に、進捗と課題をまとめた文書を部長たち一人ひとりへメールで送っている。返事は求めておらず、相手が読んだかどうかまでは確認していない。",
+  "confusable": [
+   "pull_communication",
+   "interactive_communication"
+  ]
+ },
+ {
+  "id": "pull_communication",
+  "ja": "プル型コミュニケーション",
+  "en": "Pull Communication",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "情報を共有の場所に置き、受け手が自分の判断で必要なときにアクセスして取りに行く方法。多くの受け手や大量の情報に向く。",
+  "formula": "",
+  "point": "イントラネットやナレッジベースなど。受け手が多い、情報量が多い場面に適する。",
+  "examples": [
+   "社内ポータルに議事録や手順書を掲載する",
+   "教訓データベースを誰でも検索できるようにする"
+  ],
+  "situation": "数百人の社員に関係する手続きの説明と最新の資料を社内ポータルに掲載した。個別に送ることはせず、各自が必要になったときに見に来てもらう形にした。",
+  "confusable": [
+   "push_communication",
+   "interactive_communication",
+   "information_radiator"
+  ]
+ },
+ {
+  "id": "interactive_communication",
+  "ja": "相互型コミュニケーション",
+  "en": "Interactive Communication",
+  "abbr": "",
+  "aliases": [
+   "インタラクティブ・コミュニケーション",
+   "双方向コミュニケーション"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "二者以上がリアルタイムで情報を交換する方法。会議、電話、ビデオ会議、インスタントメッセージなどで、相互の理解を確かめやすい。",
+  "formula": "",
+  "point": "誤解を解いたり合意したりするのに最も効果的。複雑・重要・緊急な話題に向く。",
+  "examples": [
+   "仕様の食い違いを電話で直接話して解消する",
+   "ビデオ会議でその場で質疑応答を行う"
+  ],
+  "situation": "仕様の解釈をめぐって顧客と食い違いが起きたため、PMは文書のやり取りをやめ、すぐにビデオ会議を設定してその場で質問と回答を重ね、理解をすり合わせた。",
+  "confusable": [
+   "push_communication",
+   "pull_communication"
+  ]
+ },
+ {
+  "id": "communication_model",
+  "ja": "コミュニケーション・モデル",
+  "en": "Communication Model",
+  "abbr": "",
+  "aliases": [
+   "送り手・受け手モデル"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "送り手が考えを符号化してメッセージを媒体で送り、受け手が解読して理解し、反応を返すという情報伝達の流れを表したもの。",
+  "formula": "",
+  "point": "送り手は明確に伝え理解を確認する責任、受け手は漏れなく受け取り正しく解釈する責任を持つ。",
+  "examples": [
+   "指示を出した後、相手に要点を復唱してもらい確認する",
+   "受け手の受領連絡や質問を反応として受け取る"
+  ],
+  "situation": "PMは重要な指示を伝える際、自分の意図を言葉に置き換えてメールで送り、受け手がそれを読み解いて理解したことを返信で確かめるという一連の流れを意識している。",
+  "confusable": [
+   "noise",
+   "active_listening"
+  ]
+ },
+ {
+  "id": "noise",
+  "ja": "ノイズ（コミュニケーション）",
+  "en": "Noise",
+  "abbr": "",
+  "aliases": [
+   "雑音"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "送り手から受け手へのメッセージの伝達や理解を妨げる要因。物理的な騒音のほか、言語や文化の違い、距離、先入観なども含む。",
+  "formula": "",
+  "point": "物理的な音に限らない。文化や専門用語の違い、感情なども伝達を妨げる要因になる。",
+  "examples": [
+   "工事の騒音で電話の声が聞き取れない",
+   "専門用語が多く他部署に意図が伝わらない"
+  ],
+  "situation": "海外の協力会社との会議で、回線の途切れ、母語の違い、業界特有の略語が重なり、こちらの意図が正しく伝わらなかった。伝達を妨げる要因を減らす工夫が必要だ。",
+  "confusable": [
+   "communication_model",
+   "cultural_awareness"
+  ]
+ },
+ {
+  "id": "active_listening",
+  "ja": "アクティブ・リスニング",
+  "en": "Active Listening",
+  "abbr": "",
+  "aliases": [
+   "積極的傾聴",
+   "傾聴"
+  ],
+  "domain": "people",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "相手の話に注意を集中し、うなずき、質問、言い換えで理解を確かめながら聴く姿勢。誤解を減らし信頼を築く。",
+  "formula": "",
+  "point": "聞き流さず、要約や確認の質問で理解を確かめる。対立の解決や要求の把握に有効。",
+  "examples": [
+   "「つまり納期が最優先ということですね」と言い換えて確認",
+   "相手の話を遮らずにメモを取り質問する"
+  ],
+  "situation": "不満を訴えに来たメンバーに対し、PMは手を止めて相手の目を見て話を聞き、途中で「つまり作業量の偏りが問題ということですね」と要約して確かめ、相手の気持ちも受け止めた。",
+  "confusable": [
+   "nonverbal_communication",
+   "emotional_intelligence"
+  ]
+ },
+ {
+  "id": "nonverbal_communication",
+  "ja": "非言語コミュニケーション",
+  "en": "Nonverbal Communication",
+  "abbr": "",
+  "aliases": [
+   "ノンバーバル・コミュニケーション"
+  ],
+  "domain": "people",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "言葉以外の手段で伝わる情報のやり取り。表情、視線、身振り、姿勢、声の調子などが含まれ、伝わる意味の大きな部分を占める。",
+  "formula": "",
+  "point": "対面の場では言葉だけでなく表情や声の調子にも注意し、本音や不安を読み取る。",
+  "examples": [
+   "賛成と言いつつ腕を組み目をそらす相手に気づく",
+   "声の調子から相手の不安を察する"
+  ],
+  "situation": "会議でメンバーは計画に「問題ありません」と答えたが、腕を組んで目をそらし、声も沈んでいた。PMは言葉以外の様子から懸念があると察し、会議後に個別に話を聞いた。",
+  "confusable": [
+   "active_listening",
+   "emotional_intelligence"
+  ]
+ },
+ {
+  "id": "status_report",
+  "ja": "状況報告書",
+  "en": "Status Report",
+  "abbr": "",
+  "aliases": [
+   "ステータス・レポート",
+   "進捗報告書"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "プロジェクトの現時点の進捗、予算、課題、リスク、次の予定などを定期的にまとめて関係者に伝える報告。",
+  "formula": "",
+  "point": "作業パフォーマンス報告書の代表的な形。予定と実績の差と今後の見通しを示す。",
+  "examples": [
+   "毎週、完了作業・遅延・主要課題を一枚にまとめて送る",
+   "月次で予算消化状況を経営層に報告する"
+  ],
+  "situation": "PMは毎週末、今週完了した作業、計画との差、主要な課題と対策、来週の予定を一枚の文書にまとめ、スポンサーと関係部署に配布している。",
+  "confusable": [
+   "work_performance_reports",
+   "dashboard"
+  ]
+ },
+ {
+  "id": "dashboard",
+  "ja": "ダッシュボード",
+  "en": "Dashboard",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "重要な指標や状況をグラフや信号色などで一画面にまとめ、ひと目で把握できるようにした表示。電子的に随時更新されることが多い。",
+  "formula": "",
+  "point": "情報を視覚的に要約し、問題をすぐ見つけられるようにする。赤・黄・緑の色分けがよく使われる。",
+  "examples": [
+   "進捗・予算・リスクを赤黄緑で示す画面",
+   "経営層向けに主要指標のグラフを一画面に表示する"
+  ],
+  "situation": "経営層が多忙で詳細資料を読む時間がないため、進捗、予算消化、主要リスクを赤・黄・緑の色とグラフで一画面にまとめ、随時更新される表示を用意した。",
+  "confusable": [
+   "information_radiator",
+   "status_report"
+  ]
+ },
+ {
+  "id": "meeting_management",
+  "ja": "会議の運営",
+  "en": "Meeting Management",
+  "abbr": "",
+  "aliases": [
+   "ミーティング・マネジメント"
+  ],
+  "domain": "process",
+  "area": "コミュニケーション",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "会議の目的を明確にし、議題の事前配布、適切な参加者の選定、時間管理、議事録と行動項目の記録・追跡を行うこと。",
+  "formula": "",
+  "point": "目的と議題を事前に示し、時間を守り、決定事項と担当・期限を記録して追跡する。",
+  "examples": [
+   "議題を前日に配り、終了時に決定事項と担当者を確認",
+   "必要な人だけを招き時間どおりに終える"
+  ],
+  "situation": "定例会議がいつも長引き何も決まらなかったため、PMは目的と議題を前日に配り、参加者を絞り、時間を区切って進行し、決定事項と担当者・期限を記録して次回確認する形に改めた。",
+  "confusable": [
+   "kickoff_meeting",
+   "team_charter"
+  ]
+ },
+ {
+  "id": "sponsor",
+  "ja": "スポンサー",
+  "en": "Sponsor",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト・スポンサー"
+  ],
+  "domain": "business",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 1,
+  "definition": "プロジェクトに資金などの資源と支援を提供し、成功に責任を持つ個人またはグループ。憲章の発行や、PMの権限を超える問題への対応を担う。",
+  "formula": "",
+  "point": "PMの権限を超える問題のエスカレーション先。ビジネスケースの妥当性にも責任を持つ。",
+  "examples": [
+   "憲章に署名しPMを任命する役員",
+   "部門間の資源の奪い合いを経営判断で調停する役員"
+  ],
+  "situation": "プロジェクトの資金を出し、憲章に署名してPMを任命した役員が、PMの権限では解決できない他部門との予算の争いを引き取り、経営判断で決着をつけた。",
+  "confusable": [
+   "functional_manager",
+   "product_owner",
+   "benefit_owner"
+  ]
+ },
+ {
+  "id": "functional_manager",
+  "ja": "機能部門マネージャー",
+  "en": "Functional Manager",
+  "abbr": "",
+  "aliases": [
+   "機能マネージャー",
+   "ライン・マネージャー"
+  ],
+  "domain": "people",
+  "area": "資源",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "組織の特定の部門を管理する責任者。マトリックス組織では、プロジェクトに提供する要員や資源を管理し、PMと調整する。",
+  "formula": "",
+  "point": "機能型や弱いマトリックスでは要員と予算の権限を握る。PMは交渉して要員を借り、働きぶりを評価に伝える。",
+  "examples": [
+   "設計部長にメンバーの参加期間を交渉する",
+   "部下の評価のためにPMから働きぶりの情報を受ける"
+  ],
+  "situation": "マトリックス型の組織で、テスト担当者の日常の上司としてその人の業務配分と人事評価を握る品質保証部の部長がいる。PMは担当者を借りるため、この人物とプロジェクトに割ける時間を交渉した。",
+  "confusable": [
+   "sponsor",
+   "project_manager_role",
+   "weak_matrix"
+  ]
+ },
+ {
+  "id": "project_manager_role",
+  "ja": "プロジェクト・マネージャーの役割",
+  "en": "Role of the Project Manager",
+  "abbr": "",
+  "aliases": [
+   "PMの役割"
+  ],
+  "domain": "people",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "実施組織に任命され、チームを率いてプロジェクトの目標を達成する責任を負う人の役割。関係者間を調整し、全体を統合する。",
+  "formula": "",
+  "point": "権限は組織構造で変わり、機能型で最小、プロジェクト型で最大。統合の責任者として全体を調整する。",
+  "examples": [
+   "各部門の作業を調整して全体の整合を保つ",
+   "スポンサーとチームの間で期待をすり合わせる"
+  ],
+  "situation": "ある人物が組織から任命され、チームを率いて目標達成に責任を負っている。各専門家の作業が全体としてかみ合うよう計画を統合し、スポンサーとチームの間を橋渡ししている。",
+  "confusable": [
+   "sponsor",
+   "functional_manager",
+   "scrum_master"
+  ]
+ },
+ {
+  "id": "requirements_documentation",
+  "ja": "要求事項文書",
+  "en": "Requirements Documentation",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "個々の要求事項がプロジェクトのビジネスニーズをどう満たすかを記述した文書。要求は測定・検証できる形で示し、承認を得る。",
+  "formula": "",
+  "point": "要求事項の「中身」の文書。管理の方法を定める計画書や、追跡のための表と区別する。",
+  "examples": [
+   "機能・性能・移行の要件を一覧化し承認を得る",
+   "「応答時間2秒以内」など測定可能な形で記載する"
+  ],
+  "situation": "収集した顧客の要望を、業務上の目的、機能、性能、移行の条件といった分類で一つひとつ測定可能な形に書き、主要な関係者の承認を得た。",
+  "confusable": [
+   "requirements_management_plan",
+   "rtm",
+   "scope_statement"
+  ]
+ },
+ {
+  "id": "functional_requirements",
+  "ja": "機能要求事項",
+  "en": "Functional Requirements",
+  "abbr": "",
+  "aliases": [
+   "機能要件"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "プロダクトが何をするかを表す要求事項。処理、データ、利用者とのやり取りなど、提供すべき振る舞いを示す。",
+  "formula": "",
+  "point": "「何をするか」が機能、「どの程度うまく動くか（性能・安全性など）」が非機能。",
+  "examples": [
+   "「会員は注文履歴を検索できる」",
+   "「月末に請求書を自動発行する」"
+  ],
+  "situation": "新しい通販サイトについて、「利用者が商品をカートに入れて決済できる」「管理者が在庫数を更新できる」といった、システムが行うべき振る舞いを列挙した。",
+  "confusable": [
+   "nonfunctional_requirements",
+   "requirements"
+  ]
+ },
+ {
+  "id": "nonfunctional_requirements",
+  "ja": "非機能要求事項",
+  "en": "Nonfunctional Requirements",
+  "abbr": "",
+  "aliases": [
+   "非機能要件"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 3,
+  "definition": "プロダクトが効果的に働くために必要な環境条件や品質を表す要求事項。信頼性、セキュリティ、性能、保守性などを含む。",
+  "formula": "",
+  "point": "性能や可用性など「どれだけうまく動くか」の条件。見落とされやすいので早期に確認する。",
+  "examples": [
+   "「同時1万アクセスでも3秒以内に応答」",
+   "「稼働率99.9%を保つ」"
+  ],
+  "situation": "通販サイトの要望整理で、画面で何ができるかとは別に、「セール時の大量アクセスでも3秒以内に表示」「個人情報は暗号化して保存」といった条件を洗い出した。",
+  "confusable": [
+   "functional_requirements",
+   "requirements"
+  ]
+ },
+ {
+  "id": "product_analysis",
+  "ja": "プロダクト分析",
+  "en": "Product Analysis",
+  "abbr": "",
+  "aliases": [
+   "製品分析"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "プロダクトについて問いを立て、その用途や特性などを明らかにして、何を作るかを定義する手法。プロダクトを構成要素に分解して理解することも含む。",
+  "formula": "",
+  "point": "製品の特性を分析して範囲を定義するときに使う。システム分析や価値分析などが含まれる。",
+  "examples": [
+   "新型スマホを部品・機能・特性に分解して整理する",
+   "既存製品の機能を分析して新製品の範囲を決める"
+  ],
+  "situation": "作業範囲を定めるため、チームは作る家電製品をどんな使われ方をするか、どの部品と機能から成るかの観点で分解し、特性を一つずつ明らかにしていった。",
+  "confusable": [
+   "decomposition",
+   "context_diagram"
+  ]
+ },
+ {
+  "id": "collect_requirements",
+  "ja": "要求事項の収集",
+  "en": "Collect Requirements",
+  "abbr": "",
+  "aliases": [
+   "要件収集"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "目標を達成するために、ステークホルダーのニーズや要求事項を明らかにし、文書化し、管理するプロセス。",
+  "formula": "",
+  "point": "インタビュー、ワークショップ、試作などで引き出す。スコープ定義の前に行い、その基礎となる。",
+  "examples": [
+   "主要部門へのインタビューで要望を洗い出す",
+   "ワークショップとアンケートを組み合わせて意見を集める"
+  ],
+  "situation": "計画の早い段階で、チームは利用部門へのインタビュー、アンケート、試作品の評価会を組み合わせ、関係者のニーズを洗い出して文書にまとめる活動を進めている。",
+  "confusable": [
+   "requirements_documentation",
+   "facilitated_workshop"
+  ]
+ },
+ {
+  "id": "control_scope",
+  "ja": "スコープのコントロール",
+  "en": "Control Scope",
+  "abbr": "",
+  "aliases": [
+   "スコープ・コントロール"
+  ],
+  "domain": "process",
+  "area": "スコープ",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "スコープの状況を監視し、スコープ・ベースラインに対する変更を管理するプロセス。計画外の変更が無秩序に入り込むのを防ぐ。",
+  "formula": "",
+  "point": "成果物を顧客が受け入れる妥当性確認と違い、範囲の逸脱を監視し、変更を正式な手続きに乗せる。",
+  "examples": [
+   "実際の作業内容をベースラインと比べ逸脱を見つける",
+   "範囲外の依頼を変更要求として正式に扱う"
+  ],
+  "situation": "担当者が顧客の口頭の依頼で画面を追加していたことが分かった。PMは計画上の作業範囲と実績を比べて逸脱を洗い出し、以後の追加依頼はすべて正式な手続きに乗せるよう指示した。",
+  "confusable": [
+   "validate_scope",
+   "scope_creep",
+   "integrated_change_control"
+  ]
+ },
+ {
+  "id": "approved_change_requests",
+  "ja": "承認済み変更要求",
+  "en": "Approved Change Requests",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "統合",
+  "type": "対比型",
+  "tier": 2,
+  "definition": "統合変更管理で審査され承認された変更要求。計画書やベースラインを更新したうえで、指示された作業として実行する。",
+  "formula": "",
+  "point": "承認前に作業に着手しない。承認後はPMとチームが実施し、承認どおりかを確認する。",
+  "examples": [
+   "CCBが承認した仕様追加を計画に組み込み実施する",
+   "承認された是正処置を次週から実行する"
+  ],
+  "situation": "委員会の審議を経て「認める」と判定された仕様追加の申し入れがPMの手元に戻ってきた。これは計画の改訂後にチームの作業として実行に移され、のちに判定どおり実施されたかの確認対象にもなる。",
+  "confusable": [
+   "change_request",
+   "integrated_change_control",
+   "change_log"
+  ]
+ },
+ {
+  "id": "change_management_plan",
+  "ja": "変更マネジメント計画書",
+  "en": "Change Management Plan",
+  "abbr": "",
+  "aliases": [
+   "変更管理計画書"
+  ],
+  "domain": "process",
+  "area": "統合",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "変更管理委員会の権限、変更要求の提出から承認・実施までの手順、変更管理システムの扱いを定めた計画。PM計画書の一部。",
+  "formula": "",
+  "point": "変更の「手続き」を事前に定めておく文書。誰がどの規模の変更を承認できるかを明記する。",
+  "examples": [
+   "予算の5%以内の変更はPMが承認できると定める",
+   "変更要求の様式と審議の頻度を決める"
+  ],
+  "situation": "計画段階で、作業範囲や予算の修正申し入れがあったとき、どの様式で提出し、どの規模なら誰が判断し、委員会をいつ開くかという手続きをあらかじめ文書に定めた。",
+  "confusable": [
+   "integrated_change_control",
+   "ccb",
+   "scope_management_plan"
+  ]
+ },
+ {
+  "id": "resource_histogram",
+  "ja": "資源ヒストグラム",
+  "en": "Resource Histogram",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "期間ごとに必要となる、あるいは割り当てられた資源の量を棒グラフで示したもの。資源の過剰割当てを見つけるのに使う。",
+  "formula": "",
+  "point": "棒が利用可能量の線を超えた期間が過剰割当て。資源平準化などの検討につながる。",
+  "examples": [
+   "週ごとの設計者の必要人数を棒グラフで表示する",
+   "特定月に要員が不足する山を見つける"
+  ],
+  "situation": "月ごとに必要な技術者の人数を棒グラフにしたところ、6月だけ在籍人数の上限を大きく超えていることが分かり、作業の時期をずらす検討を始めた。",
+  "confusable": [
+   "resource_leveling",
+   "resource_calendar"
+  ]
+ },
+ {
+  "id": "resource_requirements",
+  "ja": "資源要求事項",
+  "en": "Resource Requirements",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 3,
+  "definition": "作業パッケージやアクティビティごとに必要な資源の種類と量を見積ったもの。見積りの根拠とともに文書化する。",
+  "formula": "",
+  "point": "「何がどれだけ必要か」の見積り結果。誰がいつ使えるかを示す資源カレンダーと区別する。",
+  "examples": [
+   "結合テストに試験担当者3名と試験機2台が必要と見積る",
+   "各作業に必要な技能と人数を一覧化する"
+  ],
+  "situation": "アクティビティごとに、どの技能を持つ人が何人、どの機材が何台必要かを見積り、その根拠も添えて一覧にまとめた。誰をいつ割り当てるかはまだ決めていない。",
+  "confusable": [
+   "resource_calendar",
+   "resource_breakdown_structure"
+  ]
+ },
+ {
+  "id": "acquire_resources",
+  "ja": "資源の獲得",
+  "en": "Acquire Resources",
+  "abbr": "",
+  "aliases": [
+   "要員の獲得"
+  ],
+  "domain": "process",
+  "area": "資源",
+  "type": "定義型",
+  "tier": 2,
+  "definition": "プロジェクトに必要なチームメンバー、設備、資材などの資源を確保するプロセス。社内での調整や外部からの調達を含む。",
+  "formula": "",
+  "point": "機能部門マネージャーとの交渉が中心。必要な人材が得られなければ影響を評価し代替策を検討する。",
+  "examples": [
+   "部長と交渉して優秀な設計者の参加を取り付ける",
+   "社内にいない専門家を外部から調達する"
+  ],
+  "situation": "計画で決めた人数と技能をそろえるため、PMは各部の部長と交渉してメンバーを確保し、社内にいない専門家は外部の会社から調達した。予定の人が得られない場合の代替策も検討した。",
+  "confusable": [
+   "pre_assignment",
+   "functional_manager"
+  ]
+ }
+]

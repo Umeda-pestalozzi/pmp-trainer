@@ -1,0 +1,1901 @@
+[
+ {
+  "id": "schedule_baseline",
+  "ja": "スケジュール・ベースライン",
+  "en": "Schedule Baseline",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "承認されたスケジュール・モデルの版で、実績と比較する基準となるもの。変更するには正式な変更管理の手続きを経る必要がある。",
+  "formula": "",
+  "point": "承認済みの基準日程。遅れても勝手に引き直さず、変更要求を通して改訂する",
+  "examples": [
+   "承認された開始日・終了日と比べて実績の遅れを測る",
+   "納期変更が承認されたので基準日程を改訂する"
+  ],
+  "situation": "関係者の承認を得た日程計画を固定し、以後の進捗はこれと比べて遅れを測ることにした。この日程を書き換えるには変更管理委員会の承認が必要とされた。",
+  "confusable": [
+   "cost_baseline",
+   "scope_baseline",
+   "performance_measurement_baseline"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "cost_baseline",
+  "ja": "コスト・ベースライン",
+  "en": "Cost Baseline",
+  "abbr": "",
+  "aliases": [
+   "コスト基準"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "関係型",
+  "definition": "承認された時間軸付きのプロジェクト予算で、コンティンジェンシー予備を含みマネジメント予備を含まない。実績比較の基準となる。",
+  "formula": "",
+  "point": "マネジメント予備を足すとプロジェクト予算。累計をグラフにするとSカーブになる",
+  "examples": [
+   "コントロール・アカウントの予算を合計して作る",
+   "特定済みリスク用の予備を含めて承認を得る"
+  ],
+  "situation": "作業ごとの見積りを集計し、特定済みリスクへの予備も加えて、月別に累計した予算を承認した。経営判断用の別枠資金はここに含めていない。",
+  "confusable": [
+   "management_reserve",
+   "contingency_reserve",
+   "funding_requirements"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "scope_baseline",
+  "ja": "スコープ・ベースライン",
+  "en": "Scope Baseline",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "関係型",
+  "definition": "承認されたプロジェクト・スコープ記述書、WBS、WBS辞書の3点からなる基準。正式な変更管理によってのみ変更できる。",
+  "formula": "",
+  "point": "構成要素は「スコープ記述書・WBS・WBS辞書」の3つ。要求事項文書は含まない",
+  "examples": [
+   "承認済みの成果物一覧と分解構造を基準として固定する",
+   "追加機能の要望はこの基準と照らして変更要求にする"
+  ],
+  "situation": "作業範囲を記した文書、成果物を階層に分解した図、各要素の詳細を説明した辞書の3点がそろって承認された。以後これらと照らして範囲の増減を判断する。",
+  "confusable": [
+   "schedule_baseline",
+   "cost_baseline",
+   "performance_measurement_baseline"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "performance_measurement_baseline",
+  "ja": "パフォーマンス測定ベースライン",
+  "en": "Performance Measurement Baseline",
+  "abbr": "PMB",
+  "aliases": [],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "関係型",
+  "definition": "スコープ、スケジュール、コストの3つのベースラインを統合したもので、アーンド・バリューによる実績評価の基準となる。",
+  "formula": "",
+  "point": "マネジメント予備は含まない。EVMでPV・EVを測る土台になる統合基準",
+  "examples": [
+   "作業範囲・日程・予算を一体で管理し出来高を測る",
+   "3つの基準のいずれかが変われば統合基準も改訂する"
+  ],
+  "situation": "作業範囲、日程、予算の3つの承認済み基準を一体として扱い、そのうえで計画価値と出来高を算出して進捗とコスト効率を測る仕組みを整えた。",
+  "confusable": [
+   "cost_baseline",
+   "schedule_baseline",
+   "scope_baseline"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "activity",
+  "ja": "アクティビティ",
+  "en": "Activity",
+  "abbr": "",
+  "aliases": [
+   "活動",
+   "スケジュール・アクティビティ"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "スケジュールに載せて実行する作業の単位。ワーク・パッケージを分解して定め、所要期間や資源、コストを見積もる対象となる。",
+  "formula": "",
+  "point": "WBSは成果物指向、こちらは行動（動詞）で表す作業単位。WPを分解して作る",
+  "examples": [
+   "「画面設計書を作成する」「単体試験を実施する」",
+   "1つのワーク・パッケージを3つの作業に分ける"
+  ],
+  "situation": "ワーク・パッケージ「ログイン画面」を、設計する、実装する、試験するという実行単位の作業に分け、それぞれに所要期間と担当者を割り当てた。",
+  "confusable": [
+   "work_package",
+   "activity_list",
+   "milestone"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "activity_list",
+  "ja": "アクティビティ・リスト",
+  "en": "Activity List",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "関係型",
+  "definition": "プロジェクトで実施するスケジュール上の作業を一覧にしたもの。各作業の識別子と作業範囲の説明を含む。",
+  "formula": "",
+  "point": "作業の一覧そのもの。各作業の詳細情報は属性、順序づけはネットワーク図で扱う",
+  "examples": [
+   "全ワーク・パッケージを分解した作業を番号付きで列挙",
+   "日程作成の前に抜け漏れがないか一覧で確認する"
+  ],
+  "situation": "すべてのワーク・パッケージを実行単位の作業に分解し、番号と作業内容の説明を付けて一覧表にまとめた。この表をもとに順序づけと期間見積りに進む。",
+  "confusable": [
+   "activity",
+   "activity_attributes",
+   "wbs"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "activity_attributes",
+  "ja": "アクティビティ属性",
+  "en": "Activity Attributes",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "関係型",
+  "definition": "各作業について、識別子、先行・後続の作業、リードとラグ、資源要求、制約条件、担当者などの詳細を記した情報。",
+  "formula": "",
+  "point": "一覧に載った作業ごとの詳細情報。計画が進むにつれて段階的に書き足していく",
+  "examples": [
+   "作業ごとに先行作業・必要スキル・実施場所を記録",
+   "当初は名称だけ、後で資源と制約を追記する"
+  ],
+  "situation": "作業一覧に載せた各作業について、先行する作業、必要なスキル、実施場所、守るべき日付の制約などを1件ずつ詳しく書き加えていった。",
+  "confusable": [
+   "activity_list",
+   "activity"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "milestone",
+  "ja": "マイルストーン",
+  "en": "Milestone",
+  "abbr": "",
+  "aliases": [
+   "里程標"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "プロジェクトにおける重要な時点や出来事。所要期間はゼロで、資源も消費しない。フェーズ完了や承認の時点などに置く。",
+  "formula": "",
+  "point": "期間ゼロの「時点」。作業（アクティビティ）とは違い資源を使わない",
+  "examples": [
+   "基本設計の承認完了",
+   "顧客への最終納品日"
+  ],
+  "situation": "日程表に、要件定義の承認、基本設計の承認、最終納品という3つの重要な時点を記入した。いずれも所要期間ゼロで、要員も費用も割り当てない。",
+  "confusable": [
+   "activity",
+   "milestone_chart"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "hammock_activity",
+  "ja": "サマリー・アクティビティ",
+  "en": "Hammock Activity",
+  "abbr": "",
+  "aliases": [
+   "ハンモック・アクティビティ",
+   "要約アクティビティ"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "関連する複数の作業をまとめ、1本の作業として表示するもの。期間はまとめた作業の最初の開始から最後の終了までとなる。",
+  "formula": "",
+  "point": "詳細作業の束を1本で表示する上位レベルの表示用。経営層向けの報告で使う",
+  "examples": [
+   "結合試験の細かな作業10件を1本のバーで示す",
+   "経営報告用に工程を大分類ごとにまとめて表示する"
+  ],
+  "situation": "細かな試験作業が20件並ぶ日程表を経営層に見せるため、それらを1本のバーにまとめ、最初の作業の開始から最後の作業の終了までの期間で表示した。",
+  "confusable": [
+   "gantt_chart",
+   "activity",
+   "milestone_chart"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pdm",
+  "ja": "プレシデンス・ダイアグラム法",
+  "en": "Precedence Diagramming Method",
+  "abbr": "PDM",
+  "aliases": [
+   "AON",
+   "アクティビティ・オン・ノード",
+   "順位ダイアグラム法"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "作業をノード（箱）で、作業間の依存関係を矢線で表してネットワーク図を描く手法。4種類の論理的順序関係を表現できる。",
+  "formula": "",
+  "point": "作業は箱、矢印は依存関係。FS・SS・FF・SFの4種を使え、FSが最も一般的",
+  "examples": [
+   "作業を箱で描き、終了-開始の矢印でつなぐ",
+   "開始-開始関係にラグ2日を付けて図示する"
+  ],
+  "situation": "作業ごとに箱を描き、その間を矢印でつないで順序を示した。矢印には「前の作業が終われば次を開始」「両方を同時に開始」など4種類の関係を設定できる。",
+  "confusable": [
+   "network_diagram",
+   "fs_relationship"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "fs_relationship",
+  "ja": "終了-開始関係",
+  "en": "Finish-to-Start",
+  "abbr": "FS",
+  "aliases": [
+   "終了-開始"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "先行作業が終了するまで後続作業を開始できない論理的順序関係。最も一般的に使われる依存関係である。",
+  "formula": "",
+  "point": "最も多い関係。「前が終わったら次を始める」。リードやラグを付けて調整できる",
+  "examples": [
+   "基礎工事が終わってから建物の躯体工事を始める",
+   "設計書の承認後にプログラミングに着手する"
+  ],
+  "situation": "壁の塗装は、下地の乾燥作業がすべて終わらなければ始められない。日程表では、前の作業の終わりと次の作業の始まりを矢印でつないだ。",
+  "confusable": [
+   "ss_relationship",
+   "ff_relationship",
+   "sf_relationship"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "ss_relationship",
+  "ja": "開始-開始関係",
+  "en": "Start-to-Start",
+  "abbr": "SS",
+  "aliases": [
+   "開始-開始"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "先行作業が開始するまで後続作業を開始できない論理的順序関係。ラグを付けて少し遅れて並行させる使い方が多い。",
+  "formula": "",
+  "point": "「前が始まったら次も始められる」。並行作業の始まりを結ぶ関係",
+  "examples": [
+   "床の打設が始まってから2日後に均し作業を始める",
+   "データ移行の開始と同時に検証作業を始める"
+  ],
+  "situation": "コンクリートの打設が始まれば、それに合わせて表面を均す作業も始められる。そこで2つの作業の始まり同士を矢印でつなぎ、2日の待ち時間を設定した。",
+  "confusable": [
+   "fs_relationship",
+   "ff_relationship",
+   "lag"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "ff_relationship",
+  "ja": "終了-終了関係",
+  "en": "Finish-to-Finish",
+  "abbr": "FF",
+  "aliases": [
+   "終了-終了"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "先行作業が終了するまで後続作業を終了できない論理的順序関係。並行作業の終わりをそろえる場合に使う。",
+  "formula": "",
+  "point": "「前が終わらないと次も終われない」。終わり同士を結ぶ関係。FFはフリー・フロートと別物",
+  "examples": [
+   "原稿執筆が終わるまで編集作業は完了できない",
+   "全配線が済むまで配線検査は完了しない"
+  ],
+  "situation": "マニュアルの編集は執筆と並行して進めるが、執筆が全部終わらないと編集も完了できない。そこで2つの作業の終わり同士を矢印でつないだ。",
+  "confusable": [
+   "ss_relationship",
+   "fs_relationship",
+   "sf_relationship"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "sf_relationship",
+  "ja": "開始-終了関係",
+  "en": "Start-to-Finish",
+  "abbr": "SF",
+  "aliases": [
+   "開始-終了"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "先行作業が開始するまで後続作業を終了できない論理的順序関係。4種類のうちで最も使われることが少ない。",
+  "formula": "",
+  "point": "最もまれな関係。「次の担当が始めるまで前の担当は終われない」交代型で覚える",
+  "examples": [
+   "新システムの稼働開始まで旧システムの運用を終えない",
+   "次の警備員の勤務開始まで前の警備員は持ち場を離れない"
+  ],
+  "situation": "新しい会計システムの運用が始まるまでは、旧システムでの処理を終わらせてはならない。新システムの運用開始（先行）が、旧システムの処理終了（後続）を制約する関係として設定した。",
+  "confusable": [
+   "fs_relationship",
+   "ff_relationship",
+   "ss_relationship"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "mandatory_dependency",
+  "ja": "強制依存関係",
+  "en": "Mandatory Dependency",
+  "abbr": "",
+  "aliases": [
+   "ハード・ロジック",
+   "ハード依存関係"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "契約や法律で求められる、または作業の性質上避けられない依存関係。順序を入れ替えることはできない。",
+  "formula": "",
+  "point": "物理的・法的に動かせない順序。ファスト・トラッキングの対象にできない",
+  "examples": [
+   "基礎が固まらなければ柱は立てられない",
+   "試作品がなければ試験は実施できない"
+  ],
+  "situation": "建物の基礎が完成しなければ柱を立てることは物理的にできない。日程を短縮したい場面でも、この2つの作業を並行させることはできないと判断した。",
+  "confusable": [
+   "discretionary_dependency",
+   "external_dependency",
+   "internal_dependency"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "discretionary_dependency",
+  "ja": "任意依存関係",
+  "en": "Discretionary Dependency",
+  "abbr": "",
+  "aliases": [
+   "選好依存関係",
+   "ソフト・ロジック",
+   "優先ロジック"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "ベストプラクティスや組織の慣習に基づき、チームが選んで設定する依存関係。必要に応じて見直すことができる。",
+  "formula": "",
+  "point": "慣習で決めた順序なので変更可能。ファスト・トラッキングで並行化する候補になる",
+  "examples": [
+   "社内標準で設計レビュー後に実装を始めている",
+   "見栄えのため配管後に塗装する慣例の順序"
+  ],
+  "situation": "設計が全部終わってから開発に入る順序は、物理的な制約でも契約上の要求でもなく、過去の成功例に倣った社内の慣例で決めたものだった。そのため必要なら見直してよい順序として扱った。",
+  "confusable": [
+   "mandatory_dependency",
+   "fast_tracking"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "external_dependency",
+  "ja": "外部依存関係",
+  "en": "External Dependency",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "プロジェクトの作業と、プロジェクト外の作業や出来事との依存関係。通常はプロジェクト・チームの管理外にある。",
+  "formula": "",
+  "point": "チームの外（行政・他社・他プロジェクト）に左右される順序。リスクとして監視する",
+  "examples": [
+   "行政の許可が下りるまで工事を開始できない",
+   "他社の部品納入を待って組立てを始める"
+  ],
+  "situation": "工事の着工は、自治体による建築確認が下りるまで始められない。許可の時期はチームではどうにもならないため、リスクとして登録して進捗を追った。",
+  "confusable": [
+   "internal_dependency",
+   "mandatory_dependency"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "internal_dependency",
+  "ja": "内部依存関係",
+  "en": "Internal Dependency",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "プロジェクト内の作業同士の依存関係。一般にプロジェクト・チームの管理下にあり、チームで調整できる。",
+  "formula": "",
+  "point": "チームの中で完結する順序。外部依存と対で出る。強制・任意とは別の軸",
+  "examples": [
+   "自チームで試作品を作ってから試験する",
+   "社内のデータ移行が済んでから受入試験を行う"
+  ],
+  "situation": "試験チームは、同じプロジェクトの開発チームが試作品を作り終えてから試験を始める。どちらの作業もチームの管理下にあり、日程の調整は内部で行える。",
+  "confusable": [
+   "external_dependency",
+   "mandatory_dependency"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "network_diagram",
+  "ja": "プロジェクト・スケジュール・ネットワーク図",
+  "en": "Project Schedule Network Diagram",
+  "abbr": "",
+  "aliases": [
+   "ネットワーク図",
+   "ネットワーク・ダイアグラム"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "作業間の論理的な順序関係を図で表したもの。経路を分析してクリティカル・パスやフロートを求めるのに使う。",
+  "formula": "",
+  "point": "作業の順序と依存関係を示す図。日付入りの棒グラフとは目的が違う",
+  "examples": [
+   "箱と矢印で全作業の前後関係を描く",
+   "全経路の日数を足し最長経路を探す"
+  ],
+  "situation": "全作業を箱で描き、どの作業がどの作業の後に続くかを矢印で結んだ図を作った。これを使って経路ごとの合計日数を計算し、最も長い経路を特定した。",
+  "confusable": [
+   "pdm",
+   "gantt_chart",
+   "critical_path"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "forward_pass",
+  "ja": "フォワード・パス",
+  "en": "Forward Pass",
+  "abbr": "",
+  "aliases": [
+   "前進計算"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "順序型",
+  "definition": "ネットワーク図を開始から終了へ向けてたどり、各作業の最早開始日と最早終了日を求める計算。",
+  "formula": "",
+  "point": "前向きにES・EFを出す。合流点では先行EFの最大値を採る。後ろ向き計算と対",
+  "examples": [
+   "最初の作業から順にESとEFを書き込む",
+   "2本の経路が合流する作業は遅い方のEFに合わせる"
+  ],
+  "situation": "ネットワーク図の最初の作業から順に、各作業を最も早く始められる日と終えられる日を書き込んでいった。合流する箇所では遅い方の終了日を採用した。",
+  "confusable": [
+   "backward_pass",
+   "critical_path",
+   "total_float"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "backward_pass",
+  "ja": "バックワード・パス",
+  "en": "Backward Pass",
+  "abbr": "",
+  "aliases": [
+   "後退計算"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "順序型",
+  "definition": "ネットワーク図を終了から開始へ向けて逆にたどり、各作業の最遅開始日と最遅終了日を求める計算。",
+  "formula": "",
+  "point": "後ろ向きにLF・LSを出す。分岐点では後続LSの最小値を採る。フロート算出に必須",
+  "examples": [
+   "完了日から逆算して各作業のLFとLSを求める",
+   "前向き計算の結果と比べてフロートを出す"
+  ],
+  "situation": "完了日を起点に、最後の作業から逆向きにたどって、完了日を守るには各作業を遅くともいつまでに始め、いつまでに終える必要があるかを計算した。",
+  "confusable": [
+   "forward_pass",
+   "total_float",
+   "free_float"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "near_critical_path",
+  "ja": "ニア・クリティカル・パス",
+  "en": "Near-Critical Path",
+  "abbr": "",
+  "aliases": [
+   "準クリティカル・パス"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "最長経路ではないが、フロートが小さく、少しの遅れで最長経路になりうる経路。最長経路と同様に注意して監視する。",
+  "formula": "",
+  "point": "余裕が少ない経路。クリティカル・パスを短縮すると新たな最長経路になりやすい",
+  "examples": [
+   "余裕2日の経路を最長経路と同じ頻度で監視する",
+   "最長経路の短縮後、余裕の少ない別経路が最長になる"
+  ],
+  "situation": "最長経路は45日だが、別の経路も43日で余裕は2日しかない。この経路の作業が少し遅れるだけで完了日を左右するため、重点監視の対象に加えた。",
+  "confusable": [
+   "critical_path",
+   "total_float"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "negative_float",
+  "ja": "負のフロート",
+  "en": "Negative Float",
+  "abbr": "",
+  "aliases": [
+   "マイナス・フロート",
+   "負のスラック"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "状況判断型",
+  "definition": "トータル・フロートがマイナスになった状態。現在の計画のままでは要求された完了日や制約日に間に合わないことを示す。",
+  "formula": "",
+  "point": "マイナス値は「すでに間に合わない」サイン。短縮策や変更要求の検討が必要",
+  "examples": [
+   "指定納期が計算上の完了日より5日早く−5日となる",
+   "遅延の累積で余裕が−3日になり短縮策を検討する"
+  ],
+  "situation": "顧客指定の納期を入れて余裕を再計算したところ、最長経路上の作業の値が−4日になった。今の計画のままでは期限に4日間に合わないことがわかった。",
+  "confusable": [
+   "total_float",
+   "critical_path",
+   "schedule_compression"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "critical_chain",
+  "ja": "クリティカル・チェーン法",
+  "en": "Critical Chain Method",
+  "abbr": "CCM",
+  "aliases": [
+   "CCPM",
+   "クリティカル・チェーン・プロジェクトマネジメント"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "資源の制約も考慮して最長の作業連鎖を求め、個々の作業から外した余裕をバッファーとしてまとめて管理する日程計画手法。",
+  "formula": "",
+  "point": "ゴールドラット提唱。資源の競合を考慮し、個々の余裕を集約したバッファーの消費で管理",
+  "examples": [
+   "各作業の見積りから余裕を外し、末尾にまとめて置く",
+   "バッファーの消費率で進捗の危険度を判断する"
+  ],
+  "situation": "各作業の見積りから個人が上乗せしていた余裕を外し、要員の競合も考慮した最長の連鎖の末尾にまとめて置いた。以後はその余裕の消費度合いで進捗を管理する。",
+  "confusable": [
+   "critical_path",
+   "project_buffer",
+   "feeding_buffer"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "project_buffer",
+  "ja": "プロジェクト・バッファー",
+  "en": "Project Buffer",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "クリティカル・チェーン法で、最長の作業連鎖の末尾、プロジェクト完了日の前に置く期間の余裕。連鎖全体の遅れを吸収する。",
+  "formula": "",
+  "point": "最長連鎖の最後に置く1つの余裕。合流点に置く余裕と位置で区別する",
+  "examples": [
+   "最終作業の後に10日の余裕を置いて納期を守る",
+   "この余裕の消費率が進捗率を上回ったら対策をとる"
+  ],
+  "situation": "個々の作業見積りから外した余裕を集め、最長の作業連鎖の最後、完了日の直前に15日分まとめて置いた。どの作業の遅れもまずここで吸収する。",
+  "confusable": [
+   "feeding_buffer",
+   "critical_chain",
+   "contingency_reserve"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "feeding_buffer",
+  "ja": "合流バッファー",
+  "en": "Feeding Buffer",
+  "abbr": "",
+  "aliases": [
+   "フィーディング・バッファー"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "クリティカル・チェーン法で、最長連鎖以外の作業連鎖が最長連鎖に合流する地点に置く期間の余裕。",
+  "formula": "",
+  "point": "非クリティカルな連鎖の合流点に置く余裕。最長連鎖の末尾に置くものと区別",
+  "examples": [
+   "部品調達の連鎖が組立てに合流する手前に3日置く",
+   "サブ連鎖の遅れが最長連鎖に波及しないようにする"
+  ],
+  "situation": "外注部品の調達の流れが、最長の作業連鎖の組立て工程に合流する手前に、3日分の余裕を置いた。調達の遅れが組立ての開始を遅らせないようにするためである。",
+  "confusable": [
+   "project_buffer",
+   "critical_chain"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "student_syndrome",
+  "ja": "学生症候群",
+  "en": "Student Syndrome",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "期限までに余裕があっても作業に取りかかるのを先延ばしし、期限間際になって着手してしまう傾向。",
+  "formula": "",
+  "point": "着手が遅れて余裕を食いつぶす現象。余裕を集約管理する手法の根拠の一つ",
+  "examples": [
+   "10日の期間があるのに8日目から着手する",
+   "締切前夜に慌てて報告書を書き始める"
+  ],
+  "situation": "担当者に10日の期間を与えたところ、最初の1週間はほとんど手を付けず、期限の数日前になってようやく着手した。結果、想定外の問題に対応できず遅れた。",
+  "confusable": [
+   "parkinsons_law",
+   "padding"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "parkinsons_law",
+  "ja": "パーキンソンの法則",
+  "en": "Parkinson's Law",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "仕事の量は、完成のために与えられた時間をすべて満たすまで膨張するという経験則。余裕があると早く終わらなくなる。",
+  "formula": "",
+  "point": "早く終わっても使い切る現象。着手を先延ばしする現象と対で出る",
+  "examples": [
+   "5日で終わる作業に8日与えると8日かかる",
+   "予算が残ると年度末に使い切ろうとする"
+  ],
+  "situation": "3日で終わるはずの資料作成に1週間を与えたところ、担当者は細部の手直しを繰り返し、結局ちょうど1週間かけて提出した。早く終わることはなかった。",
+  "confusable": [
+   "student_syndrome",
+   "padding",
+   "gold_plating"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "padding",
+  "ja": "パディング（水増し）",
+  "en": "Padding",
+  "abbr": "",
+  "aliases": [
+   "水増し",
+   "サバ読み"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "状況判断型",
+  "definition": "担当者が見積りに根拠を示さずに余分な期間やコストを上乗せすること。見積りの信頼性を損なう。",
+  "formula": "",
+  "point": "隠れた上乗せは避け、リスクに基づく予備を予備設定分析で明示的に確保するのが正解",
+  "examples": [
+   "5日の作業を怒られないよう8日と申告する",
+   "各担当が独自に1割ずつ上乗せした合計見積り"
+  ],
+  "situation": "担当者が作業を10日と申告したが、聞き取ると実際は7日程度で、遅れて責められないよう3日を黙って足していた。PMは根拠のある予備として別に扱うよう求めた。",
+  "confusable": [
+   "reserve_analysis",
+   "contingency_reserve",
+   "parkinsons_law"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "rolling_wave",
+  "ja": "ローリング・ウェーブ計画法",
+  "en": "Rolling Wave Planning",
+  "abbr": "",
+  "aliases": [
+   "ローリング・ウェーブ"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "近い時期の作業は詳細に計画し、遠い将来の作業は大まかに計画しておき、時期が近づくにつれて詳細化していく反復的な計画手法。",
+  "formula": "",
+  "point": "段階的詳細化の一形態。遠い作業は計画パッケージ等で粗く置いておく",
+  "examples": [
+   "今後3か月は作業単位で、それ以降は工程単位で計画する",
+   "フェーズ終了ごとに次フェーズの詳細日程を作る"
+  ],
+  "situation": "今後2か月分の作業は日単位で詳細に計画し、それ以降は月単位の大まかな計画にとどめた。毎月、次の2か月分を詳細化していく運用とした。",
+  "confusable": [
+   "progressive_elaboration",
+   "planning_package"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "progressive_elaboration",
+  "ja": "段階的詳細化",
+  "en": "Progressive Elaboration",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "関係型",
+  "definition": "入手できる情報が増え、見積りの精度が上がるにつれて、計画を繰り返し詳しく具体的にしていくこと。",
+  "formula": "",
+  "point": "計画全般にあてはまる考え方。日程計画に適用した具体的手法がローリング・ウェーブ",
+  "examples": [
+   "要件が固まるにつれてスコープ記述書を詳しくする",
+   "概算見積りを設計後に詳細見積りへ更新する"
+  ],
+  "situation": "立ち上げ時は粗い作業範囲と概算しか書けなかったが、要件定義や設計が進んで情報が増えるたびに、計画書を何度も具体的に書き直していった。",
+  "confusable": [
+   "rolling_wave",
+   "scope_creep",
+   "rom_estimate"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "planning_package",
+  "ja": "計画パッケージ",
+  "en": "Planning Package",
+  "abbr": "",
+  "aliases": [
+   "プランニング・パッケージ"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "関係型",
+  "definition": "コントロール・アカウントの下位で、ワーク・パッケージより上位にあるWBS要素。作業内容はわかっているが詳細な作業はまだ定めていない。",
+  "formula": "",
+  "point": "詳細未定の作業の仮置き場。時期が近づいたらワーク・パッケージへ分解する",
+  "examples": [
+   "来年度の保守作業を詳細不明のまま予算だけ確保",
+   "時期が近づいた時点でワーク・パッケージに分解する"
+  ],
+  "situation": "半年後に予定する移行作業は内容の大枠しか決まっていない。そこで管理単位の下に、詳細な作業を定めないまま予算だけ割り当てた要素を置き、後で分解することにした。",
+  "confusable": [
+   "control_account",
+   "work_package",
+   "rolling_wave"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "control_account",
+  "ja": "コントロール・アカウント",
+  "en": "Control Account",
+  "abbr": "CA",
+  "aliases": [
+   "管理勘定"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "関係型",
+  "definition": "スコープ、予算、実コスト、スケジュールを統合し、出来高と比較してパフォーマンスを測定するマネジメント上の管理点。",
+  "formula": "",
+  "point": "1つ以上のワーク・パッケージを束ねる管理単位。各WPは1つのCAだけに属する",
+  "examples": [
+   "設計部門の担当範囲を一つの管理点として予算を割り当てる",
+   "この単位ごとにEV・ACを集計してCPIを出す"
+  ],
+  "situation": "WBSの中位に管理責任者を決めた区切りを設け、その配下の作業の予算、日程、実績コストをまとめて集計した。出来高との比較はこの区切りの単位で行う。",
+  "confusable": [
+   "work_package",
+   "planning_package",
+   "cost_aggregation"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "gantt_chart",
+  "ja": "ガント・チャート",
+  "en": "Gantt Chart",
+  "abbr": "",
+  "aliases": [
+   "バー・チャート",
+   "線表"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "縦軸に作業、横軸に日付をとり、各作業の期間を横棒で示した日程表。進捗の確認や報告に広く使われる。",
+  "formula": "",
+  "point": "作業ごとの期間を横棒で示す。重要時点だけを示す図や順序を示す図と区別",
+  "examples": [
+   "作業ごとの横棒に実績の進捗を重ねて表示する",
+   "チーム会議で今週の作業と担当を確認する"
+  ],
+  "situation": "作業名を縦に並べ、横軸の日付に沿って各作業の開始から終了までを横棒で描いた表を作成し、毎週の会議で予定と実績のずれを確認した。",
+  "confusable": [
+   "milestone_chart",
+   "network_diagram",
+   "hammock_activity"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "milestone_chart",
+  "ja": "マイルストーン・チャート",
+  "en": "Milestone Chart",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "主要な重要時点の予定日と実績日だけを示した日程表。個々の作業は表示しないため、経営層への報告に向く。",
+  "formula": "",
+  "point": "期間を持つ作業は載せず重要時点だけを示す。経営層・スポンサー向け報告に最適",
+  "examples": [
+   "承認・納品などの予定日と実績日だけを一覧にする",
+   "役員会で主要時点の達成状況だけを示す"
+  ],
+  "situation": "役員会への報告では細かな作業の横棒は省き、設計承認、試験完了、本番稼働の3つの重要時点について、予定日と実績日を記号で示した1枚の図だけを提示した。",
+  "confusable": [
+   "gantt_chart",
+   "milestone"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "schedule_compression",
+  "ja": "スケジュール短縮",
+  "en": "Schedule Compression",
+  "abbr": "",
+  "aliases": [
+   "スケジュール短縮技法"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "関係型",
+  "definition": "スコープを縮小せずにプロジェクト期間を短くする手法の総称。代表的な手法にクラッシングとファスト・トラッキングがある。",
+  "formula": "",
+  "point": "範囲は減らさない。コスト増ならクラッシング、手戻りリスク増ならファスト・トラッキング",
+  "examples": [
+   "最長経路上の作業に要員を追加して期間を縮める",
+   "設計と開発を一部重ねて全体を短くする"
+  ],
+  "situation": "スポンサーから作業範囲は減らさずに完了日を1か月早めるよう求められた。PMは要員追加による方法と作業の並行化による方法を比較し、組み合わせを検討した。",
+  "confusable": [
+   "crashing",
+   "fast_tracking",
+   "resource_leveling"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "what_if_analysis",
+  "ja": "What-ifシナリオ分析",
+  "en": "What-If Scenario Analysis",
+  "abbr": "",
+  "aliases": [
+   "What-if分析",
+   "シナリオ分析"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "「もし〜が起きたら」という複数の状況を想定し、それぞれが日程などの目標に与える影響を評価する分析。",
+  "formula": "",
+  "point": "想定した個別の状況ごとに影響を評価する。乱数で多数回試行する手法と区別",
+  "examples": [
+   "主要部品が2週間遅れた場合の完了日を試算する",
+   "キーマンが離脱した場合の代替日程を検討する"
+  ],
+  "situation": "主要部材の納入が2週間遅れた場合、検査に不合格が出た場合など、起こりうる状況を個別に想定し、それぞれで完了日がどう変わるかを試算して対応策を準備した。",
+  "confusable": [
+   "monte_carlo",
+   "sensitivity_analysis"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "monte_carlo",
+  "ja": "モンテカルロ・シミュレーション",
+  "en": "Monte Carlo Simulation",
+  "abbr": "",
+  "aliases": [
+   "モンテカルロ法"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "各作業の期間やコストを確率分布で与え、コンピューターで多数回の試行を繰り返して、全体の結果の確率分布を求める手法。",
+  "formula": "",
+  "point": "多数回の試行で「期限内に終わる確率」を出す。定量的リスク分析の代表的手法",
+  "examples": [
+   "1万回の試行で80%の確率で終わる日を求める",
+   "総コストが予算内に収まる確率を算出する"
+  ],
+  "situation": "各作業の期間を三点で見積もって分布を設定し、コンピューターで5000回の計算を繰り返した。その結果、指定納期までに終わる確率は65%と示された。",
+  "confusable": [
+   "what_if_analysis",
+   "quantitative_risk",
+   "triangular_distribution"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "duration",
+  "ja": "所要期間",
+  "en": "Duration",
+  "abbr": "",
+  "aliases": [
+   "期間",
+   "デュレーション"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "対比型",
+  "definition": "作業やプロジェクトの開始から終了までに要する作業期間の長さ。休日などの非稼働期間は数えないため、暦の上の経過日数とは異なりうる。",
+  "formula": "",
+  "point": "どれだけの日数がかかるか。何人日の労力かを示す工数と混同しない",
+  "examples": [
+   "1日8時間の2人で40人時の作業を行うと所要は2.5日",
+   "作業日ベースで10日、休日を挟み暦では2週間"
+  ],
+  "situation": "見積りで80人時と出た作業に、1日8時間働く担当者を2名割り当てた。その結果、着手から完了までにかかる作業日数は5日と計算された。",
+  "confusable": [
+   "effort",
+   "pert"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "effort",
+  "ja": "作業量（工数）",
+  "en": "Effort",
+  "abbr": "",
+  "aliases": [
+   "工数",
+   "作業量"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "対比型",
+  "definition": "作業を完了するのに必要な労働の量。人時、人日、人月などの単位で表し、要員数によって所要期間は変わる。",
+  "formula": "",
+  "point": "人時・人月などの労力の量。人数を増やせば期間は縮みうるが工数自体は減らない",
+  "examples": [
+   "画面1本の実装に16人時かかる",
+   "全体で120人月の開発を計画する"
+  ],
+  "situation": "あるプログラムの開発には、1人で作業すると合計で160時間分の労力が必要だと見積もった。この値をもとに、何人で何日かけるかを別途決めることにした。",
+  "confusable": [
+   "duration",
+   "bottom_up_estimating"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "triangular_distribution",
+  "ja": "三点見積り（単純平均）",
+  "en": "Triangular Distribution",
+  "abbr": "",
+  "aliases": [
+   "三角分布",
+   "三角分布による三点見積り"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "数式型",
+  "definition": "楽観値、最可能値、悲観値の3つを同じ重みで平均して期待値を求める三点見積りの方式。",
+  "formula": "期待値 = (O + M + P) ÷ 3",
+  "point": "3で割る単純平均。最可能値に4倍の重みを置き6で割るベータ分布（PERT）と区別",
+  "examples": [
+   "楽観3日・最可能6日・悲観12日なら7日",
+   "楽観60万・最可能90万・悲観150万なら100万円"
+  ],
+  "situation": "ある作業を楽観4日、最可能7日、悲観13日と見積もった。3つの値に同じ重みを置いてそのまま平均し、期待される所要期間を8日とした。",
+  "confusable": [
+   "pert",
+   "pert_sd",
+   "monte_carlo"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "pert_sd",
+  "ja": "PERTの標準偏差",
+  "en": "PERT Standard Deviation",
+  "abbr": "",
+  "aliases": [
+   "ベータ分布の標準偏差"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "数式型",
+  "definition": "ベータ分布による三点見積りで、見積りのばらつきの大きさを表す値。悲観値と楽観値の差を6で割って求める。",
+  "formula": "σ = (P − O) ÷ 6",
+  "point": "大きいほど不確実。経路全体は各作業の分散（σ²）を合計し平方根をとる",
+  "examples": [
+   "楽観4日・悲観16日なら2日",
+   "期待値10日・2日なら±1σで8〜12日"
+  ],
+  "situation": "ある作業の見積りは楽観5日、悲観17日だった。期待値とあわせて見積りの不確かさを示すため、両者の差12日を6で割り、ばらつきの大きさを2日と算出した。",
+  "confusable": [
+   "pert",
+   "triangular_distribution"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "rom_estimate",
+  "ja": "概算見積り（ROM）",
+  "en": "Rough Order of Magnitude Estimate",
+  "abbr": "ROM",
+  "aliases": [
+   "超概算見積り",
+   "ROM見積り"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "対比型",
+  "definition": "立ち上げ段階など情報が少ない時点で作る粗い見積り。精度の幅はおよそ−25%〜＋75%とされる。",
+  "formula": "",
+  "point": "初期の粗い見積りで幅は−25%〜＋75%。計画が進むと確定見積り（−5%〜＋10%）へ",
+  "examples": [
+   "構想段階で総額を8000万円前後と示す",
+   "1億円の見積りで実額7500万〜1億7500万円を想定"
+  ],
+  "situation": "プロジェクトの承認前、まだ要件も固まっていない段階で、スポンサーに対し総額1億円という粗い数字を示した。実際には−25%から＋75%ほどずれうると説明した。",
+  "confusable": [
+   "definitive_estimate",
+   "analogous_estimating",
+   "progressive_elaboration"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "definitive_estimate",
+  "ja": "確定見積り",
+  "en": "Definitive Estimate",
+  "abbr": "",
+  "aliases": [
+   "詳細見積り"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "対比型",
+  "definition": "計画が十分に詳細化された後に作る精度の高い見積り。精度の幅はおよそ−5%〜＋10%とされる。",
+  "formula": "",
+  "point": "幅は−5%〜＋10%。作業が詳細に分解された後のボトムアップ見積りで得られる",
+  "examples": [
+   "設計完了後に作業単位で積み上げた見積り",
+   "1億円の見積りで実額9500万〜1億1000万円を想定"
+  ],
+  "situation": "設計が完了し全作業を細かく分解できたので、作業ごとの見積りを積み上げて総額を算出した。実績との差はおおむね−5%から＋10%の範囲に収まると見込んだ。",
+  "confusable": [
+   "rom_estimate",
+   "bottom_up_estimating"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "basis_of_estimates",
+  "ja": "見積りの根拠",
+  "en": "Basis of Estimates",
+  "abbr": "BOE",
+  "aliases": [],
+  "domain": "process",
+  "area": "見積り",
+  "type": "定義型",
+  "definition": "期間やコストの見積りがどのように導かれたかを裏付ける文書。前提条件、制約条件、見積り幅、信頼度などを記す。",
+  "formula": "",
+  "point": "見積り値とセットで残す裏付け。後で差異が出たとき原因の分析に役立つ",
+  "examples": [
+   "単価・数量・前提条件を見積りと一緒に記録する",
+   "精度の幅を「±15%」と明記して提出する"
+  ],
+  "situation": "見積り額を提出する際、どの過去実績を参照したか、どんな前提を置いたか、どの程度の幅でずれうるかを別紙にまとめて添付した。後の差異分析の際にも参照した。",
+  "confusable": [
+   "padding",
+   "assumption"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "expert_judgment",
+  "ja": "専門家の判断",
+  "en": "Expert Judgment",
+  "abbr": "",
+  "aliases": [
+   "エキスパート・ジャッジメント"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "定義型",
+  "definition": "特定の分野、知識領域、業界などで専門的な知識や経験を持つ個人や集団の知見を、計画や見積り、意思決定に活かすこと。",
+  "formula": "",
+  "point": "多くのプロセスで使われる汎用的な技法。類推見積りなどは専門家の知見と組み合わせる",
+  "examples": [
+   "経験豊富な技術者に工期の妥当性を確認してもらう",
+   "業界に詳しい顧問に規制対応の工数を尋ねる"
+  ],
+  "situation": "初めて扱う技術の作業期間を見積もるにあたり、同種の構築を何度も手がけた社外の技術者に意見を求め、その知見をもとに期間を設定した。",
+  "confusable": [
+   "analogous_estimating",
+   "delphi"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "learning_curve",
+  "ja": "習熟曲線",
+  "en": "Learning Curve",
+  "abbr": "",
+  "aliases": [
+   "学習曲線",
+   "経験曲線"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "対比型",
+  "definition": "同じ作業を繰り返すほど、慣れによって1単位あたりの時間やコストが一定の割合で減っていくという考え方。",
+  "formula": "",
+  "point": "繰り返し作業の見積りで単価・時間が下がる効果を織り込む。規模比例の見積りと区別",
+  "examples": [
+   "1台目は10時間、2台目は8時間、4台目は6.4時間",
+   "初回の研修実施に比べ回を追うごとに準備時間が減る"
+  ],
+  "situation": "同じ型の装置を50台組み立てる作業で、1台目の所要時間をそのまま50倍せず、台数を重ねるごとに作業者が慣れて時間が一定割合で短くなる前提で見積もった。",
+  "confusable": [
+   "parametric_estimating"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "reserve_analysis",
+  "ja": "予備設定分析",
+  "en": "Reserve Analysis",
+  "abbr": "",
+  "aliases": [
+   "予備分析"
+  ],
+  "domain": "process",
+  "area": "見積り",
+  "type": "関係型",
+  "definition": "リスクに備える予備の額や期間を決める分析。実行中は残りの予備と残存リスクを比べ、予備が適切かを確認する。",
+  "formula": "",
+  "point": "予備は根拠を持って明示的に設定する。使わなくなった予備は解放も検討する",
+  "examples": [
+   "特定済みリスクの期待値から予備額を決める",
+   "残る予備と残りのリスクを比べて過不足を判断する"
+  ],
+  "situation": "リスク登録簿の各リスクの影響と確率をもとに、ベースラインに含める備えの額を算出した。実行中も月次で、残っている備えの額で残りのリスクを賄えるかを確認した。",
+  "confusable": [
+   "contingency_reserve",
+   "management_reserve",
+   "padding"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "resource_calendar",
+  "ja": "資源カレンダー",
+  "en": "Resource Calendar",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "個々の要員や設備などの資源が、いつ、どれだけ使えるかを示したカレンダー。休暇や他業務との兼務も反映する。",
+  "formula": "",
+  "point": "資源ごとの稼働可能日。プロジェクト全体の稼働日を定めるカレンダーと区別",
+  "examples": [
+   "担当者Aは8月の第2週が休暇で不在",
+   "検査装置は毎週水曜だけ使える"
+  ],
+  "situation": "要員ごとに休暇予定や他案件との兼務状況を確認し、誰がどの日に何時間作業できるかを表にした。専門技術者は火曜と木曜しか使えないことがわかった。",
+  "confusable": [
+   "project_calendar",
+   "resource_leveling"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "project_calendar",
+  "ja": "プロジェクト・カレンダー",
+  "en": "Project Calendar",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "対比型",
+  "definition": "プロジェクトとして作業を行える稼働日とシフトを定めたカレンダー。休業日や祝日を除いて日程計算の基礎とする。",
+  "formula": "",
+  "point": "プロジェクト全体の稼働日の定義。要員ごとの空き状況を示すカレンダーと区別",
+  "examples": [
+   "土日祝と年末年始を休業日とする",
+   "工場の夏季休業期間を作業不可日に設定する"
+  ],
+  "situation": "日程を計算する前に、このプロジェクトでは土日祝日と年末年始を休業とし、平日は1日8時間を作業時間とする設定を日程管理ツールに登録した。",
+  "confusable": [
+   "resource_calendar"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "timebox",
+  "ja": "タイムボックス",
+  "en": "Timebox",
+  "abbr": "",
+  "aliases": [
+   "タイムボクシング"
+  ],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "作業や会議に対して、あらかじめ固定した短い期間を割り当てること。期間は延ばさず、その中でできる範囲を調整する。",
+  "formula": "",
+  "point": "期間を固定し範囲を調整する。スプリントや会議の時間制限が代表例",
+  "examples": [
+   "2週間の反復期間は延長せず残作業は次へ回す",
+   "15分で終える前提で毎日の打合せを行う"
+  ],
+  "situation": "2週間の開発期間を固定し、終わりきらなかった作業は期間を延ばさず次の期間に回した。毎日の打合せも15分で必ず打ち切る運用とした。",
+  "confusable": [
+   "sprint",
+   "rolling_wave"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "schedule_management_plan",
+  "ja": "スケジュール・マネジメント計画書",
+  "en": "Schedule Management Plan",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "スケジュール",
+  "type": "定義型",
+  "definition": "スケジュールの作成、監視、コントロールのための方針、手順、基準を定めた計画書。使用する手法、精度、測定単位、しきい値などを記す。",
+  "formula": "",
+  "point": "日程そのものではなく「日程をどう管理するか」のルールを定めた文書",
+  "examples": [
+   "日程の単位を作業日、許容差を±5日と定める",
+   "日程ツールと更新頻度を定めておく"
+  ],
+  "situation": "日程表そのものを作る前に、どの手法で日程を組むか、期間の単位、遅れが何日を超えたら報告するかといった管理のルールを文書にまとめて承認を得た。",
+  "confusable": [
+   "schedule_baseline",
+   "cost_management_plan"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "cost_management_plan",
+  "ja": "コスト・マネジメント計画書",
+  "en": "Cost Management Plan",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "コスト",
+  "type": "定義型",
+  "definition": "コストの見積り、予算化、監視、コントロールの方法を定めた計画書。測定単位、精度、しきい値、出来高の測定方法などを記す。",
+  "formula": "",
+  "point": "予算額そのものではなく「コストをどう管理するか」のルールを定めた文書",
+  "examples": [
+   "金額は千円単位で丸め、差異±10%で報告と定める",
+   "出来高の測定は50/50ルールを使うと決める"
+  ],
+  "situation": "予算を算出する前に、金額の丸め単位、差異が何%を超えたら是正を検討するか、出来高をどの方法で測るかといったルールを文書化して承認を得た。",
+  "confusable": [
+   "cost_baseline",
+   "schedule_management_plan",
+   "control_threshold"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "control_threshold",
+  "ja": "コントロールしきい値",
+  "en": "Control Threshold",
+  "abbr": "",
+  "aliases": [
+   "差異しきい値",
+   "許容差"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "状況判断型",
+  "definition": "計画との差異がどこまでなら許容し、どこを超えたら是正処置などの対応をとるかを事前に定めた値。",
+  "formula": "",
+  "point": "超えたら対応・報告する基準値。範囲内の差異で過剰に動かないのも正しい判断",
+  "examples": [
+   "コスト差異が±10%を超えたら是正処置を検討",
+   "遅れが5日を超えたらスポンサーに報告する"
+  ],
+  "situation": "計画との差異が±10%以内なら担当レベルで対処し、それを超えた場合は原因を分析して是正処置を検討し、スポンサーに報告するというルールを定めた。",
+  "confusable": [
+   "corrective_action",
+   "risk_threshold",
+   "cost_management_plan"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "cost_aggregation",
+  "ja": "コスト集約",
+  "en": "Cost Aggregation",
+  "abbr": "",
+  "aliases": [
+   "コスト積算"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "順序型",
+  "definition": "作業ごとのコスト見積りをワーク・パッケージ、コントロール・アカウントへと順に積み上げ、プロジェクト全体の予算を作ること。",
+  "formula": "",
+  "point": "作業→WP→CA→プロジェクトの順に積み上げる。予算設定で使う技法",
+  "examples": [
+   "作業見積りをワーク・パッケージごとに合計する",
+   "管理単位ごとの額を合計して全体予算にする"
+  ],
+  "situation": "個々の作業のコスト見積りをまずワーク・パッケージごとに合計し、さらに上位の管理単位ごとに合計して、最終的にプロジェクト全体の予算額を算出した。",
+  "confusable": [
+   "bottom_up_estimating",
+   "control_account",
+   "cost_baseline"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "funding_limit_reconciliation",
+  "ja": "資金限度額による調整",
+  "en": "Funding Limit Reconciliation",
+  "abbr": "",
+  "aliases": [
+   "資金限度額の調整"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "状況判断型",
+  "definition": "計画上の支出を、組織が期間ごとに提供できる資金の限度額と比べ、差がある場合に作業の日程を調整して支出を平準化すること。",
+  "formula": "",
+  "point": "資金の出し手の枠に合わせて作業時期をずらす。日程やベースラインの見直しが要る",
+  "examples": [
+   "四半期の資金枠を超える作業を翌四半期へ移す",
+   "年度予算の上限に合わせて調達時期をずらす"
+  ],
+  "situation": "月別の支出計画を作ったところ、3月の支出が経理部の示した月間の資金枠を超えていた。そこで一部の作業の時期を4月にずらし、支出を枠内に収めた。",
+  "confusable": [
+   "funding_requirements",
+   "resource_leveling",
+   "cost_baseline"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "funding_requirements",
+  "ja": "資金要求事項",
+  "en": "Funding Requirements",
+  "abbr": "",
+  "aliases": [
+   "プロジェクト資金要求事項"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "関係型",
+  "definition": "プロジェクトに必要な資金の総額と時期を示したもの。コスト・ベースラインに基づき、マネジメント予備を加えて算出する。",
+  "formula": "",
+  "point": "総額＝ベースライン＋マネジメント予備。資金は段階的に供給され階段状になる",
+  "examples": [
+   "四半期ごとに必要な資金額を財務部に示す",
+   "ベースラインに別枠の予備を加えた総額を申請する"
+  ],
+  "situation": "承認された時間軸付きの予算に、経営判断用の別枠の予備を加えた総額を算出し、四半期ごとに必要な金額として財務部門に提示した。お金は段階的に払い出される。",
+  "confusable": [
+   "cost_baseline",
+   "management_reserve",
+   "funding_limit_reconciliation"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "s_curve",
+  "ja": "Sカーブ",
+  "en": "S-Curve",
+  "abbr": "",
+  "aliases": [
+   "S字曲線",
+   "S字カーブ"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "定義型",
+  "definition": "累積のコストや作業量を時間軸に沿って描いたグラフ。立ち上がりと終盤は緩やかで中盤が急になり、S字の形になる。",
+  "formula": "",
+  "point": "累積で描くとS字になる。PV・EV・ACの3本を重ねて差異を視覚的に見る",
+  "examples": [
+   "コスト・ベースラインの累計を月別に描く",
+   "計画・出来高・実績の累計線を重ねて報告する"
+  ],
+  "situation": "月別予算を累計してグラフにすると、初期と終盤は緩やかで中盤に急に伸びる形になった。そこに出来高と実績の累計線を重ねて、差を一目で示した。",
+  "confusable": [
+   "cost_baseline",
+   "burnup"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "direct_cost",
+  "ja": "直接コスト",
+  "en": "Direct Cost",
+  "abbr": "",
+  "aliases": [
+   "直接費"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "特定のプロジェクトのために発生し、そのプロジェクトに直接割り当てることができるコスト。専任要員の人件費などが該当する。",
+  "formula": "",
+  "point": "そのプロジェクトのためだけに発生する費用。複数で共有する費用と区別",
+  "examples": [
+   "プロジェクト専任メンバーの人件費",
+   "このプロジェクト専用に購入した機材費"
+  ],
+  "situation": "このシステム開発のためだけに雇った外部技術者の費用と、専用に購入した試験機材の費用は、全額をこのプロジェクトの費用として計上した。",
+  "confusable": [
+   "indirect_cost",
+   "variable_cost"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "indirect_cost",
+  "ja": "間接コスト",
+  "en": "Indirect Cost",
+  "abbr": "",
+  "aliases": [
+   "間接費",
+   "オーバーヘッド"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "複数のプロジェクトや組織全体で共有され、特定のプロジェクトに直接ひも付けられないコスト。配賦して負担する。",
+  "formula": "",
+  "point": "共有されるため配賦する費用。事務所家賃や本社管理部門費が典型",
+  "examples": [
+   "本社ビルの賃料を各プロジェクトに按分する",
+   "全社共通の経理部門の人件費"
+  ],
+  "situation": "全社で共用している事務所の賃料や総務部門の人件費は、どのプロジェクトのためとも言えないため、各プロジェクトの人数に応じて按分して負担させた。",
+  "confusable": [
+   "direct_cost",
+   "fixed_cost"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "fixed_cost",
+  "ja": "固定費",
+  "en": "Fixed Cost",
+  "abbr": "",
+  "aliases": [
+   "固定コスト"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "作業量や生産量の増減にかかわらず、一定の期間ごとに一定額が発生するコスト。設備の賃借料などが該当する。",
+  "formula": "",
+  "point": "量に左右されない費用。量に比例して増減する費用と対比。直接・間接とは別の軸",
+  "examples": [
+   "機器のリース料は利用時間にかかわらず月額一定",
+   "現場事務所の月額賃料"
+  ],
+  "situation": "試験装置のリース料は、何回試験をしても、まったく使わなくても月額30万円で変わらない。作業量に関係なく毎月同じ額が発生する費用として予算に計上した。",
+  "confusable": [
+   "variable_cost",
+   "indirect_cost"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "variable_cost",
+  "ja": "変動費",
+  "en": "Variable Cost",
+  "abbr": "",
+  "aliases": [
+   "変動コスト"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "作業量や生産量の増減に比例して金額が増減するコスト。材料費や従量制の外注費などが該当する。",
+  "formula": "",
+  "point": "量に比例して増減する費用。量に関係なく一定の費用と対比",
+  "examples": [
+   "印刷部数に比例して増える用紙代",
+   "作業時間に応じて支払う外注技術者の時間単価"
+  ],
+  "situation": "マニュアルの印刷費は、刷る部数が2倍になれば用紙代もインク代もほぼ2倍になる。作業量に応じて金額が増減する費用として、数量×単価で見積もった。",
+  "confusable": [
+   "fixed_cost",
+   "direct_cost"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "sunk_cost",
+  "ja": "埋没コスト",
+  "en": "Sunk Cost",
+  "abbr": "",
+  "aliases": [
+   "サンク・コスト",
+   "埋没費用"
+  ],
+  "domain": "business",
+  "area": "コスト",
+  "type": "状況判断型",
+  "definition": "すでに支出してしまい、今後どのような決定をしても回収できないコスト。将来の意思決定では考慮しない。",
+  "formula": "",
+  "point": "継続か中止かの判断では、すでに使った額ではなく今後の費用と便益で判断する",
+  "examples": [
+   "中止判断で「すでに3億円使った」を理由にしない",
+   "購入済みで返品できないライセンス費用"
+  ],
+  "situation": "すでに2億円を投じたプロジェクトについて継続か中止かを検討した。PMは、使った2億円は戻らないので判断材料から外し、今後の費用と見込める便益だけで比較すべきだと助言した。",
+  "confusable": [
+   "opportunity_cost",
+   "business_case"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "opportunity_cost",
+  "ja": "機会費用",
+  "en": "Opportunity Cost",
+  "abbr": "",
+  "aliases": [
+   "機会コスト",
+   "機会損失"
+  ],
+  "domain": "business",
+  "area": "コスト",
+  "type": "数式型",
+  "definition": "ある選択肢を選んだことで、選ばなかった選択肢から得られたはずの価値。複数の候補から選ぶときに考慮する。",
+  "formula": "選んだ案の機会費用 = 選ばなかった案のうち最も大きい価値",
+  "point": "選ばなかった案の価値そのもの。差額ではない点が試験の引っかけ",
+  "examples": [
+   "A案（価値500万）を選びB案（300万）を見送ると300万",
+   "要員を新案件に回して既存改善を見送った価値"
+  ],
+  "situation": "期待価値が800万円のA案と500万円のB案があり、資源の都合でどちらか一方しか実施できない。A案を選んだ結果、得られなかった500万円をA案選択の代償と捉えた。",
+  "confusable": [
+   "sunk_cost",
+   "npv"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "life_cycle_costing",
+  "ja": "ライフサイクル・コスティング",
+  "en": "Life Cycle Costing",
+  "abbr": "LCC",
+  "aliases": [
+   "ライフサイクル・コスト",
+   "総所有コスト"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "状況判断型",
+  "definition": "取得時の費用だけでなく、運用、保守、廃棄までを含めた製品の生涯にわたる総コストを考慮して判断すること。",
+  "formula": "",
+  "point": "初期費用だけで比べない。購入費が高くても運用費が安く総額で有利な案がありうる",
+  "examples": [
+   "導入費は高いが保守費が安い機器を選ぶ",
+   "10年間の運用・保守・廃棄費用を含めて比較する"
+  ],
+  "situation": "A社の設備は導入費が安いが電力と保守の費用が高く、B社は導入費が高いが維持費が安い。10年間の運用と最終的な廃棄費用まで合算して比べ、B社を選んだ。",
+  "confusable": [
+   "value_engineering",
+   "cost_of_quality"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "value_engineering",
+  "ja": "バリュー・エンジニアリング",
+  "en": "Value Engineering",
+  "abbr": "VE",
+  "aliases": [
+   "価値工学",
+   "バリュー・アナリシス"
+  ],
+  "domain": "process",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "製品やサービスに求められる機能や品質を損なわずに、コストを下げたり価値を高めたりする方法を体系的に検討する手法。",
+  "formula": "",
+  "point": "機能を維持したまま費用を下げる。品質や範囲を削るコスト削減とは違う",
+  "examples": [
+   "同等性能の安価な部材に置き換えて費用を下げる",
+   "設計を簡素化し部品点数を減らして同じ機能を保つ"
+  ],
+  "situation": "必要な強度と耐久性は保ったまま費用を下げるため、部材ごとに果たす機能を洗い出し、同じ機能をより安く実現できる代替材料や構造を体系的に検討した。",
+  "confusable": [
+   "life_cycle_costing",
+   "grade"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "depreciation",
+  "ja": "減価償却",
+  "en": "Depreciation",
+  "abbr": "",
+  "aliases": [],
+  "domain": "business",
+  "area": "コスト",
+  "type": "対比型",
+  "definition": "設備などの固定資産の取得原価を、使用できる期間にわたって費用として配分する会計処理。定額法と加速償却がある。",
+  "formula": "",
+  "point": "定額法は毎年同額。定率法など加速償却は初期に多く費用化する",
+  "examples": [
+   "600万円の機械を耐用6年の定額法で年100万円ずつ費用化",
+   "初年度に多く費用化する方法を選ぶ"
+  ],
+  "situation": "1200万円で購入した製造設備の費用を、購入した年に一括で計上せず、使用できる見込みの10年間にわたり毎年120万円ずつ費用として計上することにした。",
+  "confusable": [
+   "fixed_cost",
+   "life_cycle_costing"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "eac_atypical",
+  "ja": "EAC（今後は計画どおりの効率）",
+  "en": "EAC with Atypical Variance",
+  "abbr": "EAC",
+  "aliases": [
+   "非典型差異のEAC"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "数式型",
+  "definition": "これまでの差異は一時的なもので、残作業は当初の予算どおりの効率で進むと見込む場合の完成時総コスト見積り。",
+  "formula": "EAC = AC + (BAC − EV)",
+  "point": "過去の差異は再発しないと判断した場合の式。残作業は予算どおりで効率を掛けない",
+  "examples": [
+   "AC 500万、BAC 1000万、EV 400万なら1100万円",
+   "一度きりの機器故障で超過したが以後は計画どおり"
+  ],
+  "situation": "前月は一度きりの機器故障で修理費がかさみ予算を超えた。原因は解消し、残りの作業は当初の予算どおり進むと判断して、実績に残作業分の予算をそのまま足して総額を予測した。",
+  "confusable": [
+   "eac",
+   "eac_cpi_spi",
+   "etc"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "eac_cpi_spi",
+  "ja": "EAC（CPIとSPIを考慮）",
+  "en": "EAC Considering CPI and SPI",
+  "abbr": "EAC",
+  "aliases": [],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "数式型",
+  "definition": "コスト効率と日程効率の両方が残作業に影響すると見込む場合の完成時総コスト見積り。期限が厳しい場合などに使う。",
+  "formula": "EAC = AC + (BAC − EV) ÷ (CPI × SPI)",
+  "point": "コストと日程の両方の遅れを残作業に反映。両指数が1未満なら最も大きなEACになりやすい",
+  "examples": [
+   "AC 500、BAC 1000、EV 400、CPI 0.8、SPI 0.8なら1437.5",
+   "納期厳守で遅れの挽回に追加費用がかかる見込みの場合"
+  ],
+  "situation": "予算超過に加えて進捗も遅れており、納期を守るには残りの作業で追加費用が避けられない。コスト効率と進捗効率の両方を掛け合わせて残作業の費用を割り増し、総額を予測した。",
+  "confusable": [
+   "eac",
+   "eac_atypical",
+   "tcpi"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "percent_complete",
+  "ja": "完了率",
+  "en": "Percent Complete",
+  "abbr": "",
+  "aliases": [
+   "進捗率",
+   "完成率"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "数式型",
+  "definition": "作業の進み具合を割合で表したもの。出来高はBACにこの割合を掛けて求めることができる。",
+  "formula": "EV = BAC × 完了率",
+  "point": "主観的になりやすく、90%完了のまま止まる問題に注意。客観的な基準で測るのが望ましい",
+  "examples": [
+   "予算200万円の作業が60%なら出来高120万円",
+   "担当者の報告が「90%」のまま3週間変わらない"
+  ],
+  "situation": "予算300万円の設計作業の進み具合を担当者が「全体のおよそ6割」と申告し、その割合を予算に掛けて出来高を出した。ただ申告は主観的で、同じ値のまま何週間も止まることが懸念された。",
+  "confusable": [
+   "ev",
+   "fifty_fifty_rule",
+   "weighted_milestone"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "fifty_fifty_rule",
+  "ja": "50/50ルール",
+  "en": "50/50 Rule",
+  "abbr": "",
+  "aliases": [
+   "50-50ルール",
+   "フィフティ・フィフティ・ルール"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "対比型",
+  "definition": "作業が開始した時点でその予算の50%を、完了した時点で残りの50%を出来高として計上する測定方法。",
+  "formula": "",
+  "point": "開始で半分、完了で残り半分。短期間の作業に向く。完了時のみ計上する方法と対比",
+  "examples": [
+   "予算40万円の作業を着手した時点で20万円を計上",
+   "2週間以内で終わる作業にこの方法を適用する"
+  ],
+  "situation": "1〜2週間で終わる短い作業が多いため、出来高の測定は、作業に着手した時点で予算の半分を、完了した時点で残りの半分を計上するという方法に統一した。",
+  "confusable": [
+   "zero_hundred_rule",
+   "weighted_milestone",
+   "percent_complete"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "zero_hundred_rule",
+  "ja": "0/100ルール",
+  "en": "0/100 Rule",
+  "abbr": "",
+  "aliases": [
+   "0-100ルール"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "対比型",
+  "definition": "作業が完了するまで出来高を計上せず、完了した時点で予算の100%を計上する測定方法。最も保守的な方式である。",
+  "formula": "",
+  "point": "完了するまでゼロ。進捗を過大報告しない保守的な方法。開始時に半分計上する方式と対比",
+  "examples": [
+   "部品の受入れが完了した時点で全額を計上する",
+   "途中まで進んでも完了までは出来高ゼロとする"
+  ],
+  "situation": "進捗の過大報告が続いたため、作業の途中ではいっさい出来高を認めず、作業が完了した時点で初めてその予算の全額を出来高として計上する方法に変更した。",
+  "confusable": [
+   "fifty_fifty_rule",
+   "weighted_milestone"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "weighted_milestone",
+  "ja": "重み付けマイルストーン法",
+  "en": "Weighted Milestone Method",
+  "abbr": "",
+  "aliases": [
+   "加重マイルストーン法"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "対比型",
+  "definition": "長期の作業を検証可能な中間時点に区切り、それぞれに予算の一部を割り当て、達成した時点でその分を出来高として計上する方法。",
+  "formula": "",
+  "point": "期間の長い作業向け。客観的な中間時点ごとに出来高を計上する",
+  "examples": [
+   "設計30%・製作50%・検査20%の配分で達成ごとに計上",
+   "半年かかる工事を4つの区切りで評価する"
+  ],
+  "situation": "半年かかる製作作業を、図面承認、部材加工完了、組立完了、検査合格の4つの区切りに分け、予算をそれぞれ配分した。区切りを達成するたびにその分を出来高とする。",
+  "confusable": [
+   "fifty_fifty_rule",
+   "zero_hundred_rule",
+   "percent_complete"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "level_of_effort",
+  "ja": "レベル・オブ・エフォート",
+  "en": "Level of Effort",
+  "abbr": "LOE",
+  "aliases": [
+   "支援型作業"
+  ],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "対比型",
+  "definition": "具体的な成果物を生まず、時間の経過に応じて行われる支援的な作業。出来高は計画価値と同額とみなす。",
+  "formula": "",
+  "point": "出来高＝計画価値となるため日程差異は常にゼロ。PMの管理業務などが典型",
+  "examples": [
+   "プロジェクト管理業務や事務支援を期間に応じて評価",
+   "顧客との連絡窓口業務の出来高を時間経過で計上する"
+  ],
+  "situation": "プロジェクト期間中ずっと続く管理事務や顧客との連絡業務は、具体的な成果物がなく進捗を測りにくい。そこで時間の経過どおりに出来高を計上し、予定との差は出ない扱いとした。",
+  "confusable": [
+   "weighted_milestone",
+   "percent_complete"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "earned_schedule",
+  "ja": "アーンド・スケジュール",
+  "en": "Earned Schedule",
+  "abbr": "ES",
+  "aliases": [],
+  "domain": "process",
+  "area": "アーンド・バリュー",
+  "type": "数式型",
+  "definition": "現在の出来高が計画上どの時点の計画価値に当たるかを時間で表したもの。日程差異と効率を金額ではなく時間で測れる。",
+  "formula": "SV(t) = ES − AT、SPI(t) = ES ÷ AT（AT＝実経過時間）",
+  "point": "従来のSPIは終盤に1へ近づく欠点があり、時間単位の指標でそれを補う",
+  "examples": [
+   "経過6か月で出来高が5か月時点の計画価値と等しい→1か月遅れ",
+   "期間ベースのSPIを0.83と算出する"
+  ],
+  "situation": "開始から8か月たったが、現在の出来高は計画では6か月目に達するはずの額だった。遅れを金額ではなく時間で表し、2か月遅れ、効率は0.75と報告した。",
+  "confusable": [
+   "spi",
+   "sv"
+  ],
+  "tier": 3
+ }
+]

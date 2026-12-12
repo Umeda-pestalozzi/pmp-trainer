@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PMP用語トレーナー</title>
+<meta name="claude:search" content="PMP試験の用語を間隔反復で覚える学習アプリ。用語の定義を思い出してから答えを確認し、確信度と自己評価を入れると、試験日から逆算して次の復習日が決まる。状況文から用語を選ぶ4択や、確信度のずれと取り違えの分析もある。単語帳、フラッシュカード、Anki風の暗記ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: スマホ幅の1カラム。上部に3タブ、学習画面は問い→確信度→答え→評価の縦一列 */
+:root{
+  --bg:#f2f3ef; --surface:#ffffff; --ink:#1c2430; --muted:#5b6471; --line:#d7dbd4;
+  --accent:#2c4c85; --accent-soft:#e3e9f4;
+  --ok:#1d7a4c; --ok-soft:#e0f1e7; --ng:#b23b2a; --ng-soft:#f8e3df; --warn:#9a6500; --warn-soft:#f8edd5;
+  --font:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161d; --surface:#1a212b; --ink:#e3e7ec; --muted:#9aa3ae; --line:#2f3946;
+    --accent:#8fb0ec; --accent-soft:#223452;
+    --ok:#6fcf9b; --ok-soft:#173326; --ng:#f08a78; --ng-soft:#3d1f1a; --warn:#e7b65c; --warn-soft:#3a2d12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#1a212b; --ink:#e3e7ec; --muted:#9aa3ae; --line:#2f3946;
+  --accent:#8fb0ec; --accent-soft:#223452;
+  --ok:#6fcf9b; --ok-soft:#173326; --ng:#f08a78; --ng-soft:#3d1f1a; --warn:#e7b65c; --warn-soft:#3a2d12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;
+  padding:calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+/* 3. ダブルタップでの拡大を止める（ピンチ拡大は残す） */
+html{touch-action:manipulation}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* 1. 画面下のタブバー */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(12px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
+nav.tabs button{flex:1;max-width:200px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:12px;min-height:52px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+body.in-session nav.tabs{display:none}
+/* 2. 学習中の操作ボタンを画面下に固定 */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);
+  padding:10px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))}
+.actionbar[hidden]{display:none}
+.actionbar>div{max-width:608px;margin:0 auto}
+.actionbar .conf,.actionbar .grades{margin-top:0}
+.actionbar .btn{min-height:54px}
+.actionbar .hint{margin:0 0 6px;pointer-events:none}
+body.in-session .wrap{padding-bottom:calc(var(--barh, 0px) + 24px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--muted);font-weight:700}
+.big{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.unit{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .l{font-size:12.5px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;padding:11px 16px;border-radius:9px;cursor:pointer;min-height:46px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.dom{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.dom .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:84px;margin-top:6px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.week b{display:block;width:70%;background:var(--accent-soft);border:1px solid var(--accent);border-bottom:0;border-radius:4px 4px 0 0;min-height:2px}
+.banner{border-radius:10px;padding:10px 14px;font-size:13.5px;background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn)}
+.banner.err{background:var(--ng-soft);border-left-color:var(--ng)}
+.chip{display:inline-block;max-width:100%;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:normal;overflow-wrap:anywhere}
+.card,.actionbar{overflow-wrap:anywhere}
+.formula{max-width:100%}
+.chip.g{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.ng{background:var(--ng-soft);color:var(--ng)}
+/* session */
+.qhead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.qhead .left{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.qhead .btn{flex:none}
+.term{font-size:28px;font-weight:700;line-height:1.35;margin:14px 0 2px;text-wrap:balance}
+.en{color:var(--muted);font-size:14.5px}
+.prompt{font-size:17px;line-height:1.85;margin:14px 0 4px}
+.hint{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.grades.three{grid-template-columns:repeat(3,1fr)}
+.grades .btn{flex-direction:column;gap:0;padding:8px 4px;line-height:1.3}
+.grades .btn small{font-weight:500;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.grades .btn.again{border-color:var(--ng);color:var(--ng)}
+.grades .btn.sug{outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{text-align:left;justify-content:flex-start;font-weight:500}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.ans{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.ans .lab{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.ans p{margin:0}
+.formula{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:15px;display:inline-block}
+.point{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.ans ul{margin:0;padding-left:1.2em}
+.verdict{font-weight:700;font-size:17px}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.other{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px}
+details.memo summary{cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:700}
+textarea{width:100%;min-height:70px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
+.progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--accent)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+/* settings */
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.field label{font-weight:700;font-size:14px}
+.field input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}
+.field .muted{font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:14px;z-index:20;max-width:90vw}
+@media (max-width:420px){.term{font-size:24px}.big{font-size:34px}.grades .btn{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.bar>i,.progress>i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="banner"></div>
+  <main id="view"><div class="card"><p class="muted" style="margin:0">学習記録を読み込んでいます…</p></div></main>
+</div>
+<div id="bar" class="actionbar" hidden></div>
+<nav class="tabs" aria-label="画面">
+  <button id="tab-home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>今日</button>
+  <button id="tab-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>分析</button>
+  <button id="tab-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>設定</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/ts-fsrs@5.4.2/dist/index.umd.js"></script>
+<script>
+'use strict';
+/* ===== 定数とデータ ===== */
+let TERMS = [], BY_ID = {}, NOTE_ORDER = [];
+const DOMAIN_JA = {people:'人', process:'プロセス', business:'ビジネス環境'};
+const KIND_JA = {def:'定義を思い出す', rev:'用語を思い出す', sit:'状況から選ぶ'};
+const CONF_JA = {1:'わからない', 2:'たぶん', 3:'自信あり'};
+const ROLLOVER_H = 4;          // 1日の区切りは午前4時
+const SEC_PER_CARD = 20;       // 1枚あたりの目安秒数
+const VIEWS_PER_NEW = 6;       // 新規1語が初日〜数日で生む表示回数の目安
+const LEECH_LAPSES = 5;        // この回数忘れたら作り直し候補
+const NEW_STOP_DAYS = 21;      // 試験の何日前に新規を止めるか
+const FINAL_DAYS = 14;         // 目標想起率を上げる直前期
+const DEFAULTS = {exam:'2027-03-14', minutes:30, planned:700, newOverride:null};
+const F = window.FSRS;
+const WEB = false;   // 単独Webアプリ版はビルド時に true になる（claude.aiの保存先を使わない）
+
+/* ===== 日付 ===== */
+const pad = n => String(n).padStart(2,'0');
+function dayKey(d = new Date()){ const x = new Date(d.getTime() - ROLLOVER_H*3600e3); return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`; }
+function keyToDate(k){ const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); }
+function dayDiff(a, b){ return Math.round((keyToDate(b) - keyToDate(a)) / 864e5); } // b - a
+function endOfDay(d = new Date()){ const x = keyToDate(dayKey(d)); x.setDate(x.getDate()+1); x.setHours(ROLLOVER_H,0,0,0); return x; }
+function addDays(k, n){ const x = keyToDate(k); x.setDate(x.getDate()+n); return dayKey(new Date(x.getTime() + (ROLLOVER_H+1)*3600e3)); }
+function fmtMD(k){ const d = keyToDate(k); return `${d.getMonth()+1}/${d.getDate()}`; }
+function fmtIv(ms){ const m = ms/60000; if (m < 60) return `${Math.max(1,Math.round(m))}分`; const h = m/60; if (h < 24) return `${Math.round(h)}時間`; const d = h/24; if (d < 60) return `${Math.round(d)}日`; return `${(d/30).toFixed(1)}か月`; }
+
+/* ===== 保存層（claude db / ローカル） ===== */
+const S = {mode:null, db:null, base:null, cards:{}, memos:{}, settings:{...DEFAULTS}, log:{day:null, entries:[]}};
+const chains = new Map();
+function serial(path, fn){ const p = (chains.get(path) || Promise.resolve()).then(fn, fn); chains.set(path, p.catch(()=>{})); return p; }
+function withTimeout(p, ms){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]); }
+const safeId = id => id.replace(/[^a-zA-Z0-9_-]/g,'_');
+
+async function getClaude(){
+  if (WEB) return null;
+  for (let i = 0; i < 30 && !(window.claude && window.claude.use); i++) await new Promise(r=>setTimeout(r,100));
+  return window.claude && window.claude.use ? window.claude : null;
+}
+async function initStore(){
+  const c = await getClaude();
+  if (c){
+    try {
+      const [db, user] = await withTimeout(Promise.all([c.use('db'), c.use('user')]), 25000);
+      if (db && user){
+        const uid = await user.id();
+        S.mode = 'db'; S.db = db; S.base = `data/users/${uid}/lists`;
+        await withTimeout(loadDb(), 15000);
+        return;
+      }
+    } catch(e){
+      if (S.mode === 'db') throw e;   // 読み込み失敗はローカルに切り替えない（記録が分かれるのを防ぐ）
+    }
+  }
+  S.mode = 'local'; loadLocal();
+}
+async function loadDb(){
+  const [cs, ms, st, lg] = await Promise.all([
+    S.db.collection(`${S.base}/cards`).get(),
+    S.db.collection(`${S.base}/memos`).get(),
+    S.db.doc(`${S.base}/meta/settings`).get(),
+    S.db.doc(`${S.base}/log/${dayKey()}`).get(),
+  ]);
+  for (const d of cs.docs){ const v = d.data(); if (v && v.id) S.cards[v.id] = structuredClone(v); }
+  for (const d of ms.docs){ const v = d.data(); if (v && v.note) S.memos[v.note] = v.text || ''; }
+  if (st.exists) Object.assign(S.settings, st.data());
+  S.log = {day: dayKey(), entries: lg.exists ? [...(lg.data().entries || [])] : []};
+}
+function lsGet(k, d){ try { const v = localStorage.getItem('pmpv1:'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem('pmpv1:'+k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function loadLocal(){
+  S.cards = lsGet('cards', {}); S.memos = lsGet('memos', {});
+  Object.assign(S.settings, lsGet('settings', {}));
+  S.log = {day: dayKey(), entries: lsGet('log:'+dayKey(), [])};
+}
+function saveCard(rec){
+  S.cards[rec.id] = rec;
+  if (S.mode === 'db'){ const path = `${S.base}/cards/${safeId(rec.id)}`; const data = structuredClone(rec); return serial(path, () => S.db.doc(path).set(data)).catch(saveFailed); }
+  if (!lsSet('cards', S.cards)) saveFailed();
+}
+function saveSettings(){
+  if (S.mode === 'db'){ const path = `${S.base}/meta/settings`; const data = {...S.settings}; return serial(path, () => S.db.doc(path).set(data)).catch(saveFailed); }
+  if (!lsSet('settings', S.settings)) saveFailed();
+}
+function saveMemo(note, text){
+  S.memos[note] = text;
+  if (S.mode === 'db'){ const path = `${S.base}/memos/${safeId(note)}`; return serial(path, () => S.db.doc(path).set({note, text})).catch(saveFailed); }
+  if (!lsSet('memos', S.memos)) saveFailed();
+}
+async function appendLog(entry){
+  const k = dayKey();
+  if (S.log.day !== k){   // 日付が変わったら、他の端末の記録を読んでから追記する
+    let entries = [];
+    if (S.mode === 'db'){ try { const s = await S.db.doc(`${S.base}/log/${k}`).get(); if (s.exists) entries = [...(s.data().entries || [])]; } catch(e){} }
+    else entries = lsGet('log:'+k, []);
+    S.log = {day:k, entries};
+  }
+  S.log.entries.push(entry);
+  if (S.mode === 'db'){ const path = `${S.base}/log/${k}`; const data = {day:k, entries:[...S.log.entries]}; return serial(path, () => S.db.doc(path).set(data)).catch(saveFailed); }
+  if (!lsSet('log:'+k, S.log.entries)) saveFailed();
+}
+async function loadAllLogs(){
+  if (S.mode === 'db'){
+    const q = await withTimeout(S.db.collection(`${S.base}/log`).get(), 15000);
+    return q.docs.flatMap(d => (d.data().entries || []));
+  }
+  const out = [];
+  try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('pmpv1:log:')) out.push(...JSON.parse(localStorage.getItem(k))); } } catch(e){}
+  return out;
+}
+/* ===== 書き出し・読み込み（単独Webアプリ版） ===== */
+function localDump(){
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.startsWith('pmpv1:')) data[k] = localStorage.getItem(k); }
+  return {app:'pmp-trainer', format:1, exportedAt:new Date().toISOString(), data};
+}
+async function exportBackup(){
+  const d = new Date(), name = `pmp-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+  const blob = new Blob([JSON.stringify(localDump())], {type:'application/json'});
+  try {
+    const file = new File([blob], name, {type:'application/json'});
+    if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'PMP用語トレーナーの記録'}); return; }
+  } catch(e){ if (e && e.name === 'AbortError') return; }
+  const a = h('a', {href:URL.createObjectURL(blob), download:name}); document.body.append(a); a.click(); a.remove();
+  toast('記録を書き出しました');
+}
+function readBackup(file, area){
+  const r = new FileReader();
+  r.onload = () => {
+    let o; try { o = JSON.parse(r.result); } catch(e){ o = null; }
+    if (!o || o.app !== 'pmp-trainer' || !o.data || typeof o.data !== 'object') return area.replaceChildren(h('p', {class:'banner err'}, 'このアプリで書き出した記録ファイルではないようです。'));
+    let cards = 0; try { cards = Object.keys(JSON.parse(o.data['pmpv1:cards'] || '{}')).length; } catch(e){}
+    const at = o.exportedAt ? new Date(o.exportedAt) : null;
+    area.replaceChildren(h('div', {class:'banner'},
+      h('p', {style:'margin:0 0 8px'}, `${at ? `${at.getFullYear()}/${at.getMonth()+1}/${at.getDate()} ${pad(at.getHours())}:${pad(at.getMinutes())}に書き出した記録です（学習済みのカード ${cards}枚）。読み込むと、この端末の今の記録はすべてこの内容に置き換わります。` : '読み込むと、この端末の今の記録はすべてこの内容に置き換わります。'}`),
+      h('div', {style:'display:flex;gap:8px;flex-wrap:wrap'},
+        h('button', {class:'btn primary', onclick:() => {
+          try {
+            for (const k of Object.keys(localDump().data)) localStorage.removeItem(k);
+            for (const [k,v] of Object.entries(o.data)) if (k.startsWith('pmpv1:') && typeof v === 'string') localStorage.setItem(k, v);
+          } catch(e){ return toast('読み込めませんでした。空き容量を確認してください'); }
+          location.reload();
+        }}, '置き換えて読み込む'),
+        h('button', {class:'btn', onclick:() => area.replaceChildren()}, 'やめる'))));
+  };
+  r.readAsText(file);
+}
+
+let toastT;
+function toast(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(()=>t.remove(), 3200); }
+function saveFailed(){ toast('記録を保存できませんでした。通信状態を確認してください'); }
+
+/* ===== スケジューラ ===== */
+function examKey(){ return S.settings.exam || DEFAULTS.exam; }
+function daysLeft(){ return dayDiff(dayKey(), examKey()); }
+function scheduler(){
+  const left = daysLeft();
+  return F.fsrs(F.generatorParameters({
+    request_retention: left <= FINAL_DAYS ? 0.95 : 0.90,
+    maximum_interval: Math.max(1, left - 2),     // 試験の2日前までに必ず次の復習が来る
+    enable_fuzz: true,
+  }));
+}
+function toCard(rec){ const f = rec.fsrs; return {...f, due:new Date(f.due), last_review: f.last_review ? new Date(f.last_review) : undefined}; }
+function fromCard(c){ return {due:c.due.toISOString(), stability:c.stability, difficulty:c.difficulty, elapsed_days:c.elapsed_days, scheduled_days:c.scheduled_days, reps:c.reps, lapses:c.lapses, learning_steps:c.learning_steps||0, state:c.state, last_review: c.last_review ? new Date(c.last_review).toISOString() : null}; }
+function retr(rec, at, f = scheduler()){ if (!rec || !rec.fsrs || rec.fsrs.state === 0) return 0; try { return f.get_retrievability(toCard(rec), at, false); } catch(e){ return 0; } }
+function examDate(){ const d = keyToDate(examKey()); d.setHours(9,0,0,0); return d; }
+
+/* ===== 出題キュー ===== */
+async function loadTerms(){   // 用語データは別ファイル。重要度の高い順に、分野を交互に並べて導入する
+  const r = await withTimeout(fetch('terms.json'), 20000);
+  if (!r.ok) throw new Error('terms ' + r.status);
+  TERMS = await r.json(); BY_ID = Object.fromEntries(TERMS.map(t => [t.id, t]));
+  const out = [];
+  for (const tier of [1,2,3]){
+    const groups = {}; for (const t of TERMS) if ((t.tier || 1) === tier) (groups[t.part] ||= []).push(t.id);
+    const keys = Object.keys(groups).sort(); const n = Object.values(groups).reduce((a,g) => a + g.length, 0); const start = out.length;
+    for (let i = 0; out.length - start < n; i++) for (const k of keys) if (groups[k][i]) out.push(groups[k][i]);
+  }
+  NOTE_ORDER = out;
+}
+const cardId = (note, kind) => `${note}:${kind}`;
+const activeRecs = () => Object.values(S.cards).filter(r => !r.suspended && BY_ID[r.note]);
+function firstDay(rec){ return rec && rec.firstSeen ? dayKey(new Date(rec.firstSeen)) : null; }
+function notesTouchedToday(){ return new Set(S.log.day === dayKey() ? S.log.entries.map(e => e.c.split(':')[0]) : []); }
+function newQuota(){
+  const today = dayKey(); const left = daysLeft();
+  const introducedToday = Object.values(S.cards).filter(r => r.kind === 'def' && firstDay(r) === today).length;
+  if (S.settings.newOverride != null && S.settings.newOverride !== '') return {quota: Math.max(0, Number(S.settings.newOverride) - introducedToday), pace: Number(S.settings.newOverride), reason:'manual'};
+  if (left <= NEW_STOP_DAYS) return {quota:0, pace:0, reason:'stopped'};
+  const seen = Object.values(S.cards).filter(r => r.kind === 'def').length - introducedToday;
+  const planned = Math.max(Number(S.settings.planned) || 800, TERMS.length);
+  const pace = Math.ceil(Math.max(0, planned - seen) / Math.max(1, left - NEW_STOP_DAYS));
+  const budget = Math.floor(Number(S.settings.minutes || 30) * 60 / SEC_PER_CARD);
+  const dueNow = dueReviews().length;
+  const byTime = Math.max(0, Math.floor((budget - dueNow) / VIEWS_PER_NEW));
+  const cap = Math.min(pace, byTime + introducedToday);
+  return {quota: Math.max(0, cap - introducedToday), pace, byTime, reason: byTime + introducedToday < pace ? 'time' : 'pace'};
+}
+function dueReviews(){
+  const eod = endOfDay(); const touched = notesTouchedToday();
+  return activeRecs().filter(r => r.fsrs.state === 2 && new Date(r.fsrs.due) < eod && !touched.has(r.note));
+}
+function newCandidates(){
+  const today = dayKey(); const touched = notesTouchedToday(); const out = [];
+  let {quota} = newQuota();
+  const recentIntro = new Map();   // note -> 導入日
+  for (const r of Object.values(S.cards)) if (r.kind === 'def') recentIntro.set(r.note, firstDay(r));
+  for (const id of NOTE_ORDER){       // 段階1：定義カード
+    if (quota <= 0) break;
+    if (S.cards[cardId(id,'def')] || touched.has(id)) continue;
+    const t = BY_ID[id];
+    const clash = (t.confusable || []).some(c => { const d = recentIntro.get(c); return d && dayDiff(d, today) < 2; });
+    if (clash) continue;              // 混同しやすい相手を2日以内に導入していたら後回し
+    out.push({note:id, kind:'def'}); recentIntro.set(id, today); quota--;
+  }
+  const nq = newQuota(); let extra = Math.max(3, Math.min(nq.pace || 12, nq.byTime ?? 12));   // 逆方向と状況カードの解放（時間に収まる数まで）
+  for (const r of Object.values(S.cards)){
+    if (extra <= 0) break;
+    if (r.kind !== 'def' || r.suspended || touched.has(r.note)) continue;
+    const t = BY_ID[r.note]; if (!t) continue;
+    if (!S.cards[cardId(r.note,'rev')] && firstDay(r) && firstDay(r) < today){ out.push({note:r.note, kind:'rev'}); extra--; continue; }
+    if (t.situation && !S.cards[cardId(r.note,'sit')] && (r.okDays || []).length >= 2){ out.push({note:r.note, kind:'sit'}); extra--; }
+  }
+  return out;
+}
+let pickCount = 0;
+function nextItem(extraMode){
+  const now = new Date(); const f = scheduler();
+  const learning = activeRecs().filter(r => r.fsrs.state === 1 || r.fsrs.state === 3).sort((a,b) => new Date(a.fsrs.due) - new Date(b.fsrs.due));
+  if (learning[0] && new Date(learning[0].fsrs.due) <= now) return {rec: learning[0]};
+  if (extraMode){
+    const touched = notesTouchedToday(); const ex = examDate();
+    const pool = activeRecs().filter(r => r.fsrs.state === 2 && !touched.has(r.note)).map(r => [r, retr(r, ex, f)]).sort((a,b) => a[1]-b[1]);
+    if (pool[0]) return {rec: pool[0][0], early:true};
+  } else {
+    const rev = dueReviews().map(r => [r, retr(r, now, f)]).sort((a,b) => a[1]-b[1]).map(x => x[0]);
+    // 同じ用語の別カードは同じ日に出さないため、新規は1語に1枚だけ
+    const seenNote = new Set(); const nw = newCandidates().filter(c => !seenNote.has(c.note) && seenNote.add(c.note));
+    pickCount++;
+    const wantNew = nw.length && (!rev.length || pickCount % 4 === 0);
+    if (wantNew) return {fresh: nw[0]};
+    if (rev.length) return {rec: rev[0]};
+  }
+  if (learning[0] && new Date(learning[0].fsrs.due) - now < 20*60000) return {rec: learning[0]};
+  return null;
+}
+function todayCounts(){
+  const nw = newCandidates(); const seen = new Set(); const nwU = nw.filter(c => !seen.has(c.note) && seen.add(c.note));
+  const rev = dueReviews().length; const learn = activeRecs().filter(r => (r.fsrs.state === 1 || r.fsrs.state === 3)).length;
+  const newDefs = nwU.filter(c => c.kind === 'def').length; const unlock = nwU.length - newDefs;
+  const minutes = Math.round(((rev + learn + unlock) * SEC_PER_CARD + newDefs * VIEWS_PER_NEW * SEC_PER_CARD) / 60);
+  return {rev, learn, newDefs, unlock, minutes};
+}
+
+/* ===== 評価の記録 ===== */
+function makeRec(note, kind){ return {id: cardId(note,kind), note, kind, fsrs: fromCard(F.createEmptyCard(new Date())), okDays: [], suspended:false, leech:false, firstSeen:null}; }
+function applyGrade(rec, rating, meta){
+  const now = new Date(); const f = scheduler(); const card = toCard(rec);
+  const before = {st: card.state, s: +card.stability.toFixed(3), d: +card.difficulty.toFixed(3), R: card.state ? +retr(rec, now, f).toFixed(3) : null};
+  const res = f.next(card, now, rating);
+  const out = structuredClone(rec);
+  out.fsrs = fromCard(res.card);
+  if (!out.firstSeen) out.firstSeen = now.toISOString();
+  if (rating >= 2 && !out.okDays.includes(dayKey())) out.okDays = [...out.okDays, dayKey()].slice(-20);
+  if (rating === 1 && res.card.lapses >= LEECH_LAPSES){ out.suspended = true; out.leech = true; }
+  saveCard(out);
+  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, pick: meta.pick || null,
+             st: before.st, s: before.s, d: before.d, R: before.R, iv: res.card.scheduled_days, kind: meta.early ? 'early' : 'scheduled', pv: 'fsrs6-default'});
+  return out;
+}
+function previews(rec){
+  const now = new Date(); const p = scheduler().repeat(toCard(rec), now); const o = {};
+  for (const g of [1,2,3,4]) o[g] = fmtIv(p[g].card.due - now);
+  return o;
+}
+
+/* ===== 描画の部品 ===== */
+const view = document.getElementById('view');
+function h(tag, attrs = {}, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs || {})){
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'style') el.style.cssText = v; else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+const termLabel = t => t.abbr ? `${t.ja}（${t.abbr}）` : t.ja;
+function setTab(name){ document.body.classList.remove('in-session'); document.querySelectorAll('nav.tabs button').forEach(b => { if (b.id === 'tab-'+name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
+function render(el){ view.replaceChildren(el); setBar(); window.scrollTo({top:0}); }
+const barEl = document.getElementById('bar');
+function setBar(...nodes){
+  nodes = nodes.flat().filter(Boolean);
+  barEl.replaceChildren(...(nodes.length ? [h('div', {}, nodes)] : []));
+  barEl.hidden = !nodes.length;
+  document.body.style.setProperty('--barh', nodes.length ? barEl.offsetHeight + 'px' : '0px');
+}
+if (window.ResizeObserver) new ResizeObserver(() => { if (!barEl.hidden) document.body.style.setProperty('--barh', barEl.offsetHeight + 'px'); }).observe(barEl);
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/* ===== 今日 ===== */
+function renderHome(){
+  setTab('home'); keyHandler = null;
+  const left = daysLeft(); const c = todayCounts(); const f = scheduler(); const ex = examDate();
+  const nq = newQuota();
+  const total = c.rev + c.learn + c.newDefs + c.unlock;
+  const defs = Object.values(S.cards).filter(r => r.kind === 'def');
+  const today = dayKey(); const stopKey = addDays(examKey(), -NEW_STOP_DAYS);
+  const phase = left <= 0 ? '試験日を過ぎました' : left <= NEW_STOP_DAYS ? `直前期（新規なし・総復習）` : `導入期（${fmtMD(stopKey)}まで新規を追加）`;
+
+  const startBox = h('div', {class:'card'},
+    h('h2', {}, '今日の学習'),
+    total ? h('div', {class:'grid3'},
+      h('div', {class:'stat'}, h('span',{class:'n'}, c.rev + c.learn), h('span',{class:'l'}, '復習')),
+      h('div', {class:'stat'}, h('span',{class:'n'}, c.newDefs), h('span',{class:'l'}, '新しい用語')),
+      h('div', {class:'stat'}, h('span',{class:'n'}, c.unlock), h('span',{class:'l'}, '次の段階へ')),
+    ) : h('p', {style:'margin:0'}, '今日の分は終わりました。'),
+    total ? h('p', {class:'small muted', style:'margin:10px 0 12px'}, `目安 約${Math.max(1,c.minutes)}分。途中でやめても、答えた分は保存されます。`) : null,
+    total ? h('button', {class:'btn primary wide', onclick:() => startSession(false)}, '学習を始める')
+          : h('button', {class:'btn wide', onclick:() => startSession(true), disabled: !activeRecs().some(r => r.fsrs.state === 2)}, '追加で復習する（試験日に忘れていそうな順）'),
+    nq.reason === 'time' ? h('p', {class:'small muted', style:'margin:10px 0 0'}, `復習が多いため、新しい用語は1日の学習時間に収まる数に抑えています（本来のペースは1日${nq.pace}語）。`) : null,
+    nq.reason === 'stopped' ? h('p', {class:'small muted', style:'margin:10px 0 0'}, '試験3週間前に入ったため、新しい用語の追加は止めています。') : null,
+  );
+
+  // 試験日時点の予測想起率
+  const byDom = {people:[], process:[], business:[]};
+  for (const t of TERMS) byDom[t.domain]?.push(t);
+  const domRows = Object.entries(byDom).map(([d, ts]) => {
+    const rs = ts.map(t => S.cards[cardId(t.id,'def')]).filter(Boolean);
+    const avg = rs.length ? rs.reduce((a,r) => a + retr(r, ex, f), 0) / ts.length : 0;
+    return h('div', {class:'dom'}, h('span', {}, `${DOMAIN_JA[d]}`, h('span',{class:'muted small'}, ` ${rs.length}/${ts.length}`)), h('div',{class:'bar'}, h('i',{style:`width:${(avg*100).toFixed(1)}%`})), h('span',{class:'v'}, `${Math.round(avg*100)}%`));
+  });
+  const allAvg = TERMS.length ? defs.reduce((a,r) => a + retr(r, ex, f), 0) / TERMS.length : 0;
+  const readiness = h('div', {class:'card'},
+    h('h2', {}, '試験日に思い出せる見込み'),
+    h('div', {class:'row'}, h('span', {class:'big'}, Math.round(allAvg*100), h('span',{class:'unit'}, '%')), h('span',{class:'muted small'}, `収録${TERMS.length}語のうち学習済み${defs.length}語。未学習は0%として計算`)),
+    h('div', {style:'margin-top:8px'}, domRows),
+  );
+
+  // 今後7日の復習量
+  const counts = Array.from({length:7}, (_, i) => addDays(today, i)).map(k => [k, 0]);
+  const idx = Object.fromEntries(counts.map(([k], i) => [k, i]));
+  for (const r of activeRecs()){ if (r.fsrs.state === 0) continue; let k = dayKey(new Date(r.fsrs.due)); if (k < today) k = today; if (k in idx) counts[idx[k]][1]++; }
+  const mx = Math.max(1, ...counts.map(x => x[1]));
+  const week = h('div', {class:'card'},
+    h('h2', {}, '今後7日の復習予定'),
+    h('div', {class:'week'}, counts.map(([k, n]) => h('div', {}, h('span', {}, n), h('b', {style:`height:${Math.round(n/mx*56)+2}px`}), h('span', {}, k === today ? '今日' : fmtMD(k))))),
+  );
+
+  render(h('div', {style:'display:flex;flex-direction:column;gap:16px'},
+    h('div', {class:'card'},
+      h('div', {class:'row', style:'justify-content:space-between'},
+        h('div', {}, h('span', {class:'muted small'}, `試験日 ${examKey().replaceAll('-','/')}`, S.settings.examSet ? '' : '（仮。設定で変更してください）'), h('div', {}, h('span',{class:'big'}, Math.max(0,left)), h('span',{class:'unit'}, '日'))),
+        h('span', {class:'chip'}, phase)),
+    ),
+    startBox, readiness, week,
+  ));
+}
+
+/* ===== 学習セッション ===== */
+let keyHandler = null;
+document.addEventListener('keydown', e => { if (keyHandler && !e.target.closest('textarea,input')) keyHandler(e); });
+let sess = null;
+function startSession(extra){ document.body.classList.add('in-session'); const c = todayCounts(); sess = {extra, done:0, startTotal: extra ? 20 : Math.max(1, c.rev + c.learn + c.newDefs + c.unlock)}; nextCard(); }
+function nextCard(){
+  const it = nextItem(sess.extra);
+  if (!it || (sess.extra && sess.done >= 20)) return renderDone();
+  let rec = it.rec; let isNew = false;
+  if (it.fresh){ rec = S.cards[cardId(it.fresh.note, it.fresh.kind)] || makeRec(it.fresh.note, it.fresh.kind); isNew = true; }
+  renderCard(rec, {isNew, early: !!it.early});
+}
+function renderDone(){
+  keyHandler = null; document.body.classList.remove('in-session');
+  render(h('div', {class:'card'},
+    h('h2', {}, 'おつかれさまでした'),
+    h('p', {}, `このセッションで ${sess.done} 枚に答えました。`),
+    h('p', {class:'small muted'}, '覚えたばかりの用語は、10分後と翌日に一度ずつ確認すると定着しやすくなります。'),
+    h('div', {class:'row'}, h('button', {class:'btn primary', onclick: renderHome}, '今日の画面に戻る'))));
+}
+function maskTerm(text, t){
+  let s = text; for (const w of [t.ja, t.abbr, t.en, ...(t.aliases||[])].filter(x => x && x.length >= 2).sort((a,b) => b.length - a.length)) s = s.split(w).join('＿＿');
+  return s;
+}
+function distractors(t){
+  const pool = []; const add = id => { if (id !== t.id && BY_ID[id] && !pool.includes(id)) pool.push(id); };
+  (t.confusable || []).forEach(add);
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
+  shuffle(TERMS.filter(x => x.area === t.area).map(x => x.id)).forEach(add);
+  shuffle(TERMS.filter(x => x.domain === t.domain).map(x => x.id)).forEach(add);
+  return shuffle([t.id, ...pool.slice(0,3)]);
+}
+function answerBlock(t, opts = {}){
+  const confs = (t.confusable || []).filter(id => BY_ID[id]);
+  const memo = S.memos[t.id] || '';
+  const ta = h('textarea', {id:'memo-'+t.id, placeholder:'例：前の案件の○○がこれに当たる'}); ta.value = memo;
+  ta.addEventListener('change', () => saveMemo(t.id, ta.value.trim()));
+  return h('div', {class:'ans'},
+    opts.showTerm ? h('div', {}, h('div', {class:'term', style:'margin-top:0'}, termLabel(t)), h('div', {class:'en'}, t.en)) : null,
+    h('div', {}, h('div', {class:'lab'}, '定義'), h('p', {}, t.definition)),
+    t.formula ? h('div', {}, h('span', {class:'formula'}, t.formula)) : null,
+    t.point ? h('div', {class:'point'}, h('div', {class:'lab'}, '試験での要点'), h('p', {}, t.point)) : null,
+    (t.examples||[]).length ? h('div', {}, h('div', {class:'lab'}, '具体例'), h('ul', {}, t.examples.map(x => h('li', {}, x)))) : null,
+    confs.length ? h('div', {}, h('div', {class:'lab'}, '混同に注意'), h('div', {class:'row', style:'gap:6px'}, confs.map(id => h('span', {class:'chip g'}, termLabel(BY_ID[id]))))) : null,
+    h('details', {class:'memo', open: memo ? true : null}, h('summary', {}, '自分の実務では？（メモ）'), ta),
+  );
+}
+function renderCard(rec, ctx){
+  const t = BY_ID[rec.note]; const shownAt = performance.now();
+  const remain = Math.max(0, sess.startTotal - sess.done);
+  const head = h('div', {},
+    h('div', {class:'progress', style:'margin-bottom:12px'}, h('i', {style:`width:${Math.min(100, sess.done / (sess.done + Math.max(1, remain)) * 100)}%`})),
+    h('div', {class:'qhead'},
+      h('div', {class:'left'}, h('span', {class:'chip'}, KIND_JA[rec.kind]), h('span', {class:'chip g'}, `${DOMAIN_JA[t.domain]}・${t.area}`), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null),
+      h('button', {class:'btn', style:'min-height:34px;padding:4px 12px;font-size:13px', onclick:() => { renderHome(); }}, 'やめる')));
+  const box = h('div', {class:'card'}, head);
+  render(box);
+  let conf = null, ms = null; const pickRef = {v:null};
+
+  const gradeRow = (suggest, allowAgain) => {
+    const pv = previews(rec);
+    const defs = [[1,'もう一度','again'],[2,'難しい',''],[3,'正解',''],[4,'簡単','']].filter(g => allowAgain || g[0] !== 1);
+    keyHandler = e => { const n = Number(e.key); const g = defs.find(d => d[0] === (allowAgain ? n : n + 1)); if (g) finish(g[0]); };
+    return h('div', {},
+      h('p', {class:'hint'}, allowAgain ? '思い出せた度合いを選んでください。' : '正解でした。思い出すのにかかった手間を選んでください。'),
+      h('div', {class:'grades' + (allowAgain ? '' : ' three')}, defs.map(([g, label, cls]) =>
+        h('button', {class:`btn ${cls} ${g === suggest ? 'sug' : ''}`, onclick:() => finish(g)}, label, h('small', {}, pv[g])))));
+  };
+  const finish = (rating, pick = pickRef.v) => {
+    keyHandler = null;
+    applyGrade(rec, rating, {conf, ms, pick, early: ctx.early});
+    sess.done++; nextCard();
+  };
+  const suggestFromConf = c => c === 1 ? 2 : 3;
+
+  if (rec.kind === 'def' || rec.kind === 'rev'){
+    if (rec.kind === 'def'){
+      box.append(h('div', {class:'term'}, termLabel(t)), h('div', {class:'en'}, t.en),
+        h('p', {class:'hint'}, t.formula ? '定義と式を頭の中で言ってから、自信の度合いを選んでください。' : '定義を頭の中で言ってから、自信の度合いを選んでください。'));
+    } else {
+      box.append(h('p', {class:'prompt'}, maskTerm(t.definition, t)),
+        h('p', {class:'hint'}, 'この説明に当たる用語を思い出してから、自信の度合いを選んでください。'));
+    }
+    const confRow = h('div', {class:'conf'}, [1,2,3].map(c => h('button', {class:'btn', onclick:() => reveal(c)}, CONF_JA[c])));
+    keyHandler = e => { const n = Number(e.key); if (n >= 1 && n <= 3) reveal(n); };
+    setBar(h('p', {class:'hint'}, '回答前の自信は？'), confRow);
+    const reveal = c => {
+      conf = c; ms = Math.round(performance.now() - shownAt);
+      box.append(h('p', {class:'small muted', style:'margin:12px 0 0'}, `回答前の自信：${CONF_JA[c]}`), answerBlock(t, {showTerm: rec.kind === 'rev'}));
+      setBar(gradeRow(suggestFromConf(c), true));
+    };
+  } else {
+    const ids = distractors(t);
+    box.append(h('p', {class:'prompt'}, t.situation), h('p', {class:'hint'}, 'この状況に最も当てはまる用語はどれですか。'));
+    let pick = null;
+    const btns = ids.map(id => h('button', {class:'btn opt', onclick:() => choose(id)}, termLabel(BY_ID[id])));
+    const opts = h('div', {class:'opts'}, btns);
+    const confArea = h('div', {});
+    box.append(opts, confArea);
+    keyHandler = e => { const n = Number(e.key); if (n >= 1 && n <= ids.length) choose(ids[n-1]); };
+    const choose = id => {
+      pick = id; pickRef.v = id; btns.forEach((b, i) => b.classList.toggle('sel', ids[i] === id));
+      setBar(h('p', {class:'hint'}, 'この答えへの自信は？'), h('div', {class:'conf'}, [1,2,3].map(c => h('button', {class:'btn', onclick:() => reveal(c)}, CONF_JA[c]))));
+      keyHandler = e => { const n = Number(e.key); if (n >= 1 && n <= 3) reveal(n); };
+    };
+    const reveal = c => {
+      conf = c; ms = Math.round(performance.now() - shownAt);
+      const ok = pick === t.id;
+      btns.forEach((b, i) => { b.disabled = true; b.style.opacity = 1; if (ids[i] === t.id) b.classList.add('right'); else if (ids[i] === pick) b.classList.add('wrong'); });
+      const wrongT = !ok ? BY_ID[pick] : null;
+      confArea.replaceChildren(
+        h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:14px 0 0'}, ok ? '正解' : `不正解：正しくは「${termLabel(t)}」`),
+        !ok && c === 3 ? h('p', {class:'small', style:'margin:4px 0 0'}, '自信を持って間違えた問題は、訂正後に特に定着しやすい種類です。明日もう一度出します。') : null,
+        answerBlock(t, {showTerm:true}),
+        wrongT ? h('div', {class:'other'}, h('div', {class:'lab', style:'font-size:12px;font-weight:700;color:var(--muted)'}, `選んだ「${termLabel(wrongT)}」は`), h('p', {style:'margin:2px 0 0'}, wrongT.definition), wrongT.point ? h('p', {class:'small muted', style:'margin:4px 0 0'}, wrongT.point) : null) : null);
+      setBar(ok ? gradeRow(suggestFromConf(c), false)
+                : h('button', {class:'btn primary wide', onclick:() => finish(1, pick)}, '次へ（1日以内にもう一度出ます）'));
+      window.scrollTo({top: Math.max(0, confArea.getBoundingClientRect().top + window.scrollY - 16), behavior: smooth()});
+      if (!ok) keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(1, pick); } };
+    };
+  }
+}
+
+/* ===== 分析 ===== */
+async function renderStats(){
+  setTab('stats'); keyHandler = null;
+  render(h('div', {class:'card'}, h('p', {class:'muted', style:'margin:0'}, '記録を集計しています…')));
+  let logs;
+  try { logs = await loadAllLogs(); } catch(e){ return render(h('div', {class:'banner err'}, '記録を読み込めませんでした。少し待ってからもう一度「分析」を開いてください。')); }
+  if (!document.getElementById('tab-stats').hasAttribute('aria-current')) return;
+  const sched = logs.filter(l => l.kind !== 'early');
+  const days = new Set(logs.map(l => dayKey(new Date(l.t)))).size;
+  // 確信度のずれ
+  const calib = [3,2,1].map(c => { const xs = logs.filter(l => l.cf === c); const ok = xs.filter(l => l.ok).length; return [c, xs.length, xs.length ? ok/xs.length : null]; });
+  // 段階別、日を空けた後の正答率（復習状態のカードだけ）
+  const stage = ['def','rev','sit'].map(k => { const xs = sched.filter(l => l.k === k && l.st === 2); const ok = xs.filter(l => l.ok).length; return [k, xs.length, xs.length ? ok/xs.length : null]; });
+  // 取り違え
+  const pairs = {};
+  for (const l of logs) if (l.pick && !l.ok){ const note = l.c.split(':')[0]; const key = note + '>' + l.pick; pairs[key] = (pairs[key] || 0) + 1; }
+  const pairRows = Object.entries(pairs).sort((a,b) => b[1]-a[1]).slice(0, 12);
+  const hiErr = logs.filter(l => l.cf === 3 && !l.ok).slice(-8).reverse();
+  const leeches = Object.values(S.cards).filter(r => r.leech);
+  const pct = x => x == null ? '–' : `${Math.round(x*100)}%`;
+
+  render(h('div', {style:'display:flex;flex-direction:column;gap:16px'},
+    h('div', {class:'card'}, h('h2', {}, '学習の量'),
+      h('div', {class:'grid3'},
+        h('div', {class:'stat'}, h('span',{class:'n'}, logs.length), h('span',{class:'l'}, '回答数')),
+        h('div', {class:'stat'}, h('span',{class:'n'}, days), h('span',{class:'l'}, '学習した日数')),
+        h('div', {class:'stat'}, h('span',{class:'n'}, Object.values(S.cards).filter(r => r.kind === 'def').length), h('span',{class:'l'}, '学習済みの用語'))),
+    ),
+    h('div', {class:'card'}, h('h2', {}, '確信度と実際の正答率'),
+      h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '回答前の自信'), h('th', {class:'n'}, '回数'), h('th', {class:'n'}, '正答率'))),
+        h('tbody', {}, calib.map(([c, n, r]) => h('tr', {}, h('td', {}, CONF_JA[c]), h('td', {class:'n'}, n), h('td', {class:'n'}, pct(r)))))),
+      h('p', {class:'small muted', style:'margin:10px 0 0'}, '「自信あり」の正答率が9割を切るなら、わかったつもりの用語が残っています。'),
+    ),
+    h('div', {class:'card'}, h('h2', {}, '日を空けた後の正答率（段階別）'),
+      h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '段階'), h('th', {class:'n'}, '回数'), h('th', {class:'n'}, '正答率'))),
+        h('tbody', {}, stage.map(([k, n, r]) => h('tr', {}, h('td', {}, KIND_JA[k]), h('td', {class:'n'}, n), h('td', {class:'n'}, pct(r)))))),
+      h('p', {class:'small muted', style:'margin:10px 0 0'}, '定義は言えるのに「状況から選ぶ」が低いなら、暗記はできていて当てはめができていません。'),
+    ),
+    h('div', {class:'card'}, h('h2', {}, 'よく取り違える組み合わせ'),
+      pairRows.length ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '正解'), h('th', {}, '選んだ答え'), h('th', {class:'n'}, '回数'))),
+        h('tbody', {}, pairRows.map(([k, n]) => { const [a, b] = k.split('>'); return h('tr', {}, h('td', {}, BY_ID[a] ? termLabel(BY_ID[a]) : a), h('td', {}, BY_ID[b] ? termLabel(BY_ID[b]) : b), h('td', {class:'n'}, n)); })))
+        : h('p', {class:'small muted', style:'margin:0'}, '「状況から選ぶ」問題で間違えると、ここに記録されます。'),
+    ),
+    h('div', {class:'card'}, h('h2', {}, '自信を持って間違えた問題（最近）'),
+      hiErr.length ? h('ul', {style:'margin:0;padding-left:1.2em'}, hiErr.map(l => { const t = BY_ID[l.c.split(':')[0]]; return h('li', {}, t ? termLabel(t) : l.c, h('span', {class:'muted small'}, `　${KIND_JA[l.k] || ''}　${fmtMD(dayKey(new Date(l.t)))}`)); }))
+        : h('p', {class:'small muted', style:'margin:0'}, 'まだありません。'),
+    ),
+    h('div', {class:'card'}, h('h2', {}, '作り直し候補'),
+      leeches.length ? h('div', {}, h('p', {class:'small muted', style:'margin:0 0 8px'}, `${LEECH_LAPSES}回以上忘れたカードは出題を止めています。覚え方ではなくカードの作りに問題がある可能性が高いので、Claudeに作り直しを頼んでください。`),
+          h('ul', {style:'margin:0;padding-left:1.2em'}, leeches.map(r => h('li', {}, termLabel(BY_ID[r.note] || {ja:r.note}), h('span', {class:'muted small'}, `　${KIND_JA[r.kind]}`)))))
+        : h('p', {class:'small muted', style:'margin:0'}, 'ありません。'),
+    ),
+  ));
+}
+
+/* ===== 設定 ===== */
+function renderSettings(){
+  setTab('settings'); keyHandler = null;
+  const st = S.settings;
+  const exam = h('input', {id:'set-exam', type:'date', value: st.exam});
+  const minutes = h('input', {id:'set-min', type:'number', min:'5', max:'180', step:'5', value: st.minutes});
+  const planned = h('input', {id:'set-planned', type:'number', min:String(TERMS.length), max:'2000', step:'50', value: st.planned});
+  const over = h('input', {id:'set-new', type:'number', min:'0', max:'100', placeholder:'自動', value: st.newOverride ?? ''});
+  const save = () => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(exam.value)) return toast('試験日を入力してください');
+    S.settings = {...st, examSet: true, exam: exam.value, minutes: Math.max(5, Number(minutes.value) || 30), planned: Math.max(TERMS.length, Number(planned.value) || 800), newOverride: over.value === '' ? null : Math.max(0, Number(over.value))};
+    saveSettings(); toast('設定を保存しました'); renderSettings();
+  };
+  const copy = async () => {
+    try { const logs = await loadAllLogs(); await navigator.clipboard.writeText(JSON.stringify({exportedAt:new Date().toISOString(), settings:S.settings, cards:S.cards, memos:S.memos, logs}, null, 1)); toast('学習記録をクリップボードにコピーしました'); }
+    catch(e){ toast('コピーできませんでした'); }
+  };
+  const nq = newQuota();
+  render(h('div', {style:'display:flex;flex-direction:column;gap:16px'},
+    h('div', {class:'card'}, h('h2', {}, '学習計画'),
+      h('div', {class:'field'}, h('label', {for:'set-exam'}, '試験日'), exam, h('span', {class:'muted'}, '復習の間隔はこの日を越えないように決まります。試験の3週間前に新規の追加を止め、2週間前から復習を増やします。')),
+      h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes),
+      h('div', {class:'field'}, h('label', {for:'set-planned'}, '最終的に覚える用語数'), planned, h('span', {class:'muted'}, `いま収録しているのは${TERMS.length}語です。この数を新規追加期間で割って1日の新規数を決めます（現在 1日${nq.pace}語）。`)),
+      h('div', {class:'field'}, h('label', {for:'set-new'}, '1日の新規数を固定する'), over, h('span', {class:'muted'}, '空欄なら自動で決めます。')),
+      h('button', {class:'btn primary', onclick: save}, '保存する')),
+    WEB ? (() => {
+      const area = h('div', {style:'margin-top:12px'});
+      const pick = h('input', {type:'file', accept:'application/json,.json', style:'display:none', onchange: e => { const f = e.target.files[0]; if (f) readBackup(f, area); e.target.value = ''; }});
+      return h('div', {class:'card'}, h('h2', {}, '記録の保存先'),
+        h('p', {style:'margin:0 0 12px'}, 'この端末にだけ保存しています。ほかの人からは見えません。機種変更やブラウザのデータ削除に備えて、週に1回くらい書き出しておくと安心です。'),
+        h('div', {style:'display:flex;gap:8px;flex-wrap:wrap'},
+          h('button', {class:'btn', onclick: exportBackup}, '記録を書き出す'),
+          h('button', {class:'btn', onclick: () => pick.click()}, '記録を読み込む')),
+        pick, area);
+    })() :
+    h('div', {class:'card'}, h('h2', {}, '記録の保存先'),
+      h('p', {style:'margin:0 0 12px'}, S.mode === 'db' ? 'あなたのClaudeアカウントに保存しています。PCとスマホで同じ記録を使えます。ほかの人からは見えません。' : 'この端末のブラウザにだけ保存しています。ほかの端末とは共有されません。'),
+      h('button', {class:'btn', onclick: copy}, '学習記録をJSONでコピー')),
+    h('div', {class:'card'}, h('h2', {}, 'このアプリについて'),
+      h('p', {class:'small', style:'margin:0'}, `復習の時期は間隔反復アルゴリズム FSRS（ts-fsrs 5.4.2、既定パラメータ）で決めています。用語の定義は学習用に独自に書いたもので、PMBOKガイドの定義文ではありません。収録 ${TERMS.length} 語。`),
+      h('p', {class:'small muted', style:'margin:8px 0 0'}, 'PMP、PMBOK、PMI は Project Management Institute, Inc. の登録商標です。')),
+  ));
+}
+
+/* ===== 起動 ===== */
+document.getElementById('tab-home').addEventListener('click', renderHome);
+document.getElementById('tab-stats').addEventListener('click', renderStats);
+document.getElementById('tab-settings').addEventListener('click', renderSettings);
+(async () => {
+  if (!F){ document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '復習の計算に使う部品を読み込めませんでした。ページを開き直してください。')); return; }
+  try { await loadTerms(); await initStore(); }
+  catch(e){
+    document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '学習記録または用語データを読み込めませんでした。', h('button', {class:'btn', style:'margin-left:8px;min-height:32px;padding:2px 10px', onclick:() => location.reload()}, 'もう一度読み込む')));
+    view.replaceChildren(); return;
+  }
+  if (WEB){
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
+    const installed = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (!installed) document.getElementById('banner').replaceChildren(h('div', {class:'banner'}, '先にSafariの共有ボタン →「ホーム画面に追加」をして、ホーム画面のアイコンから開いてください。全画面のアプリとして使えます。Safariで開いたまま学習した記録は、ホーム画面のアプリには引き継がれません。'));
+  }
+  else if (S.mode === 'local') document.getElementById('banner').replaceChildren(h('div', {class:'banner'}, 'この端末のブラウザにだけ記録しています。claude.aiにサインインした状態で開くと、PCとスマホで記録を共有できます。'));
+  renderHome();
+})();
+</script>
+</body>
+</html>

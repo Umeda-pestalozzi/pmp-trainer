@@ -1,0 +1,2049 @@
+[
+ {
+  "id": "risk_management_plan",
+  "ja": "リスク・マネジメント計画書",
+  "en": "Risk Management Plan",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスク・マネジメントをどう進めるかを定めた計画書。手法、役割、予算、実施時期、リスク区分、発生確率と影響度の定義などを含む。",
+  "formula": "",
+  "point": "個々のリスクの一覧ではなく「進め方」を定める文書。個別リスクの中身はリスク登録簿に記録する。",
+  "examples": [
+   "影響度「大」を「コスト10%超の増加」と定義して記載する",
+   "リスク・レビューを隔週で行うと定める"
+  ],
+  "situation": "計画初期に、リスクの洗い出しをいつ誰が行うか、影響度を5段階でどう判定するか、報告の形式や頻度をどうするかを1つの文書にまとめ、関係者の合意を得た。",
+  "confusable": [
+   "risk_register",
+   "risk_report",
+   "quality_management_plan"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_breakdown_structure",
+  "ja": "リスク・ブレークダウン・ストラクチャー（RBS）",
+  "en": "Risk Breakdown Structure",
+  "abbr": "RBS",
+  "aliases": [
+   "リスク分解構造"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクの発生源を、技術・外部・組織・マネジメントなどの区分から階層的に細分化して示した図表。",
+  "formula": "",
+  "point": "WBSは作業を、これはリスクの発生源を階層化したもの。洗い出しの漏れ防止や分類に使う。",
+  "examples": [
+   "「外部」の下に「法規制」「市場」「天候」を置く",
+   "区分ごとにリスク数を集計し偏りを確認する"
+  ],
+  "situation": "リスクの洗い出しで漏れが出ないよう、技術、外部、組織、マネジメントの4区分を最上位に置き、その下に要件、法規制、資金などの細目を木構造で並べた図を用意した。",
+  "confusable": [
+   "wbs",
+   "prompt_list",
+   "risk_management_plan"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_owner",
+  "ja": "リスク・オーナー",
+  "en": "Risk Owner",
+  "abbr": "",
+  "aliases": [
+   "リスク責任者"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "特定のリスクについて、状況を監視し、合意した対応策が実行されるよう責任を持つ人。リスクごとに指名する。",
+  "formula": "",
+  "point": "リスクごとに1人を明確に割り当てる。PMは全体を統括し、個々の監視と対応はその担当者が担う。",
+  "examples": [
+   "為替リスクを購買課長が担当し月次で報告する",
+   "人員リスクを各チームリーダーが監視する"
+  ],
+  "situation": "リスク登録簿の各行に、そのリスクの兆候を見張り、発生しそうなときに合意済みの対応を動かす責任者の氏名を1人ずつ記入した。",
+  "confusable": [
+   "risk_register",
+   "risk_trigger",
+   "sponsor"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "risk_trigger",
+  "ja": "リスク・トリガー",
+  "en": "Risk Trigger",
+  "abbr": "",
+  "aliases": [
+   "警告サイン",
+   "前兆"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクが発生しそうである、またはすでに発生したことを示す兆候や事象。対応策を発動する合図として使う。",
+  "formula": "",
+  "point": "これを検知したらコンティンジェンシー計画を実行する、という形で計画と結び付けて出題される。",
+  "examples": [
+   "主要部品の納期回答が2回続けて遅れる",
+   "テストの欠陥検出数が週50件を超える"
+  ],
+  "situation": "部品の調達遅延リスクについて、「供給業者の納期回答が2回続けて遅れる」という出来事を、リスクが現実になりつつある兆しとして登録簿に書き込んだ。この出来事を見たら事前の対応を始める合図とする。",
+  "confusable": [
+   "contingency_plan",
+   "risk_owner",
+   "risk_threshold"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "probability_impact_matrix",
+  "ja": "発生確率・影響度マトリックス",
+  "en": "Probability and Impact Matrix",
+  "abbr": "",
+  "aliases": [
+   "確率・影響度マトリックス",
+   "P-Iマトリックス"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクの発生確率と影響度を組み合わせた格子で、各リスクを高・中・低などの優先度に分類するための表。",
+  "formula": "",
+  "point": "定性的リスク分析で優先順位付けに使う道具。数値で全体への影響を見る定量分析とは区別する。",
+  "examples": [
+   "確率「高」×影響「大」の欄を赤にし最優先とする",
+   "好機と脅威で左右対称の表を作る"
+  ],
+  "situation": "洗い出した40件のリスクを、起こりやすさを縦軸、起きたときのダメージを横軸にとった5×5の表に置き、右上の赤い領域に入ったものから対応を検討した。",
+  "confusable": [
+   "qualitative_risk",
+   "emv",
+   "risk_urgency"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "risk_urgency",
+  "ja": "リスクの緊急度",
+  "en": "Risk Urgency",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクに効果的に対応するため、対応策をいつまでに実施しなければならないかという時間的な切迫度。",
+  "formula": "",
+  "point": "確率と影響度以外の評価軸の1つ。同じ重大度なら、対応の締め切りが迫るものを優先する。",
+  "examples": [
+   "来週の契約締結前に手を打つ必要がある法務リスク",
+   "半年後の検収時にしか関係しないリスク"
+  ],
+  "situation": "確率も影響度も同程度の2つのリスクがあった。片方は2週間以内に手を打たないと対応策が間に合わなくなるため、そちらを優先して検討することにした。",
+  "confusable": [
+   "probability_impact_matrix",
+   "qualitative_risk",
+   "risk_threshold"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "risk_report",
+  "ja": "リスク報告書",
+  "en": "Risk Report",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "プロジェクト全体リスクの発生源や、個別リスクの要約、傾向などをまとめて関係者に伝える文書。リスク・プロセスの進行に合わせ更新する。",
+  "formula": "",
+  "point": "個別リスクの明細はリスク登録簿、全体像の要約と傾向はこちら、と使い分ける。",
+  "examples": [
+   "上位10件のリスクと全体の傾向をまとめて運営会議に出す",
+   "リスク区分別の件数推移を示す"
+  ],
+  "situation": "スポンサー向けに、プロジェクト全体として不確実性がどの程度あるか、主要な個別リスクの要約、前月からの変化をまとめた文書を作り、毎月の会議で配布した。",
+  "confusable": [
+   "risk_register",
+   "overall_project_risk",
+   "status_report"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_audit",
+  "ja": "リスク監査",
+  "en": "Risk Audit",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスク・マネジメントのプロセスや対応策が有効に機能しているかを評価する監査。個々のリスクではなく仕組みの有効性を見る。",
+  "formula": "",
+  "point": "「プロセスの有効性」を問うのがこれ。リスクの見直しそのものはリスクの再査定と区別する。",
+  "examples": [
+   "PMOがリスク対応策の効果を事後に検証する",
+   "洗い出し手順が規定どおりか確認する"
+  ],
+  "situation": "PMOの担当者がプロジェクトを訪れ、リスクの洗い出しや対応の手順が規定どおりに実施されているか、また講じた対応策が実際に効果を上げているかを評価した。",
+  "confusable": [
+   "risk_reassessment",
+   "quality_audit",
+   "procurement_audit"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_reassessment",
+  "ja": "リスクの再査定",
+  "en": "Risk Reassessment",
+  "abbr": "",
+  "aliases": [
+   "リスク再評価"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "新たなリスクの特定、既存リスクの確率や影響度の見直し、不要になったリスクの終結を定期的に行うこと。",
+  "formula": "",
+  "point": "定例のリスク・レビューで行う。仕組みの有効性を評価するリスク監査とは目的が異なる。",
+  "examples": [
+   "隔週の会議で各リスクの確率を更新する",
+   "期限が過ぎたリスクを終結扱いにする"
+  ],
+  "situation": "隔週の定例会議で、登録済みのリスクの発生確率を最新の状況で見直し、新たに見つかったものを追加し、もう起こりえなくなったものを閉じた。",
+  "confusable": [
+   "risk_audit",
+   "risk_register",
+   "qualitative_risk"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "overall_project_risk",
+  "ja": "プロジェクト全体リスク",
+  "en": "Overall Project Risk",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "個別リスクを含むあらゆる不確実性がプロジェクト全体に及ぼす影響。成果が良くも悪くも振れる可能性に関係者がさらされる度合いを表す。",
+  "formula": "",
+  "point": "個別リスクの単純な合計ではない。定量的リスク分析やリスク報告書で全体として扱う。",
+  "examples": [
+   "シミュレーションで納期遵守の確率が40%と出た",
+   "新技術と短納期が重なり全体の不確実性が高い"
+  ],
+  "situation": "個々のリスクを一つずつ見るのではなく、新技術の採用、短い納期、初めての顧客といった要素が重なって、計画どおりに完了できる見込みがプロジェクトとしてどれほど揺らぐかを評価した。",
+  "confusable": [
+   "quantitative_risk",
+   "risk_report",
+   "risk"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "known_unknown",
+  "ja": "既知の未知",
+  "en": "Known Unknowns",
+  "abbr": "",
+  "aliases": [
+   "既知の未知数"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "存在は識別されているが、発生するかどうかや影響の大きさが不確かなリスク。コンティンジェンシー予備で備える。",
+  "formula": "",
+  "point": "特定済みのリスク＝コンティンジェンシー予備（PMの権限）。未特定なら管理予備で対応。",
+  "examples": [
+   "雨季に工事が遅れる可能性を見込んで予備日を確保",
+   "為替変動に備え予算に予備を積む"
+  ],
+  "situation": "リスク登録簿に「梅雨時期の屋外作業の遅れ」が載っている。起きるかどうか、何日遅れるかは分からないが、事象の存在そのものは計画時に把握できており、対応を事前に検討できた。",
+  "confusable": [
+   "unknown_unknown",
+   "contingency_reserve",
+   "emergent_risk"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "unknown_unknown",
+  "ja": "未知の未知",
+  "en": "Unknown Unknowns",
+  "abbr": "",
+  "aliases": [
+   "未知の未知数"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "事前に識別できていない、想定外のリスク。マネジメント予備で備え、使用には通常スポンサーなどの承認が要る。",
+  "formula": "",
+  "point": "特定できないもの＝マネジメント予備。コスト・ベースラインには含まれない点を押さえる。",
+  "examples": [
+   "誰も想定していなかった取引先の突然の倒産",
+   "前例のない規制が急に施行される"
+  ],
+  "situation": "計画時の洗い出しでは誰も思いつかず、リスク登録簿にも載っていなかった種類の事象が発生した。このような事象は個別に見積もれないため、ベースラインとは別枠の予備で賄う扱いになった。",
+  "confusable": [
+   "known_unknown",
+   "management_reserve",
+   "emergent_risk"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "emergent_risk",
+  "ja": "創発的リスク",
+  "en": "Emergent Risk",
+  "abbr": "",
+  "aliases": [
+   "エマージェント・リスク"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "事前には識別できず、事が起きて初めて認識されるようなリスク。予測より回復力（レジリエンス）を高めて備える。",
+  "formula": "",
+  "point": "予測して個別に対応するのではなく、予備の確保や柔軟なプロセス、早期警戒で変化に耐える力を高める。",
+  "examples": [
+   "複雑な要素の相互作用から想定外の障害が生じる",
+   "市場環境の急変で前提が崩れる"
+  ],
+  "situation": "多くの組織やシステムが絡み合う大規模事業で、事前にはどんな分析でも見えなかった問題が、状況の変化とともに突然現れた。こうした事態に備え、計画には柔軟性と余力を持たせていた。",
+  "confusable": [
+   "unknown_unknown",
+   "known_unknown",
+   "overall_project_risk"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_escalate",
+  "ja": "エスカレーション（リスク対応戦略）",
+  "en": "Escalate",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "状況判断型",
+  "definition": "プロジェクトの範囲外にある、またはPMの権限を超える脅威や好機を、プログラムやポートフォリオなど適切な上位の責任者に引き渡す対応戦略。",
+  "formula": "",
+  "point": "引き渡し先が受け入れたら、以後の管理はそちらが行う。プロジェクト側は記録を残すが監視はしない。",
+  "examples": [
+   "全社の調達方針に関わるリスクをポートフォリオ責任者へ",
+   "部門間の資源競合をプログラム側に委ねる"
+  ],
+  "situation": "見つかった脅威は全社の基幹システム全体に影響し、プロジェクトの権限では対処できない。PMはプログラム・マネージャーに状況を伝え、相手がその管理を引き受けたことを確認した。",
+  "confusable": [
+   "risk_accept",
+   "risk_transfer",
+   "escalation"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "contingency_plan",
+  "ja": "コンティンジェンシー計画",
+  "en": "Contingency Plan",
+  "abbr": "",
+  "aliases": [
+   "条件付き対応計画",
+   "不測事態対応計画"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "特定の兆候や条件が現れたときにだけ実行する、あらかじめ定めた対応策。発動の条件と実行内容をセットで計画する。",
+  "formula": "",
+  "point": "兆候が出たら実行するのがこれ、それも効かないときの次の手がフォールバック計画。",
+  "examples": [
+   "受注が目標の8割を下回ったら販促費を追加投入する",
+   "主要技術者が離任したら外部要員を即時手配する"
+  ],
+  "situation": "サーバー負荷が80%を超えた場合に限って実行する手順として、クラウド資源の追加、利用者への告知、担当者の招集を事前に文書化しておいた。稼働後に条件が満たされたため、その手順どおりに実行した。",
+  "confusable": [
+   "fallback_plan",
+   "risk_trigger",
+   "workaround"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "fallback_plan",
+  "ja": "フォールバック計画",
+  "en": "Fallback Plan",
+  "abbr": "",
+  "aliases": [
+   "代替計画"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "当初のリスク対応策が効果を上げなかった場合に備えて事前に用意しておく、次の代替的な対応策。",
+  "formula": "",
+  "point": "主たる対応が失敗したときの予備の策。事前計画である点で、場当たりのワークアラウンドとは異なる。",
+  "examples": [
+   "代替業者に切り替えても間に合わなければ機能を縮小して出荷",
+   "追加要員でも遅れが残れば段階リリースに切り替え"
+  ],
+  "situation": "納期遅れに備えて追加要員の投入を決めていたが、投入しても遅れが解消しなかった。そこで、その場合に備えて事前に用意していた段階リリースへの切り替え案を実行した。",
+  "confusable": [
+   "contingency_plan",
+   "workaround",
+   "secondary_risk"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "decision_tree",
+  "ja": "デシジョン・ツリー分析",
+  "en": "Decision Tree Analysis",
+  "abbr": "",
+  "aliases": [
+   "決定木分析"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "数式型",
+  "definition": "意思決定と不確実な事象を枝分かれ図で表し、各枝の確率と金額から期待金銭価値を算出して、最も有利な選択肢を選ぶ手法。",
+  "formula": "各選択肢の期待値 = Σ（確率 × 金額）−（初期投資）",
+  "point": "各枝のEMVを合算し、コストなら最小、利益なら最大の選択肢を選ぶ。投資額の差し引き忘れに注意。",
+  "examples": [
+   "自社開発と外部購入の期待コストを比較する",
+   "試作の有無で成功確率が変わる場合の判断"
+  ],
+  "situation": "改修と新規構築のどちらを選ぶか迷っている。それぞれの初期費用に、成功と失敗の確率と結果の金額を枝分かれで書き出し、期待値を計算して有利なほうを選んだ。",
+  "confusable": [
+   "emv",
+   "sensitivity_analysis",
+   "monte_carlo"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "sensitivity_analysis",
+  "ja": "感度分析（トルネード図）",
+  "en": "Sensitivity Analysis",
+  "abbr": "",
+  "aliases": [
+   "トルネード図",
+   "トルネード・ダイアグラム"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "どの個別リスクや不確実な要素がプロジェクトの成果に最も大きく影響するかを調べる分析。結果は影響の大きい順に棒を並べた図で示すことが多い。",
+  "formula": "",
+  "point": "影響の大きい要因を上から並べる竜巻型の図が目印。どこに注力すべきかを見極める定量分析。",
+  "examples": [
+   "為替、人件費、工期のうち利益への影響が最大の要因を特定",
+   "上位の要因から対応を検討する"
+  ],
+  "situation": "定量分析の結果、総コストのばらつきに最も効いている要素を上から順に横棒で並べた図を作った。一番上の長い棒が資材価格だったので、まずその対策を検討した。",
+  "confusable": [
+   "monte_carlo",
+   "decision_tree",
+   "quantitative_risk"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "swot",
+  "ja": "SWOT分析",
+  "en": "SWOT Analysis",
+  "abbr": "SWOT",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "組織やプロジェクトの強み・弱み（内部）と、機会・脅威（外部）の4つの観点から検討する手法。リスクの特定で、強みから好機、弱みから脅威を導く。",
+  "formula": "",
+  "point": "内部要因と外部要因の4象限が特徴。リスク特定の網羅性を高める道具として出題される。",
+  "examples": [
+   "自社の高い技術力を活かせる新市場を好機として挙げる",
+   "人材不足という弱点から脅威を洗い出す"
+  ],
+  "situation": "リスク洗い出しのワークショップで、自社の得意な点と苦手な点、外部環境にある追い風と向かい風の4つの枠を作り、そこから好機と脅威を導き出した。",
+  "confusable": [
+   "pestle",
+   "prompt_list",
+   "root_cause_analysis"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "root_cause_analysis",
+  "ja": "根本原因分析",
+  "en": "Root Cause Analysis",
+  "abbr": "RCA",
+  "aliases": [
+   "なぜなぜ分析"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "問題や欠陥、差異を引き起こした根本的な理由を突き止める分析。リスクの特定や品質改善、是正処置の検討に使う。",
+  "formula": "",
+  "point": "表面の症状でなく原因に対処するのが試験の正解。特性要因図や「なぜ」を繰り返す手法を使う。",
+  "examples": [
+   "欠陥の多発を「なぜ」を5回繰り返して手順書の不備まで遡る",
+   "遅延の真因が承認待ちだと突き止める"
+  ],
+  "situation": "同じ種類の不具合が繰り返し発生していた。個々の修正で済ませず、なぜ起きたのかを何段階も掘り下げ、レビュー手順の欠落という大本の理由を突き止めて手を打った。",
+  "confusable": [
+   "fishbone",
+   "pareto",
+   "corrective_action"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "delphi",
+  "ja": "デルファイ法",
+  "en": "Delphi Technique",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "専門家が匿名でアンケートに回答し、ファシリテーターが集約結果を戻す作業を複数回繰り返して、意見の合意を図る手法。",
+  "formula": "",
+  "point": "匿名性が決め手。発言力の強い人に引きずられる偏りを防ぐ。対面で議論するブレストとは異なる。",
+  "examples": [
+   "各社の専門家に匿名で技術リスクを尋ね3回集約",
+   "互いを知らない有識者で将来予測をまとめる"
+  ],
+  "situation": "影響力の強い有識者の意見に他の人が流されないよう、回答者を互いに伏せたまま質問票に答えてもらい、まとめた結果を戻して再回答を求めることを3回繰り返した。",
+  "confusable": [
+   "brainstorming",
+   "nominal_group",
+   "expert_judgment"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "risk_tolerance",
+  "ja": "リスク許容度",
+  "en": "Risk Tolerance",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "組織や個人が受け入れられる不確実性や、成果のばらつきの程度・幅。これを超えると受け入れられないとする範囲を表す。",
+  "formula": "",
+  "point": "選好は受け入れる「姿勢」、閾値は対応が必要になる「境目」、これは受け入れ可能な「幅」。",
+  "examples": [
+   "予算の±5%までのぶれは許容できるとする",
+   "人命に関わるリスクは一切許容しない"
+  ],
+  "situation": "経営陣は、このプロジェクトでは予算が最大5%増えるまでなら受け入れられるが、それ以上のぶれは受け入れられないと表明した。この幅を前提にリスク対応を考えることになった。",
+  "confusable": [
+   "risk_appetite",
+   "risk_threshold",
+   "risk_accept"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "prompt_list",
+  "ja": "プロンプト・リスト",
+  "en": "Prompt List",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクの特定でアイデアを引き出すための、あらかじめ用意したリスク区分の一覧。PESTLEなどの枠組みを使う。",
+  "formula": "",
+  "point": "過去の具体的リスクを並べたチェックリストと違い、考える観点（区分）だけを示す。",
+  "examples": [
+   "政治・経済・社会・技術などの観点を順に検討する",
+   "RBSの最上位区分を洗い出しの観点にする"
+  ],
+  "situation": "リスクの洗い出しで、参加者が思いつきだけに頼らないよう、政治、経済、社会、技術、法律、環境といった観点の一覧を配り、観点ごとに考えられる不確実性を出してもらった。",
+  "confusable": [
+   "risk_breakdown_structure",
+   "pestle",
+   "swot"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "qualitative_risk",
+  "ja": "定性的リスク分析",
+  "en": "Perform Qualitative Risk Analysis",
+  "abbr": "",
+  "aliases": [
+   "定性的リスク分析の実行"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "個別リスクの発生確率や影響度などを評価して、対応や追加分析の優先順位を付けること。迅速で低コストに行える。",
+  "formula": "",
+  "point": "まず定性で優先順位付け、必要に応じ定量へ。定性はほぼ全案件で行い、定量は必須ではない。",
+  "examples": [
+   "各リスクを確率・影響度ともに5段階で評価する",
+   "上位リスクを定量分析の対象に選ぶ"
+  ],
+  "situation": "洗い出した60件のリスクについて、チームで起こりやすさと影響の大きさを高・中・低で判定し、優先度の高いものから対応策を検討することにした。数値モデルはまだ使っていない。",
+  "confusable": [
+   "quantitative_risk",
+   "probability_impact_matrix",
+   "risk_reassessment"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "quantitative_risk",
+  "ja": "定量的リスク分析",
+  "en": "Perform Quantitative Risk Analysis",
+  "abbr": "",
+  "aliases": [
+   "定量的リスク分析の実行"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "対比型",
+  "definition": "特定したリスクやその他の不確実性がプロジェクト全体の目標に与える影響を、数値で分析すること。シミュレーションなどを用いる。",
+  "formula": "",
+  "point": "全体への影響を数値化する。大規模・重要案件で行い、データと手間がかかる点が定性との違い。",
+  "examples": [
+   "完成コストが予算内に収まる確率を80%と算出",
+   "期限内完了の確率を数値で示す"
+  ],
+  "situation": "主要なリスクの確率分布をモデルに入れて数千回の計算を行い、総コストが予算内に収まる確率は65%、納期を守れる確率は50%という結果を経営陣に示した。",
+  "confusable": [
+   "qualitative_risk",
+   "monte_carlo",
+   "overall_project_risk"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "watch_list",
+  "ja": "ウォッチ・リスト",
+  "en": "Watch List",
+  "abbr": "",
+  "aliases": [
+   "監視リスト"
+  ],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "優先度が低いと評価され、当面は積極的な対応をしないが、変化がないか監視を続けるリスクの一覧。",
+  "formula": "",
+  "point": "低優先度でも削除せず監視対象にする。状況が変われば再評価して優先度を上げる。",
+  "examples": [
+   "確率・影響とも低い天候リスクを定期確認に回す",
+   "低評価の法改正リスクを月1回点検する"
+  ],
+  "situation": "定性分析で優先度が低いと判定されたリスクは、すぐに対応策は講じないが登録簿から消さず、別枠にまとめて定期的に状況の変化がないか確認することにした。",
+  "confusable": [
+   "risk_register",
+   "qualitative_risk",
+   "risk_accept"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "risk_data_quality_assessment",
+  "ja": "リスク・データ品質評価",
+  "en": "Risk Data Quality Assessment",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "リスク",
+  "type": "定義型",
+  "definition": "リスクについて集めたデータが、正確で信頼でき、分析に使えるだけの質を持っているかを評価すること。",
+  "formula": "",
+  "point": "分析結果の信頼性はデータの質しだい。データの質が低ければ、まず追加の情報収集を行う。",
+  "examples": [
+   "リスク評価の根拠が噂だけでないか確認する",
+   "専門家に評価データの妥当性を確かめてもらう"
+  ],
+  "situation": "リスクの優先順位付けに入る前に、各リスクの確率や影響の見積りがどんな根拠に基づくのか、情報源は信頼できるか、偏りはないかを点検し、根拠の弱いものは情報を集め直した。",
+  "confusable": [
+   "qualitative_risk",
+   "risk_reassessment"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "quality_management_plan",
+  "ja": "品質マネジメント計画書",
+  "en": "Quality Management Plan",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "プロジェクトで適用する品質方針や品質基準、品質目標、役割、品質活動の進め方をどう実施するかを定めた計画書。",
+  "formula": "",
+  "point": "品質の「進め方」を定める文書。何をどう測るかの具体的定義は品質尺度として別に定める。",
+  "examples": [
+   "業界規格への準拠とレビューの実施時期を明記する",
+   "品質責任者と検査の役割分担を記す"
+  ],
+  "situation": "計画段階で、どの業界規格に従うか、成果物のレビューをいつ誰が行うか、不適合が見つかったときの手順をどうするかをまとめ、プロジェクトマネジメント計画書の一部に組み込んだ。",
+  "confusable": [
+   "quality_metrics",
+   "risk_management_plan",
+   "manage_quality"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "quality_metrics",
+  "ja": "品質尺度",
+  "en": "Quality Metrics",
+  "abbr": "",
+  "aliases": [
+   "品質メトリクス"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "製品やプロジェクトの属性と、それをどう測定し判定するかを具体的に定めたもの。許容範囲も含める。",
+  "formula": "",
+  "point": "測り方と合格範囲まで具体的に決めるのが特徴。品質のコントロールで実測値と照合する。",
+  "examples": [
+   "1000行当たりの欠陥数を5件以下とする",
+   "画面の応答時間を2秒以内とする"
+  ],
+  "situation": "「品質が高いこと」という曖昧な目標をやめ、千行当たりの欠陥数は5件以下、応答は平均2秒以内、と測定方法と合格の範囲を具体的に決めてチームと共有した。",
+  "confusable": [
+   "quality_management_plan",
+   "acceptance_criteria",
+   "control_quality"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "quality",
+  "ja": "品質",
+  "en": "Quality",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "成果物が本来備えている一連の特性が、要求事項をどの程度満たしているかを表す度合い。グレードとは別の概念。",
+  "formula": "",
+  "point": "品質の低さは常に問題だが、グレードの低さは問題とは限らない。両者の区別が頻出。",
+  "examples": [
+   "要件どおりの性能を満たし欠陥がないシステム",
+   "安価な機種でも仕様を満たしていれば合格"
+  ],
+  "situation": "顧客は機能を絞った低価格版を選んだが、合意した仕様どおりに動き、不具合もない。この観点で見れば、上位機種と比べても劣っていないと評価された。",
+  "confusable": [
+   "grade",
+   "accuracy",
+   "validation"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "precision",
+  "ja": "精度",
+  "en": "Precision",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "繰り返し測定したときに、値どうしがどれだけ近くまとまっているか、ばらつきの小ささを表す概念。",
+  "formula": "",
+  "point": "値の「まとまり」がこれ、真の値への「近さ」は正確さ。まとまっていても的外れはありうる。",
+  "examples": [
+   "同じ部品を10回測ると全て10.51mmで揃う",
+   "射撃の弾痕が狭い範囲に集中している"
+  ],
+  "situation": "同じ測定器で部品を10回測ったところ、結果はほとんど同じ値にそろっていた。ただし基準器と比べると、どの値も真の寸法から0.5mmずれていた。そろっている点は評価できる。",
+  "confusable": [
+   "accuracy",
+   "control_limits",
+   "quality"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "accuracy",
+  "ja": "正確さ",
+  "en": "Accuracy",
+  "abbr": "",
+  "aliases": [
+   "正確度"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "測定値や結果が、真の値や目標値にどれだけ近いかを表す概念。値どうしのばらつきの小ささ（精度）とは別に評価する。",
+  "formula": "",
+  "point": "真の値への近さがこれ、測定値どうしのまとまりは精度。両方を満たして初めて信頼できる。",
+  "examples": [
+   "平均値が基準の寸法とほぼ一致している",
+   "弾痕は散らばるが中心の的には近い"
+  ],
+  "situation": "測定値はかなりばらついていたが、その平均は基準器が示す本来の寸法とほぼ一致しており、目標の値からはずれていなかった。この観点での評価は高い。",
+  "confusable": [
+   "precision",
+   "quality",
+   "grade"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "verification",
+  "ja": "検証",
+  "en": "Verification",
+  "abbr": "",
+  "aliases": [
+   "ベリフィケーション"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "成果物が規定された仕様や基準、規制に適合しているかを確かめること。通常は内部で品質のコントロールとして行う。",
+  "formula": "",
+  "point": "仕様に合っているかを内部で確認＝これ（検証済み成果物）。顧客ニーズを満たすか確認＝妥当性確認。",
+  "examples": [
+   "テスト担当が設計書どおりの動作を確認する",
+   "寸法が図面の公差内かを検査する"
+  ],
+  "situation": "顧客に見せる前に、社内のテスト担当が、完成した機能が設計書の仕様どおりに動くか、定めた基準を満たしているかを一つずつ確かめ、合格したものだけを次へ渡した。",
+  "confusable": [
+   "validation",
+   "control_quality",
+   "validate_scope"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "validation",
+  "ja": "妥当性確認",
+  "en": "Validation",
+  "abbr": "",
+  "aliases": [
+   "バリデーション"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "成果物が顧客や利用者の本当のニーズと意図した用途を満たしているかを確かめること。",
+  "formula": "",
+  "point": "「正しく作ったか」が検証、「正しいものを作ったか」がこれ。最終的には顧客の受け入れにつながる。",
+  "examples": [
+   "利用者が実際の業務で使ってみて有用か確かめる",
+   "顧客が成果物を確認して受け入れる"
+  ],
+  "situation": "仕様どおりに完成したことは社内で確認済みだったが、実際の利用者に業務で使ってもらい、本当に業務の課題を解決できるか、想定した使い方に合っているかを確かめた。",
+  "confusable": [
+   "verification",
+   "validate_scope",
+   "acceptance_criteria"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "conformance_cost",
+  "ja": "適合コスト",
+  "en": "Cost of Conformance",
+  "abbr": "",
+  "aliases": [
+   "適合のコスト"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "不良を出さないために前もって費やす費用。予防コスト（教育、設計レビューなど）と評価コスト（テスト、検査など）からなる。",
+  "formula": "",
+  "point": "予防と評価は適合、失敗（内部・外部）は不適合。予防への投資が全体の品質コストを下げる。",
+  "examples": [
+   "テスターの研修費",
+   "受入検査の実施費用"
+  ],
+  "situation": "欠陥を生まないよう開発者の研修と設計レビューに予算を割き、さらに出荷前に十分なテストと検査を行う費用も計上した。いずれも不良が起きる前に投じる費用である。",
+  "confusable": [
+   "nonconformance_cost",
+   "cost_of_quality",
+   "prevention_over_inspection"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "nonconformance_cost",
+  "ja": "不適合コスト",
+  "en": "Cost of Nonconformance",
+  "abbr": "",
+  "aliases": [
+   "失敗コスト",
+   "不適合のコスト"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "不良や失敗の結果として発生する費用。社内で見つかった内部失敗コストと、顧客の手に渡ってからの外部失敗コストからなる。",
+  "formula": "",
+  "point": "手戻りやスクラップは内部、保証やリコール、信用失墜は外部。外部失敗が最も高くつく。",
+  "examples": [
+   "出荷後の不具合によるリコール費用",
+   "社内テストで見つかった欠陥の手戻り工数"
+  ],
+  "situation": "出荷後に製品の欠陥が見つかり、回収と交換、顧客への補償で多額の出費が生じた。社内で見つかった欠陥の作り直しにも相当の工数がかかっていた。",
+  "confusable": [
+   "conformance_cost",
+   "cost_of_quality",
+   "defect_repair"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "prevention_over_inspection",
+  "ja": "検査より予防",
+  "en": "Prevention over Inspection",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "品質は検査で後から作り込むのではなく、計画や設計、プロセスの段階で作り込むべきだという考え方。",
+  "formula": "",
+  "point": "欠陥を防ぐ費用は見つけて直す費用より安い。試験では予防策を選ぶのが基本の正解。",
+  "examples": [
+   "誤入力を防ぐ入力チェックを設計段階で組み込む",
+   "作業手順の標準化で欠陥の発生自体を減らす"
+  ],
+  "situation": "出荷前の全数チェックで不良を取り除く運用を見直し、そもそも不良が生まれないよう設計段階のレビューと作業手順の標準化に力を入れる方針に切り替えた。",
+  "confusable": [
+   "inspection",
+   "conformance_cost",
+   "quality_built_in"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "kaizen",
+  "ja": "継続的改善（カイゼン）",
+  "en": "Continuous Improvement (Kaizen)",
+  "abbr": "",
+  "aliases": [
+   "カイゼン",
+   "継続的改善"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "大きな変革ではなく、小さな改善を全員が継続的に積み重ねて、プロセスや製品の品質を高めていく考え方。",
+  "formula": "",
+  "point": "小さく絶えず改善するのが要点。PDCAを回す、レトロスペクティブで改善する、などと結び付く。",
+  "examples": [
+   "毎週の振り返りで作業手順を1つずつ改める",
+   "現場の提案でレイアウトを少しずつ見直す"
+  ],
+  "situation": "大がかりな改革は行わず、毎週チーム全員が作業のやり方で気づいた小さな不便を出し合い、1つずつ手直しする取組みを何か月も続けた結果、手戻りが着実に減った。",
+  "confusable": [
+   "pdca",
+   "tqm",
+   "retrospective"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "pdca",
+  "ja": "PDCAサイクル",
+  "en": "Plan-Do-Check-Act Cycle",
+  "abbr": "PDCA",
+  "aliases": [
+   "デミング・サイクル",
+   "シューハート・サイクル"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "順序型",
+  "definition": "計画、実行、評価、改善の4段階を順に繰り返して、プロセスや製品を継続的に改善していく手法。",
+  "formula": "",
+  "point": "順序は計画→実行→評価→改善。最後の段階で次の計画につなげて回し続ける。",
+  "examples": [
+   "改善策を試験導入し効果を測り標準化する",
+   "効果がなければ原因を見直して次の計画を立てる"
+  ],
+  "situation": "検収の手戻りを減らすため、新しいレビュー手順を立案して1チームで試し、手戻り件数を測定した。効果を確かめたうえで全チームの標準とし、次の改善テーマを決めた。",
+  "confusable": [
+   "kaizen",
+   "tqm",
+   "six_sigma"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "tqm",
+  "ja": "TQM",
+  "en": "Total Quality Management",
+  "abbr": "TQM",
+  "aliases": [
+   "総合的品質管理",
+   "総合的品質マネジメント"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "顧客満足を目指し、経営層から現場まで組織の全員が品質に責任を持ち、継続的な改善に取り組む経営の考え方。",
+  "formula": "",
+  "point": "「全員参加」「顧客重視」「継続的改善」が要素。品質は品質部門だけの仕事ではない。",
+  "examples": [
+   "経営層が品質方針を示し全部門が改善活動に参加",
+   "現場の小集団活動で品質課題を解決する"
+  ],
+  "situation": "社長が顧客満足を経営の最優先に掲げ、設計、製造、営業、間接部門まで全社員が品質の改善活動に参加する体制を整えた。品質は検査部門だけの責任ではないとされた。",
+  "confusable": [
+   "six_sigma",
+   "kaizen",
+   "pdca"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "six_sigma",
+  "ja": "シックス・シグマ",
+  "en": "Six Sigma",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "統計的手法でプロセスのばらつきを減らし、欠陥を極めて少なくすることを目指す品質改善の手法。DMAICの手順で進める。",
+  "formula": "",
+  "point": "目標水準は100万回の機会当たり欠陥3.4個。定義・測定・分析・改善・管理の手順が特徴。",
+  "examples": [
+   "データでばらつきの要因を特定して工程を改善",
+   "改善プロジェクトを定義から管理の5段階で進める"
+  ],
+  "situation": "工程のばらつきを統計的に測り、100万回の機会当たりの欠陥を数個に抑えることを目標に、定義、測定、分析、改善、管理の5段階で改善プロジェクトを進めた。",
+  "confusable": [
+   "tqm",
+   "pdca",
+   "control_chart"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "control_chart",
+  "ja": "管理図",
+  "en": "Control Chart",
+  "abbr": "",
+  "aliases": [
+   "コントロール・チャート"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "プロセスの測定値を時系列にプロットし、中心線と上下の限界線と比べて、プロセスが安定しているかを判断する図。",
+  "formula": "",
+  "point": "限界線の外の点や、片側に連続する点は要調査。仕様の範囲内かどうかとは別の観点で見る。",
+  "examples": [
+   "毎日の部品寸法を記録して工程の安定性を監視",
+   "応答時間の推移から異常な変動を検知する"
+  ],
+  "situation": "毎日の部品寸法を時間順に点で記入し、平均を示す中心線と、上下3シグマの線を引いた図で推移を見ている。昨日の点が上の線を超えたので、原因を調べることにした。",
+  "confusable": [
+   "control_limits",
+   "rule_of_seven",
+   "histogram"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "control_limits",
+  "ja": "管理限界",
+  "en": "Control Limits",
+  "abbr": "",
+  "aliases": [
+   "上方管理限界",
+   "下方管理限界"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "プロセスの実績データから算出する、安定したプロセスで自然に生じるばらつきの上限と下限。通常、平均の±3シグマに置く。",
+  "formula": "",
+  "point": "管理限界はプロセス（データ）が決め、仕様限界は顧客や要求事項が決める。",
+  "examples": [
+   "過去データの平均±3σで上下の線を引く",
+   "線の外の点を特別な原因として調査する"
+  ],
+  "situation": "顧客の要求とは関係なく、過去の工程データの平均と標準偏差を計算し、平均から3標準偏差の位置に上下の線を引いた。この線を超えたら工程に異常がある可能性があると判断する。",
+  "confusable": [
+   "specification_limits",
+   "control_chart",
+   "rule_of_seven"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "specification_limits",
+  "ja": "仕様限界",
+  "en": "Specification Limits",
+  "abbr": "",
+  "aliases": [
+   "規格限界",
+   "上方仕様限界",
+   "下方仕様限界"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "顧客や要求事項によって定められる、製品の特性として受け入れられる値の上限と下限。",
+  "formula": "",
+  "point": "顧客が決める合格範囲。管理限界は工程データから決まり、両者は一致するとは限らない。",
+  "examples": [
+   "顧客が寸法を10.0±0.2mmと指定する",
+   "応答時間は3秒以内と契約で定める"
+  ],
+  "situation": "顧客との契約で、部品の寸法は10.0mmから上下0.2mm以内でなければ受け入れないと決まっている。工程のばらつきとは無関係に、この範囲外の品は不合格となる。",
+  "confusable": [
+   "control_limits",
+   "quality_metrics",
+   "acceptance_criteria"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "rule_of_seven",
+  "ja": "7の法則",
+  "en": "Rule of Seven",
+  "abbr": "",
+  "aliases": [
+   "ラン・ルール"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "管理図で、連続する7点が中心線の片側に並んだ場合、管理限界内であっても偶然ではない変化の可能性があるとして調査するという経験則。",
+  "formula": "",
+  "point": "限界線の内側でも「管理外れ」の兆候と判断して原因を調べる、が試験の要点。",
+  "examples": [
+   "7日続けて平均より上の値が出たため原因を調べる",
+   "限界内でも偏った並びを異常の兆候とみる"
+  ],
+  "situation": "管理図上の点はすべて上下の限界線の内側にあるが、直近の7点が連続して中心線より上に並んでいた。偶然とは考えにくいため、工程に何らかの変化がないかを調べた。",
+  "confusable": [
+   "control_chart",
+   "control_limits",
+   "trend_analysis"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "pareto",
+  "ja": "パレート図",
+  "en": "Pareto Diagram",
+  "abbr": "",
+  "aliases": [
+   "パレート・チャート"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "問題の原因や種類を発生頻度の大きい順に棒グラフで並べ、累積比率の折れ線を重ねた図。重点的に取り組む対象を絞り込む。",
+  "formula": "",
+  "point": "少数の原因が大部分の問題を生むという80/20の考え方に基づく。降順の棒と累積線が目印。",
+  "examples": [
+   "欠陥の8割を占める上位2種類の原因から対策する",
+   "苦情の種類を件数の多い順に並べる"
+  ],
+  "situation": "不具合の報告を原因の種類ごとに集計し、件数の多い順に棒を並べて累積の割合を折れ線で重ねた。上位2つの原因だけで全体の約8割を占めることが分かり、そこから対策した。",
+  "confusable": [
+   "histogram",
+   "fishbone",
+   "check_sheet"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "fishbone",
+  "ja": "特性要因図",
+  "en": "Cause-and-Effect Diagram",
+  "abbr": "",
+  "aliases": [
+   "石川ダイアグラム",
+   "フィッシュボーン図",
+   "なぜなぜ図"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "問題（結果）を頭に置き、考えられる原因を人・方法・材料・機械などの区分で骨のように枝分かれさせて整理する図。",
+  "formula": "",
+  "point": "魚の骨の形が特徴。原因の候補を体系的に洗い出す道具で、頻度の比較はパレート図で行う。",
+  "examples": [
+   "納期遅延の原因を人・手順・道具・環境に分けて整理",
+   "不良品の発生要因を区分ごとに書き出す"
+  ],
+  "situation": "「出荷ミスの多発」を右端の箱に書き、そこへ伸びる太い線から、人、作業方法、設備、材料などの枝を出し、それぞれに考えられる理由を書き込んで原因の候補を整理した。",
+  "confusable": [
+   "root_cause_analysis",
+   "pareto",
+   "scatter_diagram"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "histogram",
+  "ja": "ヒストグラム",
+  "en": "Histogram",
+  "abbr": "",
+  "aliases": [
+   "度数分布図"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "データをいくつかの区間に分け、各区間に入るデータの個数を棒の高さで表した図。分布の形やばらつきをつかむ。",
+  "formula": "",
+  "point": "分布の形を見る図。原因別に降順で並べ累積線を加えたものがパレート図。時系列の推移は管理図。",
+  "examples": [
+   "部品寸法の分布が中心からずれていないか確認",
+   "作業時間の分布の偏りを把握する"
+  ],
+  "situation": "100個の部品の寸法を測り、0.1mm刻みの区間ごとに該当する個数を数えて棒の高さで表した。山の形が左に偏っており、全体のばらつきの様子が一目で分かった。",
+  "confusable": [
+   "pareto",
+   "control_chart",
+   "check_sheet"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "scatter_diagram",
+  "ja": "散布図",
+  "en": "Scatter Diagram",
+  "abbr": "",
+  "aliases": [
+   "相関図"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "2つの変数の値の組を点として平面上に打ち、両者の間に相関関係があるかどうかを見る図。",
+  "formula": "",
+  "point": "2変数の関係を見る図。相関は因果関係を保証しない点にも注意する。",
+  "examples": [
+   "研修時間と欠陥数の関係を確認する",
+   "気温と製品不良率の関連を調べる"
+  ],
+  "situation": "開発者ごとの経験年数を横軸、担当モジュールの欠陥数を縦軸にとって点を打った。右下がりの傾向が見え、経験が長いほど欠陥が少ない関係がありそうだと分かった。",
+  "confusable": [
+   "fishbone",
+   "histogram",
+   "regression_analysis"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "check_sheet",
+  "ja": "チェックシート",
+  "en": "Check Sheet",
+  "abbr": "",
+  "aliases": [
+   "集計用紙",
+   "タリー・シート"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "データを現場で効率よく集めるため、項目ごとに発生を印や正の字で記録していく用紙。",
+  "formula": "",
+  "point": "データ収集の道具。集めたデータは、のちにパレート図などで分析する。",
+  "examples": [
+   "欠陥の種類ごとに発生時に印を付ける",
+   "時間帯ごとの問い合わせ件数を記録する"
+  ],
+  "situation": "検査担当者が、傷、汚れ、寸法不良などの不具合の種類を並べた用紙を持ち、見つけるたびに該当する欄に印を付けて件数を集めた。後でこの集計を分析に使う。",
+  "confusable": [
+   "pareto",
+   "histogram",
+   "statistical_sampling"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "flowchart",
+  "ja": "フローチャート",
+  "en": "Flowchart",
+  "abbr": "",
+  "aliases": [
+   "プロセス・フロー図",
+   "工程図"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "プロセスの手順や判断の分岐、流れを記号と矢印で図示したもの。品質問題が起きやすい箇所や無駄の発見に使う。",
+  "formula": "",
+  "point": "工程の流れと分岐を可視化する。原因を区分別に整理する特性要因図とは用途が異なる。",
+  "examples": [
+   "受注から出荷までの手順と承認の分岐を図示",
+   "不良が起きやすい工程を流れの中で特定する"
+  ],
+  "situation": "受付から納品までの作業を、四角の処理、ひし形の判断、矢印の流れで1枚に描き出した。承認待ちで差し戻しが繰り返される箇所が目に見え、改善点が分かった。",
+  "confusable": [
+   "fishbone",
+   "process_analysis",
+   "value_stream_mapping"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "statistical_sampling",
+  "ja": "統計的サンプリング",
+  "en": "Statistical Sampling",
+  "abbr": "",
+  "aliases": [
+   "抜取検査"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "母集団全体を調べる代わりに、その一部を代表として選んで検査し、全体の状態を推定すること。",
+  "formula": "",
+  "point": "全数検査が高価・破壊的・時間がかかる場合に使う。抜取りの頻度と規模は計画時に決める。",
+  "examples": [
+   "1000個の製品から50個を無作為に選んで検査",
+   "請求書の一部を抽出して誤りの率を推定"
+  ],
+  "situation": "出荷予定の1万個すべてを検査するのは時間も費用もかかりすぎるため、無作為に200個を選んで調べ、その結果からロット全体の不良率を推定することにした。",
+  "confusable": [
+   "attribute_sampling",
+   "variable_sampling",
+   "inspection"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "attribute_sampling",
+  "ja": "属性サンプリング",
+  "en": "Attribute Sampling",
+  "abbr": "",
+  "aliases": [
+   "計数抜取"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "抜き取った品について、合格か不合格か、適合か不適合かという二択で結果を判定する抜取検査。",
+  "formula": "",
+  "point": "結果が「合否」なら属性、連続的な数値の目盛りで測るなら変数サンプリング。",
+  "examples": [
+   "ネジが規格ゲージに入るかどうかで合否を判定",
+   "書類に押印漏れがあるかを確認"
+  ],
+  "situation": "抜き取った部品を検査用のゲージに通し、通れば合格、通らなければ不合格として数えた。寸法が何mmかは記録せず、合格品と不合格品の個数だけを集計した。",
+  "confusable": [
+   "variable_sampling",
+   "statistical_sampling",
+   "inspection"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "variable_sampling",
+  "ja": "変数サンプリング",
+  "en": "Variable Sampling",
+  "abbr": "",
+  "aliases": [
+   "計量抜取"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "抜き取った品の特性を、連続的な尺度で実際に測定し、その値で適合の程度を評価する抜取検査。",
+  "formula": "",
+  "point": "合否でなく「どれだけ」を数値で測る。属性サンプリングとの違いが問われる。",
+  "examples": [
+   "部品の寸法をmm単位で測定して記録する",
+   "画面の応答時間を秒数で記録する"
+  ],
+  "situation": "抜き取った部品の直径をマイクロメーターで測り、9.98mm、10.03mmのように一つずつ実測値を記録した。その平均とばらつきから工程の状態を評価した。",
+  "confusable": [
+   "attribute_sampling",
+   "statistical_sampling",
+   "control_chart"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "benchmarking",
+  "ja": "ベンチマーキング",
+  "en": "Benchmarking",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "自社のプロジェクトの実践や成果を、他社や他のプロジェクトの優れた事例と比較し、改善の着想や評価の基準を得ること。",
+  "formula": "",
+  "point": "比較対象は同業他社に限らず、社内の他プロジェクトや異業種でもよい。",
+  "examples": [
+   "業界トップ企業の欠陥率を品質目標の参考にする",
+   "社内の成功案件の工程と比較して改善点を探す"
+  ],
+  "situation": "品質目標を決めるにあたり、同業で評価の高い企業の欠陥率や、社内で最も成功した過去案件の進め方を調べて比較し、自分たちの目標値と改善策の参考にした。",
+  "confusable": [
+   "design_of_experiments",
+   "quality_metrics",
+   "lessons_learned_register"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "design_of_experiments",
+  "ja": "実験計画法",
+  "en": "Design of Experiments",
+  "abbr": "DOE",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "定義型",
+  "definition": "結果に影響を与える要因を特定し、その最適な組合せを見つけるため、複数の要因を同時に変えて効率よく試験を計画する統計的手法。",
+  "formula": "",
+  "point": "1つずつ要因を変えるのでなく、複数を体系的に組み合わせて試すのが特徴。",
+  "examples": [
+   "温度・圧力・時間の組合せを変えて最適条件を探す",
+   "画面設計の複数要素を組み合わせて試す"
+  ],
+  "situation": "製品の強度を高めるため、材料の配合、焼成温度、冷却時間の3つの条件を1つずつではなく体系的に組み合わせた少数の試験を計画し、どの条件が最も効くかを統計的に調べた。",
+  "confusable": [
+   "benchmarking",
+   "statistical_sampling",
+   "sensitivity_analysis"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "quality_audit",
+  "ja": "品質監査",
+  "en": "Quality Audit",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "プロジェクトの活動が組織や業界の品質方針・プロセス・手順に従っているかを確認する、体系的で独立した評価。",
+  "formula": "",
+  "point": "品質のマネジメントで行い、プロセスの遵守と改善点を見る。成果物そのものを調べるのは検査。",
+  "examples": [
+   "社内監査部門が手順の遵守状況を確認する",
+   "優れた実践を見つけて他チームと共有する"
+  ],
+  "situation": "社内の独立した部門がプロジェクトを訪れ、定められた品質の手順や規程どおりに作業が行われているかを確認し、守られていない手順の指摘と、他部署に広めたい良い実践の紹介を行った。",
+  "confusable": [
+   "inspection",
+   "risk_audit",
+   "manage_quality"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "inspection",
+  "ja": "検査",
+  "en": "Inspection",
+  "abbr": "",
+  "aliases": [
+   "レビュー",
+   "ウォークスルー"
+  ],
+  "domain": "process",
+  "area": "品質",
+  "type": "対比型",
+  "definition": "作業の成果物を直接調べたり測定したりして、文書化された基準に適合しているかどうかを判定すること。",
+  "formula": "",
+  "point": "成果物を直接調べる。品質のコントロールやスコープの妥当性確認で使う。プロセスを見るのは品質監査。",
+  "examples": [
+   "完成した部屋の寸法を図面と照合する",
+   "納品物を受入れ基準に照らして確認する"
+  ],
+  "situation": "完成した部品を一つずつ手に取って寸法を測り、外観を目で確かめ、図面に定められた基準に適合しているかを判定した。不適合品は工程に差し戻した。",
+  "confusable": [
+   "quality_audit",
+   "control_quality",
+   "verification"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "procurement_management_plan",
+  "ja": "調達マネジメント計画書",
+  "en": "Procurement Management Plan",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "調達をどう進め、管理するかを定めた計画書。契約形態、調達の時期、役割、独自見積りの要否、リスクへの対応方法などを含む。",
+  "formula": "",
+  "point": "調達全体の進め方を定める文書。個々の発注の作業内容は調達作業範囲記述書で示す。",
+  "examples": [
+   "使用する契約形態と承認の権限を定める",
+   "発注先選定のスケジュールを記載する"
+  ],
+  "situation": "外部調達を始める前に、どの品目をどの契約形態で発注するか、調達のスケジュール、法務部門と購買部門の役割分担、契約後の管理方法を1つの文書にまとめた。",
+  "confusable": [
+   "procurement_sow",
+   "make_or_buy",
+   "source_selection_criteria"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "make_or_buy",
+  "ja": "内外製分析",
+  "en": "Make-or-Buy Analysis",
+  "abbr": "",
+  "aliases": [
+   "自製か購入かの分析",
+   "メイク・オア・バイ分析"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "状況判断型",
+  "definition": "作業や成果物を自社で作るか、外部から購入・調達するかを判断するための分析。コストに加え、能力、リスク、戦略性などを考慮する。",
+  "formula": "",
+  "point": "直接費と間接費、自社の能力、機密保持やリスクを総合判断。調達の最初の意思決定。",
+  "examples": [
+   "社内で開発するか市販ソフトを購入するかを比較",
+   "自社にない専門技術を外部委託するか検討する"
+  ],
+  "situation": "新システムの認証機能を、社内の開発者で一から作るか、市販の製品を購入して組み込むかを、費用、社内の技術力、納期、将来の保守の観点で比較して決めることにした。",
+  "confusable": [
+   "procurement_management_plan",
+   "procurement_sow",
+   "independent_estimate"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "procurement_sow",
+  "ja": "調達作業範囲記述書（SOW）",
+  "en": "Procurement Statement of Work",
+  "abbr": "SOW",
+  "aliases": [
+   "作業範囲記述書",
+   "作業記述書"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "調達する製品やサービス、成果の内容を、候補の売り手が提供可能かどうか判断できるだけの詳細さで記述した文書。",
+  "formula": "",
+  "point": "物品や成果物の調達で使う。サービス提供が中心の委託では委託事項（TOR）を使うことがある。",
+  "examples": [
+   "発注するシステムの機能と納品物を記述",
+   "据付工事の作業範囲と品質要件を記す"
+  ],
+  "situation": "発注に先立ち、外部に作らせる部品の仕様、数量、納品場所、品質の要件を、候補企業が自社で対応できるかを判断できる程度まで詳しく書いた文書を作成し、依頼書に添付した。",
+  "confusable": [
+   "tor",
+   "rfp",
+   "project_scope"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "tor",
+  "ja": "委託事項（TOR）",
+  "en": "Terms of Reference",
+  "abbr": "TOR",
+  "aliases": [
+   "業務指示書"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "サービスの調達で使われる、委託する業務の内容、実施すべき作業、守るべき基準、報告の要件などを示す文書。",
+  "formula": "",
+  "point": "サービスの委託に使うのが特徴。物品や成果物が中心ならSOWを使う。",
+  "examples": [
+   "コンサルタントに委託する調査業務の範囲を定める",
+   "研修講師に依頼する業務と報告内容を示す"
+  ],
+  "situation": "外部のコンサルタントに市場調査を依頼するにあたり、調査で行うべき業務、従うべき基準、中間報告と最終報告の内容と時期を記した文書を作成した。",
+  "confusable": [
+   "procurement_sow",
+   "rfp"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "rfi",
+  "ja": "情報提供依頼書（RFI）",
+  "en": "Request for Information",
+  "abbr": "RFI",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "売り手の能力や、市場にある製品・サービスについての情報を集めるために、候補企業に情報の提供を求める文書。",
+  "formula": "",
+  "point": "正式な提案や見積りの前段階。情報収集が目的で、価格や詳細な解決策の提案は求めない。",
+  "examples": [
+   "どの企業がクラウド移行の実績を持つか尋ねる",
+   "市場の技術動向と対応可能な企業を把握する"
+  ],
+  "situation": "どのような製品が市場にあり、どの企業がこの分野の実績を持つのかがまだ分からないため、候補になりそうな企業に会社概要と技術力についての資料を出すよう依頼した。",
+  "confusable": [
+   "rfp",
+   "rfq",
+   "bidder_conference"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "rfp",
+  "ja": "提案依頼書（RFP）",
+  "en": "Request for Proposal",
+  "abbr": "RFP",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "複雑な課題や要件に対して、候補の売り手に解決策や進め方、価格を含む提案の提出を求める文書。",
+  "formula": "",
+  "point": "解決策の提案が欲しいときに使う。価格だけで決まる標準品ならRFQ、情報収集ならRFI。",
+  "examples": [
+   "業務システム刷新の構築方法と体制の提案を求める",
+   "複数の手法がありうる研究開発の提案を募る"
+  ],
+  "situation": "業務改革を伴うシステム刷新で、どのような技術と体制で実現するかは各社の知恵に委ねたい。そこで要件を示したうえで、実現方法、体制、価格を含む提案書の提出を求めた。",
+  "confusable": [
+   "rfq",
+   "rfi",
+   "procurement_sow"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "rfq",
+  "ja": "見積依頼書（RFQ）",
+  "en": "Request for Quotation",
+  "abbr": "RFQ",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "仕様が明確な標準的な製品やサービスについて、候補の売り手に主に価格の見積りの提示を求める文書。",
+  "formula": "",
+  "point": "価格が主な決め手の標準品で使う。解決策の提案を求めるRFPと区別する。",
+  "examples": [
+   "型番指定のノートPC100台の価格を求める",
+   "規格品の資材の単価を複数社に尋ねる"
+  ],
+  "situation": "型番を指定したノートパソコン200台を購入するため、複数の販売会社に単価、納期、支払条件を示してもらい、最も有利な条件の会社を選ぶことにした。",
+  "confusable": [
+   "rfp",
+   "rfi",
+   "ffp"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "bidder_conference",
+  "ja": "入札説明会",
+  "en": "Bidder Conference",
+  "abbr": "",
+  "aliases": [
+   "業者説明会",
+   "入札前会議",
+   "プレ入札会議"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "状況判断型",
+  "definition": "提案や入札の提出前に、買い手が候補の売り手全員を集めて調達内容を説明し、質問に答える会合。",
+  "formula": "",
+  "point": "全社に同じ情報を公平に与えるのが目的。特定企業だけに個別に情報を渡すのは不適切。",
+  "examples": [
+   "質問と回答を議事録にして全参加企業に配布",
+   "参加企業が同じ条件で提案できるよう説明する"
+  ],
+  "situation": "提案書の締切前に、応募を検討している全企業を1か所に集めて調達の内容を説明し、出た質問への回答は全社に同じ内容で文書配布した。特定の企業だけに個別の説明はしなかった。",
+  "confusable": [
+   "rfp",
+   "source_selection_criteria",
+   "rfi"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "source_selection_criteria",
+  "ja": "発注先選定基準",
+  "en": "Source Selection Criteria",
+  "abbr": "",
+  "aliases": [
+   "評価基準"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "売り手の提案を評価し、発注先を選ぶために使う基準。技術力、実績、価格、体制などの評価項目と重みを含む。",
+  "formula": "",
+  "point": "価格だけでなく複数の観点で評価する。客観性のため提案依頼前に決めておく。",
+  "examples": [
+   "技術40点、実績30点、価格30点で採点する",
+   "類似案件の実績を必須条件にする"
+  ],
+  "situation": "提案書の受付前に、技術的な理解度、類似案件の実績、プロジェクト体制、価格を評価項目とし、それぞれの配点を決めておいた。届いた提案はこの表に沿って採点した。",
+  "confusable": [
+   "independent_estimate",
+   "bidder_conference",
+   "multicriteria_decision"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "independent_estimate",
+  "ja": "独自見積り",
+  "en": "Independent Cost Estimate",
+  "abbr": "",
+  "aliases": [
+   "独立見積り",
+   "社内見積り"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "売り手の提案価格が妥当かを判断するため、買い手側が自ら、または外部の専門家に依頼して作成するコストの見積り。",
+  "formula": "",
+  "point": "提案価格との大きな差は、SOWの不備や誤解のサインとして確認のきっかけになる。",
+  "examples": [
+   "自社で概算した工事費と各社の入札額を比べる",
+   "外部の積算専門家に適正価格を算出してもらう"
+  ],
+  "situation": "提案が届く前に、発注する作業の費用を自社の担当者が積算しておいた。ある会社の価格がそれより4割も低かったため、作業範囲の理解に誤りがないか確認した。",
+  "confusable": [
+   "source_selection_criteria",
+   "make_or_buy",
+   "bottom_up_estimating"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "ffp",
+  "ja": "完全定額契約（FFP）",
+  "en": "Firm Fixed Price Contract",
+  "abbr": "FFP",
+  "aliases": [
+   "確定定額契約"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "契約時に価格が確定し、作業範囲が変わらない限り価格は変わらない契約。コスト超過のリスクは売り手が負う。",
+  "formula": "",
+  "point": "買い手に最もリスクが小さい形態。範囲が明確な場合に適し、範囲変更には追加費用がかかる。",
+  "examples": [
+   "仕様が固まった社内システムを一括価格で発注",
+   "決まった設計で建物の建設を請け負う"
+  ],
+  "situation": "仕様が詳細まで固まっていたため、総額1,000万円で発注する契約を結んだ。売り手の作業がどれだけかかっても、仕様に変更がない限り支払額は変わらない。",
+  "confusable": [
+   "fpif",
+   "fixed_price",
+   "cpff"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "fpif",
+  "ja": "定額インセンティブ・フィー契約（FPIF）",
+  "en": "Fixed Price Incentive Fee Contract",
+  "abbr": "FPIF",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "数式型",
+  "definition": "定額を基本としつつ、目標コストからの差を買い手と売り手が分担比率で分け合う契約。支払いには上限価格がある。",
+  "formula": "支払額 = 実コスト + 目標利益 +（目標コスト − 実コスト）× 売り手分担比率（上限価格まで）",
+  "point": "差異を分担比率で配分し、上限価格を超えた分は売り手が全額負担する。総負担点の計算とセットで出る。",
+  "examples": [
+   "目標コストを下回った節約分を70/30で分け合う",
+   "上限価格を超えたコストは売り手が負担する"
+  ],
+  "situation": "目標コスト、目標利益、分担比率80対20、上限価格を定めた契約を結んだ。実コストが目標を下回れば節約分を比率で分けるが、支払額は上限価格を超えない。",
+  "confusable": [
+   "pta",
+   "cpif",
+   "ffp"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "fpepa",
+  "ja": "経済価格調整付き定額契約（FPEPA）",
+  "en": "Fixed Price with Economic Price Adjustment Contract",
+  "abbr": "FPEPA",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "定額契約に、インフレや原材料価格などの経済状況の変化に応じて、あらかじめ定めた指標に基づき価格を調整する条項を加えた契約。",
+  "formula": "",
+  "point": "長期契約で物価変動のリスクに備える形態。調整は事前に合意した公的指数などに基づく。",
+  "examples": [
+   "5年間の保守契約で物価指数に応じ毎年単価を改定",
+   "鋼材価格の指数に連動して建設費を調整する"
+  ],
+  "situation": "5年に及ぶ長期の供給契約のため、基本価格は固定とし、毎年、公的な物価指数の変動に合わせて単価を見直す条項を加えた。指数の種類と計算方法は契約時に合意した。",
+  "confusable": [
+   "ffp",
+   "fpif",
+   "fixed_price"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "cpff",
+  "ja": "実費プラス定額フィー契約（CPFF）",
+  "en": "Cost Plus Fixed Fee Contract",
+  "abbr": "CPFF",
+  "aliases": [
+   "コスト・プラス定額フィー契約"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "売り手の許容される実費を全額支払い、加えて当初の見積りコストを基に算定した一定額のフィーを支払う契約。",
+  "formula": "",
+  "point": "フィーは実コストが増えても変わらない（範囲変更時を除く）。コスト超過のリスクは買い手が負う。",
+  "examples": [
+   "研究開発を実費精算とし、フィーは当初見積りの10%で固定",
+   "範囲が不明確な調査業務を実費払いで委託"
+  ],
+  "situation": "作業範囲がはっきりしない研究業務のため、かかった費用はすべて精算し、それとは別に当初見積りの1割に当たる金額を報酬として支払う契約にした。費用が膨らんでもこの報酬額は変わらない。",
+  "confusable": [
+   "cpif",
+   "cpaf",
+   "cost_reimbursable"
+  ],
+  "tier": 1
+ },
+ {
+  "id": "cpif",
+  "ja": "実費プラス・インセンティブ・フィー契約（CPIF）",
+  "en": "Cost Plus Incentive Fee Contract",
+  "abbr": "CPIF",
+  "aliases": [
+   "コスト・プラス・インセンティブ・フィー契約"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "売り手の許容される実費を支払い、さらに目標コストなどの達成度に応じて、事前に定めた分担比率でフィーを増減させる契約。",
+  "formula": "",
+  "point": "目標からの差を分担比率で配分する点はFPIFと同じだが、実費は支払われ上限価格はない。",
+  "examples": [
+   "実コストが目標を下回れば節約額の一部を報酬に上乗せ",
+   "超過時は分担比率に従い報酬が減る"
+  ],
+  "situation": "かかった費用は精算することにしたうえで、目標コストを決め、実コストがそれを下回れば差額の2割を売り手の報酬に加え、上回れば同じ割合で報酬を減らす取り決めにした。",
+  "confusable": [
+   "cpff",
+   "cpaf",
+   "fpif"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "cpaf",
+  "ja": "実費プラス・アワード・フィー契約（CPAF）",
+  "en": "Cost Plus Award Fee Contract",
+  "abbr": "CPAF",
+  "aliases": [
+   "コスト・プラス・アワード・フィー契約"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "売り手の許容される実費を支払い、さらに買い手が定めた評価基準に基づく満足度の判断で報奨フィーを決める契約。",
+  "formula": "",
+  "point": "報奨の判断は買い手の主観的評価に委ねられ、通常、売り手は異議を申し立てられない。",
+  "examples": [
+   "顧客満足度や対応の質を買い手が評価し報奨を決める",
+   "四半期ごとの評価に応じて報奨額を支払う"
+  ],
+  "situation": "費用は精算したうえで、売り手の仕事ぶりを買い手が四半期ごとに、品質、対応の迅速さ、協調性の観点から評価し、その結果で報奨額を決める契約にした。評価への異議は認めない。",
+  "confusable": [
+   "cpif",
+   "cpff",
+   "cost_reimbursable"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "pta",
+  "ja": "総負担点（PTA）",
+  "en": "Point of Total Assumption",
+  "abbr": "PTA",
+  "aliases": [
+   "総負担ポイント"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "数式型",
+  "definition": "定額インセンティブ・フィー契約で、これを超えるとコスト超過分を売り手がすべて負担することになるコストの水準。",
+  "formula": "PTA =（上限価格 − 目標価格）÷ 買い手の分担比率 + 目標コスト",
+  "point": "これを超えるコスト増は全額売り手負担。分担比率は買い手側の比率を使う点に注意。",
+  "examples": [
+   "上限価格と目標価格の差を買い手比率で割り目標コストに加える",
+   "超過分を売り手が負う境目を契約時に確認する"
+  ],
+  "situation": "上限価格と目標価格、分担比率が決まった契約で、実コストがどの水準を超えると、そこから先の超過分を売り手が一手に引き受けることになるのかを計算した。",
+  "confusable": [
+   "fpif",
+   "fixed_price",
+   "cpif"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "claims_administration",
+  "ja": "クレーム管理",
+  "en": "Claims Administration",
+  "abbr": "",
+  "aliases": [
+   "請求管理",
+   "クレーム・アドミニストレーション"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "状況判断型",
+  "definition": "買い手と売り手が変更の有無や補償の額について合意できない、争いのある変更（クレーム）を記録し、処理し、解決すること。",
+  "formula": "",
+  "point": "まず当事者間の交渉で解決を図るのが原則。合意できなければADR、最後の手段が訴訟。",
+  "examples": [
+   "追加作業の費用負担をめぐる請求を記録し交渉",
+   "合意できない請求を調停に付す"
+  ],
+  "situation": "売り手が「仕様変更による追加作業だ」として費用を請求したが、買い手は契約の範囲内だと主張して合意できない。PMはこの請求を記録し、まず双方での交渉による解決を図った。",
+  "confusable": [
+   "adr",
+   "change_request",
+   "procurement_audit"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "adr",
+  "ja": "代替紛争解決（ADR）",
+  "en": "Alternative Dispute Resolution",
+  "abbr": "ADR",
+  "aliases": [
+   "裁判外紛争解決手続"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "契約上の紛争を、訴訟によらず、中立の第三者による調停や仲裁などの手続きで解決する方法。",
+  "formula": "",
+  "point": "交渉で解決できないときに使い、訴訟は最後の手段。調停の結論は拘束力がなく、仲裁の判断には拘束力がある。",
+  "examples": [
+   "第三者の調停人を交えて請求額の折り合いを付ける",
+   "契約で定めた仲裁機関に判断を委ねる"
+  ],
+  "situation": "当事者間の交渉では支払額の合意に至らなかったため、裁判に持ち込む前に、契約で定めておいた中立の第三者に間に入ってもらい、解決を図ることにした。",
+  "confusable": [
+   "claims_administration",
+   "negotiation",
+   "force_majeure"
+  ],
+  "tier": 2
+ },
+ {
+  "id": "procurement_audit",
+  "ja": "調達監査",
+  "en": "Procurement Audit",
+  "abbr": "",
+  "aliases": [],
+  "domain": "process",
+  "area": "調達",
+  "type": "対比型",
+  "definition": "調達の計画から契約の管理までのプロセスを体系的に見直し、成功事例や改善点を見つけて教訓とする評価。",
+  "formula": "",
+  "point": "調達プロセスそのものの評価が対象。売り手の成果物を確認する検査とは区別する。",
+  "examples": [
+   "契約終了後に選定から検収までの手順を振り返る",
+   "調達規程の遵守状況を確認し改善点を記録する"
+  ],
+  "situation": "外部委託の契約が完了した後、発注先の選定から契約の管理、検収までの一連の手順を体系的に見直し、うまくいった点と改善すべき点をまとめて他の案件に役立てた。",
+  "confusable": [
+   "quality_audit",
+   "risk_audit",
+   "claims_administration"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "force_majeure",
+  "ja": "不可抗力",
+  "en": "Force Majeure",
+  "abbr": "",
+  "aliases": [
+   "フォース・マジュール"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "天災や戦争など、当事者が予見も制御もできない事象。これにより履行できない場合の責任の扱いを契約の条項で定める。",
+  "formula": "",
+  "point": "通常、不可抗力による遅延や不履行は免責とされる。どの事象が該当するかは契約で定める。",
+  "examples": [
+   "大地震で工場が被災し納期を守れなかった",
+   "戦争による輸送停止で部材が届かない"
+  ],
+  "situation": "契約期間中に大規模な地震が発生し、売り手の工場が操業できなくなって納期を守れなかった。契約には、こうした予見も制御もできない事象による遅延は責任を問わないとの条項があった。",
+  "confusable": [
+   "adr",
+   "risk_transfer"
+  ],
+  "tier": 3
+ },
+ {
+  "id": "letter_of_intent",
+  "ja": "基本合意書",
+  "en": "Letter of Intent",
+  "abbr": "LOI",
+  "aliases": [
+   "趣意書",
+   "発注内示書"
+  ],
+  "domain": "process",
+  "area": "調達",
+  "type": "定義型",
+  "definition": "正式な契約の締結に先立ち、買い手が契約を結ぶ意向を売り手に示す文書。通常、それ自体は契約としての拘束力を持たない。",
+  "formula": "",
+  "point": "契約ではない点が要点。売り手は正式契約前の着手に慎重であるべき。",
+  "examples": [
+   "正式契約の前に発注予定である旨を伝える",
+   "契約交渉中に双方の主要条件を確認する"
+  ],
+  "situation": "正式な契約書の締結には法務の審査があと1か月かかる。それまでの間、買い手は売り手に対し、この会社と契約を結ぶ意向であることを示す文書を先に渡した。",
+  "confusable": [
+   "procurement_sow",
+   "fixed_price"
+  ],
+  "tier": 3
+ }
+]
