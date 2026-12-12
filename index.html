@@ -10,34 +10,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PMP用語">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffe94a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1c07" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#06102a">
 <meta name="claude:search" content="PMP試験の用語を間隔反復で覚える学習アプリ。用語の定義を思い出してから答えを確認し、確信度と自己評価を入れると、試験日から逆算して次の復習日が決まる。状況文から用語を選ぶ4択や、確信度のずれと取り違えの分析もある。単語帳、フラッシュカード、Anki風の暗記ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
 <style>
 /* 見た目の元：紙の単語カード、蛍光ペン、赤シート、スタンプカード */
-:root{
-  --desk:#ffffff; --paper:#ffffff; --sess:#ecebe6; --ink:#161616; --muted:#5f5f5f; --line:#d6d6d6; --rule:#161616;
-  --hl:#ffe94a; --mark:#ffe94a; --soft:#fff5b8;
-  --red:#c8361c; --sheet:#c8361c;
-  --ok:#1d7443; --ok-soft:#ddf0e3; --ng:#c8361c; --ng-soft:#fbe3dc; --warn:#7a5d00; --warn-soft:#fff5b8;
-  --band:#ffe94a; --band-ink:#161616; --band-sub:#3b3612;
+:root{   /* 配色：深い紺の下地に、赤と黄の差し色（モータースポーツ風）。明暗どちらの設定でも同じ */
+  --desk:#0b1530; --paper:#13214a; --sess:#081029; --ink:#ffffff; --muted:#a8b3d1; --line:#2a3a6a; --rule:#4a5d96;
+  --hl:#ffc906; --mark:#ffc906; --soft:#1c2f63;
+  --red:#ff1e48; --go:#e4002b; --sheet:#e4002b;
+  --ok:#34d27f; --ok-soft:#0f3a2c; --ng:#ff4d6d; --ng-soft:#3f1326; --warn:#ffc906; --warn-soft:#2a2b2a;
+  --band:#06102a; --band-ink:#ffffff; --band-sub:#c3cbe3;
   --ui:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
-  --hand:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;
-  color-scheme:light;
+  --num:"Barlow Condensed","Arial Narrow",var(--ui);
+  --hand:var(--ui);
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --desk:#121212; --paper:#1d1d1d; --sess:#0a0a0a; --ink:#ececec; --muted:#a6a6a6; --line:#343434; --rule:#d9d9d9;
-  --mark:#5a5000; --soft:#2e2a0c; --red:#ff8a6b; --sheet:#ff8a6b;
-  --ok:#7fd49f; --ok-soft:#14301e; --ng:#ff8a6b; --ng-soft:#3a1c15; --warn:#f0cf5a; --warn-soft:#2e2a0c;
-  --band:#1f1c07; --band-ink:#ffe94a; --band-sub:#d8d2a8; color-scheme:dark; } }
-:root[data-theme="dark"]{
-  --desk:#121212; --paper:#1d1d1d; --sess:#0a0a0a; --ink:#ececec; --muted:#a6a6a6; --line:#343434; --rule:#d9d9d9;
-  --mark:#5a5000; --soft:#2e2a0c; --red:#ff8a6b; --sheet:#ff8a6b;
-  --ok:#7fd49f; --ok-soft:#14301e; --ng:#ff8a6b; --ng-soft:#3a1c15; --warn:#f0cf5a; --warn-soft:#2e2a0c;
-  --band:#1f1c07; --band-ink:#ffe94a; --band-sub:#d8d2a8; color-scheme:dark; }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--desk);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -188,6 +178,57 @@ tr:last-child td{border-bottom:0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw}
 @media (max-width:420px){.term{font-size:27px}.big{font-size:36px}.grades .btn{font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.bar>i,.progress>i{transition:width .3s}}
+/* ===== モータースポーツ風の上書き ===== */
+.band{position:relative;overflow:hidden;background:var(--band);border-bottom:3px solid var(--go)}
+.band::after{content:"";position:absolute;top:0;bottom:0;right:-30px;width:110px;transform:skewX(-18deg);pointer-events:none;
+  background:linear-gradient(90deg, transparent 0 18px, var(--go) 18px 40px, transparent 40px 50px, var(--hl) 50px 56px, transparent 56px)}
+.band .in{position:relative;z-index:1;padding-right:calc(max(20px, env(safe-area-inset-right)) + 64px)}
+.band .count b{font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(96px, 30vw, 150px);letter-spacing:0;line-height:.85}
+.band .count span{color:var(--hl);font-size:22px}
+.band .sub{letter-spacing:.02em}
+.band .streak strong{color:var(--hl);font-family:var(--num);font-style:italic;font-size:24px;font-weight:800}
+.card{border-top:1px solid var(--line);padding-top:16px}
+.card h2{display:inline-flex;align-items:center;gap:10px;background:none;padding:0;font-size:17px}
+.card h2::before{content:"";width:16px;height:12px;background:var(--go);transform:skewX(-20deg);flex:none}
+.stat .n,.big,.week span:first-child,.dom .v{font-family:var(--num);font-style:italic;font-weight:800;letter-spacing:.01em}
+.stat .n{font-size:38px;line-height:1}
+.big{font-size:60px}
+.btn{border:1.5px solid var(--rule);background:transparent;color:var(--ink);border-radius:3px}
+.btn.primary{background:var(--go);border-color:var(--go);color:#fff;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border-radius:0}
+@media (hover:hover){.btn:not(:disabled):hover{box-shadow:none;border-color:var(--ink)}.btn.primary:not(:disabled):hover{background:#ff0a3a}}
+nav.tabs{background:var(--band);border-top:1px solid var(--line)}
+nav.tabs button[aria-current="page"]{color:#fff;background:transparent;box-shadow:inset 0 3px 0 var(--go)}
+.actionbar{background:var(--band);border-top:1px solid var(--line)}
+.flash{background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:none;border-top:4px solid var(--go);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.flash::before{display:none}
+.flash .qhead,.flash .progress{margin-left:0}
+.term{font-weight:700;letter-spacing:.01em}
+.ink{color:#fff;font-weight:400}
+.sheet{border-color:var(--line)}
+.sheet .lab{color:#fff;letter-spacing:.05em}
+.progress{background:var(--line)}.progress>i{background:var(--hl)}
+.bar{border:1px solid var(--rule);border-radius:0;background:var(--sess)}
+.bar>i{background:linear-gradient(90deg,var(--go),#ff4b6b)}
+.week b{background:var(--hl);border-radius:0;width:46%}
+.chip{background:var(--go);border-color:var(--go);color:#fff;border-radius:2px}
+.chip.g{background:transparent;color:var(--muted);border-color:var(--line)}
+.grades .btn.sug{background:var(--hl);border-color:var(--hl);color:#0b1530}
+.grades .btn.again{border-color:var(--ng);color:var(--ng)}
+.opt{border-color:var(--line);color:var(--ink)}
+.opt.sel{border-color:var(--hl);background:var(--soft)}
+.point{border-left-color:var(--go)}
+.banner{border-left-color:var(--hl);background:#1a2650;color:var(--ink)}
+.banner.err{border-left-color:var(--ng);background:var(--ng-soft)}
+.stamps .d{border-color:var(--line);border-radius:2px;background:var(--paper)}
+.stamps .d.today{border:2px solid var(--hl)}
+.stamps .d.future{background:transparent}
+.stamps .d .n{font-family:var(--num);font-style:italic;font-weight:600;font-size:12px}
+.hanko{color:var(--red)}
+.field input,textarea{background:var(--sess);border-color:var(--line);border-radius:3px}
+.presets .btn[aria-pressed="true"]{border-color:var(--hl);background:var(--soft)}
+.toast{background:var(--hl);color:#0b1530;font-weight:700;border-radius:2px}
+details.memo summary{color:var(--hl)}
+input[type=date],input[type=time]{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -402,7 +443,7 @@ function hanko(kind, seed = 0){
     let sp = ''; for (let i = 0; i <= 120; i++){ const t = i / 120; const a = t * Math.PI * 2 * 2.3; const r = 3 + 24 * t; sp += (i ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (50 + r * Math.sin(a)).toFixed(1); }
     body = `<path d="${o}Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="${sp}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
   } else {
-    body = `<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="600" font-family="Klee One, serif" fill="currentColor">済</text>`;
+    body = `<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="600" font-family="BIZ UDPGothic, sans-serif" fill="currentColor">済</text>`;
   }
   const w = document.createElement('span');
   w.innerHTML = `<svg class="hanko" viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate(${rot}deg)">${body}</svg>`;

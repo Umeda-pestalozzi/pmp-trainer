@@ -65,29 +65,29 @@ sub('<title>PMP用語トレーナー</title>', '''<title>PMP用語トレーナ�
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PMP用語">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffe94a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1c07" media="(prefers-color-scheme: dark)">''')
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#06102a">''')
 (web/'index.html').write_text(w, encoding='utf-8')
 shutil.copy(root/'dist/terms.json', web/'terms.json')
 shutil.copy(FSRS_SRC, web/'fsrs.js')
 (web/'manifest.webmanifest').write_text(json.dumps({
   "name":"PMP用語トレーナー","short_name":"PMP用語","lang":"ja","start_url":"./","scope":"./","display":"standalone",
-  "background_color":"#ffe94a","theme_color":"#ffe94a",
+  "background_color":"#0b1530","theme_color":"#06102a",
   "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},
            {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}, ensure_ascii=False, indent=1), encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
 import math
-for size in (180, 192, 512):   # 蛍光ペンの黄色に黒の「PMP」、右下に赤い花丸
-    S4 = size*4; im = Image.new('RGB', (S4, S4), '#ffe94a'); d = ImageDraw.Draw(im)
+for size in (180, 192, 512):   # 紺の地に白の斜体「PMP」、赤と黄の斜めライン
+    S4 = size*4; im = Image.new('RGB', (S4, S4), '#0b1530'); d = ImageDraw.Draw(im)
+    def band(x0, w, col):
+        sk = S4*0.42; d.polygon([(x0, S4), (x0+w, S4), (x0+w+sk, 0), (x0+sk, 0)], fill=col)
+    band(S4*0.50, S4*0.07, '#e4002b'); band(S4*0.60, S4*0.025, '#ffc906')
+    txt = Image.new('L', (S4, S4), 0); td = ImageDraw.Draw(txt)
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(S4*0.30))
-    bb = d.textbbox((0,0), 'PMP', font=f); tw, th = bb[2]-bb[0], bb[3]-bb[1]
-    d.text(((S4-tw)/2 - bb[0], S4*0.40 - th/2 - bb[1]), 'PMP', font=f, fill='#161616')
-    cx, cy, R = S4*0.70, S4*0.72, S4*0.15; w = int(S4*0.022)
-    pts = [(cx + (R*(0.83+0.17*abs(math.sin(a*4.5))))*math.cos(a), cy + (R*(0.83+0.17*abs(math.sin(a*4.5))))*math.sin(a)) for a in [i/360*2*math.pi for i in range(361)]]
-    d.line(pts, fill='#c8361c', width=w, joint='curve')
-    sp = [(cx + (R*0.08 + R*0.6*t)*math.cos(t*2.3*2*math.pi), cy + (R*0.08 + R*0.6*t)*math.sin(t*2.3*2*math.pi)) for t in [i/150 for i in range(151)]]
-    d.line(sp, fill='#c8361c', width=w, joint='curve')
+    bb = td.textbbox((0,0), 'PMP', font=f); tw, th = bb[2]-bb[0], bb[3]-bb[1]
+    td.text(((S4-tw)/2 - bb[0], (S4-th)/2 - bb[1]), 'PMP', font=f, fill=255)
+    k = 0.2; txt = txt.transform((S4, S4), Image.AFFINE, (1, k, -k*S4/2, 0, 1, 0), Image.BICUBIC)   # 斜体にする
+    im.paste('white', (0, 0), txt)
     im.resize((size, size), Image.LANCZOS).save(web/f'icon-{size}.png')
 files = ['./', 'index.html', 'terms.json', 'fsrs.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
 ver = hashlib.sha256(b''.join((web/f).read_bytes() for f in files[1:])).hexdigest()[:10]
