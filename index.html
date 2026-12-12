@@ -275,7 +275,7 @@ const KIND_JA = {def:'定義を思い出す', rev:'用語を思い出す', sit:'
 const CONF_JA = {1:'わからない', 2:'たぶん', 3:'自信あり'};
 const ROLLOVER_H = 4;          // 1日の区切りは午前4時
 const SEC_PER_CARD = 20;       // 1枚あたりの目安秒数
-const VIEWS_PER_NEW = 6;       // 新規1語が初日〜数日で生む表示回数の目安
+const VIEWS_PER_NEW = 4;       // 新規1語が初日に生む表示回数の目安（初見・1分後・10分後＋余裕1）。翌日以降の復習は dueReviews で別に数える
 const LEECH_LAPSES = 5;
 const COMEBACK_NEW = 3;        // 休み明けの日に入れる新しい用語の数
 const MIN_STAMP = 5;           // この数だけ答えた日にスタンプを押す（「まず5問だけ」と同じ数）        // この回数忘れたら作り直し候補
@@ -567,7 +567,7 @@ function daysLeft(){ return dayDiff(dayKey(), examKey()); }
 function scheduler(){
   const left = daysLeft();
   return F.fsrs(F.generatorParameters({
-    request_retention: left <= FINAL_DAYS ? 0.95 : 0.90,
+    request_retention: left <= FINAL_DAYS ? 0.95 : left > NEW_STOP_DAYS ? 0.85 : 0.90,   // 導入期は間隔を広めにして多くの語に触れ、仕上げ期・直前期で引き上げる
     maximum_interval: Math.max(1, left - 2),     // 試験の2日前までに必ず次の復習が来る
     enable_fuzz: true,
   }));
@@ -629,7 +629,7 @@ function newCandidates(){
     if (clash) continue;              // 混同しやすい相手を2日以内に導入していたら後回し
     out.push({note:id, kind:'def'}); recentIntro.set(id, today); quota--;
   }
-  const nq = newQuota();   // 逆方向と状況カードの解放：1日あたりの上限から、今日すでに解放した分を引く
+  const nq = newQuota();   // 状況カード（重要度1の語だけ）の解放：1日あたりの上限から、今日すでに解放した分を引く
   const unlockedToday = Object.values(S.cards).filter(r => r.kind !== 'def' && firstDay(r) === today).length;
   const unlockCap = nq.reason === 'stopped' ? 10 : nq.reason === 'comeback' || nq.reason === 'manual' && !nq.pace ? 3 : Math.max(3, Math.min(nq.pace || 0, 8, (nq.byTime ?? 0) + 3));
   let extra = unlockCap - unlockedToday;
@@ -638,8 +638,8 @@ function newCandidates(){
     if (extra <= 0) break;
     if (r.kind !== 'def' || r.suspended || touched.has(r.note)) continue;
     const t = BY_ID[r.note]; if (!t) continue;
-    if (!S.cards[cardId(r.note,'rev')] && firstDay(r) && firstDay(r) < today && aged(r, 12)){ out.push({note:r.note, kind:'rev'}); extra--; continue; }
-    if (t.situation && !S.cards[cardId(r.note,'sit')] && (r.okDays || []).length >= 2 && aged(r, 36)){ out.push({note:r.note, kind:'sit'}); extra--; }
+    // 逆方向（説明→用語）カードは新しく作らない。以前に作ったものは記録どおり復習が続く
+    if (t.situation && (t.tier || 1) === 1 && !S.cards[cardId(r.note,'sit')] && (r.okDays || []).length >= 2 && aged(r, 36)){ out.push({note:r.note, kind:'sit'}); extra--; }
   }
   return out;
 }
