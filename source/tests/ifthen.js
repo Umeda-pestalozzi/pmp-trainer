@@ -75,7 +75,10 @@ await p.clock.runFor(Date.parse('2026-12-14T09:00:00+09:00')-await p.evaluate(()
 ok(await p.locator('.ifcard').count()===0,'朝の予定の2時間後より前なのに出た');
 await p.clock.runFor(45*60e3);await open();
 const t3=await p.locator('.ifcard').innerText().catch(()=>'');console.log('morning card:',t3.replace(/\n/g,' / '));
-ok(t3.includes('もしやる気が出ないなら、翌朝に5問。今夜できるなら、5問だけでも。'),'朝の予定の2時間後に出ない、または翌朝の計画の添え書きがない');
+ok(t3.includes('もしやる気が出ないなら、翌朝に5問。')&&!t3.includes('今夜できるなら'),'朝の予定の2時間後に出ない、または朝なのに「今夜できるなら」が出た');
+await p.clock.runFor(Date.parse('2026-12-14T18:30:00+09:00')-await p.evaluate(()=>Date.now()));await open();
+const t4=await p.locator('.ifcard').innerText().catch(()=>'');
+ok(t4.includes('もしやる気が出ないなら、翌朝に5問。今夜できるなら、5問だけでも。'),'夕方に翌朝の計画の添え書きがない');
 await p.click('#tab-settings');
 // 5) 書き出しファイル：あり・なし・壊れた形のどれでも読み込める
 const r=await p.evaluate(()=>{const mk=s=>({app:'pmp-trainer',format:1,data:{'pmpv1:cards':'{}','pmpv1:settings':JSON.stringify(s)}});

@@ -29,7 +29,7 @@ await open();
 ok(await card()===0,'初めて開いた日に先週のふりかえりが出た');
 // 先週：水〜日の5日（12/9〜12/13）
 let last=0;
-for(let d=0;d<5;d++){ if(d)await nextDay(); last+=d%2?await mini():await full(); ok(await card()===0,`先週の${d+1}日目に先週のふりかえりが出た`); }
+const lastDays=[];for(let d=0;d<5;d++){ if(d)await nextDay(); const n=d%2?await mini():await full(); lastDays.push(n); last+=n; ok(await card()===0,`先週の${d+1}日目に先週のふりかえりが出た`); }
 console.log('last week answers',last);
 // 月曜：新しい週の最初
 await nextDay();
@@ -56,9 +56,11 @@ await p.click('#tab-stats'); await p.waitForSelector('#week-review');
 const rows=await cells();console.log('stats:',JSON.stringify(rows));
 const note=await p.locator('#week-review .wk-note').innerText();console.log('note:',note);
 const R=Object.fromEntries(rows.map(r=>[r[0],[num(r[1]),num(r[2])]]));
-ok(R['学習した日']&&R['学習した日'][0]===5&&R['学習した日'][1]===3,'学習した日が 先週5・今週3 でない');
-ok(R['回答数']&&R['回答数'][0]===last&&R['回答数'][1]===cur,'回答数が実際と合わない');
-ok(R['新しく始めた用語']&&R['新しく始めた用語'][0]>0&&R['新しく始めた用語'][0]<=last&&R['新しく始めた用語'][1]<=cur,'新しく始めた用語の数がおかしい');
+// 今日は木曜。先週の列は木曜まで（先週は水・木の2日）で比べる
+ok(R['学習した日']&&R['学習した日'][0]===2&&R['学習した日'][1]===3,'学習した日が 先週（木曜まで）2・今週3 でない');
+ok(R['回答数']&&R['回答数'][0]===lastDays[0]+lastDays[1]&&R['回答数'][1]===cur,'回答数が実際と合わない');
+ok(/同じ曜日までの数/.test(await p.locator('#week-review').innerText()),'先週の列が同じ曜日までだという説明がない');
+ok(R['新しく始めた用語']&&R['新しく始めた用語'][0]>0&&R['新しく始めた用語'][0]<=lastDays[0]+lastDays[1]&&R['新しく始めた用語'][1]<=cur,'新しく始めた用語の数がおかしい');
 ok(R['復習の正答率']&&R['復習の正答率'].every(x=>x===null||(x>=0&&x<=100))&&R['復習の正答率'][1]!==null,'復習の正答率がおかしい');
 ok(/先週の同じ曜日より1日多く続いています/.test(note),'ひとことが想定と違う（先週の木曜までは2日）: '+note);
 ok(!(await overflow('#week-review')).length,'今週のふりかえりがはみ出す: '+(await overflow('#week-review')).join(','));

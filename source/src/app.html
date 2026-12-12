@@ -567,9 +567,9 @@ function stampCard(){
 }
 const PLAN_PRESETS = [['朝の通勤電車で','07:30'],['昼休みに','12:30'],['夕食のあとに','20:00'],['寝る前、布団に入る前に','22:30']];
 const IF_WHEN = ['やる気が出ない','時間がない','予定の時間を過ぎた'], IF_THEN = ['まず5問だけやる','寝る前に5問だけ','翌朝に5問'];
-const ifThenParts = () => { const it = S.settings.ifThen; return it && it.when && it.then ? [`もし${it.when}なら、`, `${it.then}。`, ...(/翌朝|明日/.test(it.then) ? ['今夜できるなら、', '5問だけでも。'] : [])] : null; };   // 句のまとまりで折り返す
+const ifThenParts = () => { const it = S.settings.ifThen; return it && it.when && it.then ? [`もし${it.when}なら、`, `${it.then}。`, ...(/翌朝|明日/.test(it.then) && (new Date().getHours() >= 18 || new Date().getHours() < ROLLOVER_H) ? ['今夜できるなら、', '5問だけでも。'] : [])] : null; };   // 句のまとまりで折り返す
 const followAt = () => { const m = /^(\d{2}):(\d{2})$/.exec(S.settings.planTime || ''); return m ? Number(m[1]) * 60 + Number(m[2]) + 120 : 20 * 60; };   // 予定の2時間後（分）。予定がなければ夜8時
-const secondAlarm = () => followAt() < 23 * 60;   // 夜11時以降になる2つ目の通知は入れない
+const secondAlarm = () => followAt() < 23 * 60 && followAt() >= 6 * 60;   // 夜11時以降・朝6時前になる2つ目の通知は入れない
 const icsHelp = () => 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。' + (secondAlarm() ? '2時間後にも「まだなら5問だけ」と通知が出ます。この2つ目は、その日の分を済ませた日にも鳴ります。' : '');
 function chipField(id, label, presets, value, ph){   // 候補ボタン＋自由記入
   const inp = h('input', {id, type:'text', maxlength:'30', placeholder: ph, value});
@@ -616,10 +616,14 @@ function behindText(started, total, left, elapsed){   // 予定より遅いと�
   const today = dayKey(); const introLeft = Math.max(1, left - NEW_STOP_DAYS); const days = Math.max(1, Math.min(14, elapsed));
   const from = addDays(today, -days);
   const recent = Object.values(S.cards).filter(r => r.kind === 'def' && firstDay(r) && firstDay(r) >= from && firstDay(r) < today).length;
-  const reach = Math.min(total, started + Math.round(recent / days * introLeft));
-  if (reach >= total) return '予定より少しゆっくりですが、今のペースでも試験までに全部の語を始められます。';
-  const more = Math.max(5, Math.round((total - reach) * VIEWS_PER_NEW * secPerCard() / introLeft / 60 / 5) * 5);
-  return `今のペースだと、試験までに始められるのは約${reach}語です。全部に届くには1日あと約${more}分です（設定の「1日の学習時間」で変えられます）。`;
+  if (elapsed < 14) return '予定より少しゆっくりです。2週間ほど続けると、試験までの見通しをここに出します。';
+  const reach = Math.min(total, started + Math.round(recent / days * introLeft * 0.75));   // 後半は復習が増えて新しい語のペースが落ちるので割り引く
+  if (reach >= total) return '予定より少しゆっくりですが、今のペースでも試験までに全部の語を始められそうです。';
+  const base = `今のペースだと、試験までに始められるのは約${reach}語です。重要な語から順に入るので、出やすい語は先に押さえられます。`;
+  if (introLeft < 7 || reach <= started) return base;
+  const mins = Number(S.settings.minutes || 30);
+  const more = Math.min(60, Math.max(5, Math.round(mins * ((total - started) / (reach - started) - 1) / 5) * 5));
+  return base + `全部に届かせるなら、1日あと${more >= 60 ? '60分以上' : `約${more}分`}が目安です（設定の「1日の学習時間」で変えられます）。`;
 }
 const planLine = () => S.settings.planTime ? `毎日 ${S.settings.planTime.replace(/^0/, '')}、${S.settings.planPlace || 'この時間に'}` : null;
 
@@ -840,7 +844,7 @@ function renderHome(){
     h('p', {class:'small muted', style:'margin:10px 0 0'}, phase));
 
   const back = comeback && !ans ? h('section', {class:'card'}, h('h2', {}, 'おかえりなさい'),
-    h('p', {style:'margin:0'}, '休んだ日のことは気にしなくて大丈夫です。今日は新しい用語はお休みにして、忘れかけている用語から戻していきます。5問だけでも十分です。')) : null;
+    h('p', {style:'margin:0'}, '休んだ日のことは気にしなくて大丈夫です。今日は新しい用語はお休みにして、忘れかけている用語から戻していきます。' + (ifLine ? '' : '5問だけでも十分です。'))) : null;
 
   const plan = !S.settings.planTime ? h('section', {class:'card'}, h('h2', {}, 'いつやるか、先に決める'),
     h('p', {class:'small', style:'margin:0'}, '「何時に・どこで」を決めておくと、やる気がない日でも手が動きやすくなります。毎日すでにしていることの直後に置くのがコツです。'),
@@ -1036,7 +1040,7 @@ function renderCard(rec, ctx){
 const DOW_JA = ['月','火','水','木','金','土','日'];
 const weekStart = (k = dayKey()) => addDays(k, -((keyToDate(k).getDay() + 6) % 7));
 function weekNums(start, logs, upto = 6){   // logs を渡したときだけ復習の正答率も出す。upto: 月曜を0として何曜日までの日数を数えるか
-  const end = addDays(start, 6); const today = dayKey(); const keys = [];
+  const end = addDays(start, upto); const today = dayKey(); const keys = [];
   for (let i = 0; i <= upto; i++){ const k = addDays(start, i); if (k <= today) keys.push(k); }
   const inWk = k => k >= start && k <= end;
   const out = {start, days: keys.filter(stamped).length, answers: keys.reduce((a, k) => a + answeredOn(k), 0),
@@ -1063,7 +1067,7 @@ function weekNote(cur){   // 今週（今日まで）と、先週の同じ曜日
   return left > 0 ? `先週は同じ曜日までに${p}日。今週はあと${left}日あります。` : `先週は${p}日、今週は${cur.days}日でした。`;
 }
 function weekReview(logs){
-  const start = weekStart(); const cur = weekNums(start, logs); const prev = weekNums(addDays(start, -7), logs);
+  const start = weekStart(); const dow = Math.min(6, dayDiff(start, dayKey())); const cur = weekNums(start, logs); const prev = weekNums(addDays(start, -7), logs, dow);
   const pct = x => x == null ? '–' : Math.round(x * 100);
   const cell = (v, cls, unit) => v === '–' ? h('td', {class:'n na'}, v) : h('td', {class:cls}, v, unit ? h('small', {}, unit) : null);
   const row = (label, a, b, unit) => h('tr', {}, h('td', {}, label), cell(a, 'n', unit), cell(b, 'n now', unit));
@@ -1074,6 +1078,7 @@ function weekReview(logs){
         row('回答数', prev.answers, cur.answers, '問'),
         row('新しく始めた用語', prev.newTerms, cur.newTerms, '語'),
         row('復習の正答率', pct(prev.rate), pct(cur.rate), '%'))),
+    dow < 6 ? h('p', {class:'small muted', style:'margin:6px 0 0'}, '先週の列は、今週と同じ曜日までの数です。') : null,
     h('p', {class:'wk-note'}, weekNote(cur)));
 }
 function lastWeekCard(){   // 新しい週の最初だけ。閉じたら settings.weekSeen に週の初日を残す

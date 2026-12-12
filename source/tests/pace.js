@@ -67,12 +67,13 @@ await scenario('behind',behind,30,null,null,async p=>{
     o[r.id]={...r,firstSeen:fs,fsrs:{...r.fsrs,state:2,due:'2027-01-20T00:00:00.000Z',stability:40,difficulty:5,reps:3,last_review:fs}};});return o;});
   await p.evaluate(c=>localStorage.setItem('pmpv1:cards',JSON.stringify(c)),cards);
   await p.goto(U);await p.clock.runFor(1500);await p.waitForSelector('text=今日の学習');
-  const txt=await p.locator('body').innerText();const m=txt.match(/今のペースだと、試験までに始められるのは約(\d+)語です。全部に届くには1日あと約(\d+)分です/);
+  const txt=await p.locator('body').innerText();const m=txt.match(/今のペースだと、試験までに始められるのは約(\d+)語です。[^\n]*?全部に届かせるなら、1日あと約(\d+)分/);
   console.log('behind |',m?m[0]:txt.split('\n').filter(l=>/予定|ペース/.test(l)).join(' / '));
   const total=await p.evaluate(()=>TERMS.length);
-  // 直近14日で60語 → 1日約4.3語 × 新規を入れられる残り70日 ＝ 約300語 → 約360語。足りない分×4表示×35秒÷70日 ≈ 10分
-  ok(m&&Number(m[1])===Math.round(60+60/14*70)&&Number(m[1])<total,'behind: 今のペースでの見通しが出ない・数が違う');
-  ok(m&&Number(m[2])===Math.max(5,Math.round((total-Number(m[1]))*4*35/70/60/5)*5),'behind: 足りない時間が違う');
+  // 直近14日で60語 → 1日約4.3語 × 残り70日 × 0.75（後半は復習が増える）＝ 約225語 → 約285語。必要な時間は 30分 ×（残り640語 ÷ 見込み225語 − 1）を5分単位（上限60）
+  const exp=60+Math.round(60/14*70*0.75);
+  ok(m&&Number(m[1])===exp&&Number(m[1])<total,'behind: 今のペースでの見通しが出ない・数が違う');
+  ok(m&&Number(m[2])===Math.min(60,Math.max(5,Math.round(30*((total-60)/(exp-60)-1)/5)*5)),'behind: 足りない時間が違う');
   ok(!/取り戻せる/.test(txt),'behind: 「取り戻せる」の文言が残っている');
   return 'stop';});
 ok(errs.length===0,'画面のエラー: '+errs.join(' | '));
