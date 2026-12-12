@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0f2f86">
 <meta name="claude:search" content="PMP試験の用語を間隔反復で覚える学習アプリ。用語の定義を思い出してから答えを確認し、確信度と自己評価を入れると、試験日から逆算して次の復習日が決まる。状況文から用語を選ぶ4択や、確信度のずれと取り違えの分析もある。単語帳、フラッシュカード、Anki風の暗記ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
 <style>
 /* 見た目の元：紙の単語カード、蛍光ペン、赤シート、スタンプカード */
 :root{   /* 配色：深い紺の下地に、赤と黄の差し色（モータースポーツ風）。明暗どちらの設定でも同じ */
@@ -229,6 +229,29 @@ nav.tabs button[aria-current="page"]{color:#fff;background:transparent;box-shado
 .toast{background:var(--hl);color:#0c2363;font-weight:700;border-radius:2px}
 details.memo summary{color:var(--hl)}
 input[type=date],input[type=time]{color-scheme:dark}
+/* ===== 画面レビューの指摘対応 ===== */
+body{line-break:strict}
+.card,.actionbar,.flash{overflow-wrap:break-word}
+#banner:empty{display:none}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--desk);z-index:12;pointer-events:none}
+body.in-session::before{background:var(--sess)}
+.conf .btn{padding:11px 4px;white-space:nowrap;font-size:clamp(14px, 4.1vw, 16px)}
+.grades .btn{white-space:nowrap}
+.btn.primary:focus-visible{clip-path:none;outline:3px solid var(--hl);outline-offset:2px}
+.opt.sel.wrong,.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.verdict.ng{color:#ff96a8}
+.grades .btn.again small{opacity:1}
+.stamps .d .n{line-height:1;top:3px;left:3px;font-size:11px}
+.stamps .d svg{width:56%;height:56%;margin-top:30%}
+.stamps .hanko,.legend .hanko{color:#ff6680}
+.band::after{transform-origin:0 100%}
+:root{--band-sub:#eef2fd}
+::placeholder{color:#a9b3cf;opacity:1}
+.field input,textarea,.opt{border-color:#5a7bd2}
+details.memo summary{display:block;padding:10px 0}
+body.in-session .toast{bottom:calc(var(--barh, 0px) + 12px)}
+.qhead .btn{min-height:44px!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -254,6 +277,7 @@ const ROLLOVER_H = 4;          // 1日の区切りは午前4時
 const SEC_PER_CARD = 20;       // 1枚あたりの目安秒数
 const VIEWS_PER_NEW = 6;       // 新規1語が初日〜数日で生む表示回数の目安
 const LEECH_LAPSES = 5;
+const COMEBACK_NEW = 3;        // 休み明けの日に入れる新しい用語の数
 const MIN_STAMP = 5;           // この数だけ答えた日にスタンプを押す（「まず5問だけ」と同じ数）        // この回数忘れたら作り直し候補
 const NEW_STOP_DAYS = 21;      // 試験の何日前に新規を止めるか
 const FINAL_DAYS = 14;         // 目標想起率を上げる直前期
@@ -312,8 +336,10 @@ async function loadDb(){
   if (st.exists) Object.assign(S.settings, st.data());
   S.log = {day: dayKey(), entries: lg.exists ? [...(lg.data().entries || [])] : []};
 }
-function lsGet(k, d){ try { const v = localStorage.getItem('pmpv1:'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
-function lsSet(k, v){ try { localStorage.setItem('pmpv1:'+k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+const sameShape = (v, d) => Array.isArray(d) ? Array.isArray(v) : (v && typeof v === 'object' && !Array.isArray(v));
+function lsGet(k, d){ try { const v = localStorage.getItem('pmpv1:'+k); const o = v ? JSON.parse(v) : d; return sameShape(o, d) ? o : d; } catch(e){ return d; } }
+let quotaHit = false;
+function lsSet(k, v){ try { localStorage.setItem('pmpv1:'+k, JSON.stringify(v)); return true; } catch(e){ if (e && (e.name === 'QuotaExceededError' || e.code === 22)) quotaHit = true; return false; } }
 function loadLocal(){
   S.cards = lsGet('cards', {}); S.memos = lsGet('memos', {});
   Object.assign(S.settings, lsGet('settings', {}));
@@ -335,14 +361,20 @@ function saveMemo(note, text){
 }
 async function appendLog(entry){
   const k = dayKey();
-  if (S.log.day !== k){   // 日付が変わったら、他の端末の記録を読んでから追記する
-    let entries = [];
-    if (S.mode === 'db'){ try { const s = await S.db.doc(`${S.base}/log/${k}`).get(); if (s.exists) entries = [...(s.data().entries || [])]; } catch(e){} }
-    else entries = lsGet('log:'+k, []);
-    S.log = {day:k, entries};
+  S.days[k] = (S.days[k] || 0) + 1;
+  if (S.log.day !== k){   // 日付が変わったら、他の端末の記録を読んでから追記する（同時に呼ばれても読み込みは1回）
+    if (!S.logLoading || S.logLoading.day !== k){
+      const load = (async () => {
+        let entries = [];
+        if (S.mode === 'db'){ try { const s = await S.db.doc(`${S.base}/log/${k}`).get(); if (s.exists) entries = [...(s.data().entries || [])]; } catch(e){} }
+        else entries = lsGet('log:'+k, []);
+        S.log = {day:k, entries};
+      })();
+      S.logLoading = {day:k, p: load};
+    }
+    await S.logLoading.p;
   }
   S.log.entries.push(entry);
-  S.days[k] = (S.days[k] || 0) + 1;
   if (S.mode === 'db'){ const path = `${S.base}/log/${k}`; const data = {day:k, entries:[...S.log.entries]}; return serial(path, () => S.db.doc(path).set(data)).catch(saveFailed); }
   if (!lsSet('log:'+k, S.log.entries)) saveFailed();
 }
@@ -372,48 +404,81 @@ async function saveFile(name, text, type, title, share = true){
 }
 async function exportBackup(){
   const d = new Date(), name = `pmp-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
-  if (await saveFile(name, JSON.stringify(localDump()), 'application/json', 'PMP用語トレーナーの記録')) toast('記録を書き出しました');
+  if (await saveFile(name, JSON.stringify(localDump()), 'application/json', 'PMP用語トレーナーの記録')){ S.settings = {...S.settings, lastExportAt: new Date().toISOString()}; saveSettings(); toast('記録を書き出しました'); }
+}
+function icsFold(line){   // RFC 5545：1行75バイトまで。日本語の途中で切らない
+  const enc = new TextEncoder(); const out = []; let cur = '', n = 0;
+  for (const ch of line){ const b = enc.encode(ch).length; if (n + b > (out.length ? 74 : 75)){ out.push(cur); cur = ''; n = 0; } cur += ch; n += b; }
+  out.push(cur); return out.join('\r\n ');
 }
 function icsText(){   // 毎日決めた時刻に通知が出る、カレンダーの繰り返し予定
-  const [hh, mm] = (S.settings.planTime || '07:30').split(':');
+  const [hh, mm] = (/^\d{2}:\d{2}$/.test(S.settings.planTime || '') ? S.settings.planTime : '07:30').split(':');
   const start = addDays(dayKey(), 1).replaceAll('-', '');
-  const esc = x => String(x).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const esc = x => String(x).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\r?\n|\r/g, '\\n');
   const url = location.href.split('#')[0];
   const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//pmp-trainer//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
-    `UID:pmp-daily-${start}@pmp-trainer`, `DTSTAMP:${now}`, `DTSTART:${start}T${hh}${mm}00`, `DURATION:PT${Math.max(5, Number(S.settings.minutes) || 30)}M`,
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//pmp-trainer//JA','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:pmp-daily@pmp-trainer', `SEQUENCE:${Math.floor(Date.now() / 1000)}`, `DTSTAMP:${now}`, `DTSTART:${start}T${hh}${mm}00`, `DURATION:PT${Math.max(5, Number(S.settings.minutes) || 30)}M`,
     `RRULE:FREQ=DAILY;UNTIL=${examKey().replaceAll('-', '')}T235959`,
     `SUMMARY:${esc('PMP用語（まず5問だけ）')}`, `DESCRIPTION:${esc((S.settings.planPlace ? S.settings.planPlace + '。' : '') + url)}`, `URL:${url}`,
-    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('PMP用語の時間です。まず5問だけ')}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n') + '\r\n';
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('PMP用語の時間です。まず5問だけ')}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
 }
 async function exportIcs(){
-  if (await saveFile('pmp-daily.ics', icsText(), 'text/calendar', 'PMP用語の毎日の予定', false)) toast('カレンダーの予定ファイルを開きました');
+  if (daysLeft() < 2) return toast('試験日が近いため、毎日の予定は作りません');
+  if (await saveFile('pmp-daily.ics', icsText(), 'text/calendar', 'PMP用語の毎日の予定')) toast('予定ファイルを開きました。「カレンダーに追加」を選んでください');
+}
+function checkBackup(o){
+  if (!o || o.app !== 'pmp-trainer' || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return {err:'このアプリで書き出した記録ファイルではないようです。'};
+  if (Number(o.format) > 1) return {err:'新しい版のアプリで書き出したファイルです。アプリを開き直して最新にしてから読み込んでください。'};
+  const data = {}; let cards = null, days = 0;
+  for (const [k, v] of Object.entries(o.data)){
+    if (!k.startsWith('pmpv1:') || typeof v !== 'string') continue;
+    let x; try { x = JSON.parse(v); } catch(e){ return {err:'ファイルの一部が壊れています。読み込みをやめました。'}; }
+    if (k === 'pmpv1:cards' || k === 'pmpv1:memos' || k === 'pmpv1:settings'){ if (!sameShape(x, {})) return {err:'ファイルの一部が壊れています。読み込みをやめました。'}; }
+    else if (k.startsWith('pmpv1:log:')){ if (!Array.isArray(x)) return {err:'ファイルの一部が壊れています。読み込みをやめました。'}; days++; }
+    if (k === 'pmpv1:cards') cards = Object.keys(x).length;
+    if (k === 'pmpv1:settings'){
+      if (x.exam != null && !/^\d{4}-\d{2}-\d{2}$/.test(x.exam)) delete x.exam;
+      if (x.planTime != null && !/^\d{2}:\d{2}$/.test(x.planTime)) delete x.planTime;
+      data[k] = JSON.stringify(x); continue;
+    }
+    data[k] = v;
+  }
+  if (cards === null) return {err:'学習記録が入っていないファイルです。読み込みをやめました。'};
+  return {data, cards, days};
 }
 function readBackup(file, area){
   const r = new FileReader();
   r.onload = () => {
     let o; try { o = JSON.parse(r.result); } catch(e){ o = null; }
-    if (!o || o.app !== 'pmp-trainer' || !o.data || typeof o.data !== 'object') return area.replaceChildren(h('p', {class:'banner err'}, 'このアプリで書き出した記録ファイルではないようです。'));
-    let cards = 0; try { cards = Object.keys(JSON.parse(o.data['pmpv1:cards'] || '{}')).length; } catch(e){}
-    const at = o.exportedAt ? new Date(o.exportedAt) : null;
+    const chk = checkBackup(o);
+    if (chk.err) return area.replaceChildren(h('p', {class:'banner err'}, chk.err));
+    const at = o.exportedAt ? new Date(o.exportedAt) : null; const atOk = at && !isNaN(at);
     area.replaceChildren(h('div', {class:'banner'},
-      h('p', {style:'margin:0 0 8px'}, `${at ? `${at.getFullYear()}/${at.getMonth()+1}/${at.getDate()} ${pad(at.getHours())}:${pad(at.getMinutes())}に書き出した記録です（学習済みのカード ${cards}枚）。読み込むと、この端末の今の記録はすべてこの内容に置き換わります。` : '読み込むと、この端末の今の記録はすべてこの内容に置き換わります。'}`),
+      h('p', {style:'margin:0 0 8px'}, `${atOk ? `${at.getFullYear()}/${at.getMonth()+1}/${at.getDate()} ${pad(at.getHours())}:${pad(at.getMinutes())}に書き出した記録です。` : ''}学習済みのカード ${chk.cards}枚、学習した日 ${chk.days}日分。読み込むと、この端末の今の記録はすべてこの内容に置き換わります。`),
+      chk.cards === 0 ? h('p', {style:'margin:0 0 8px;font-weight:700'}, '注意：このファイルには学習済みのカードがありません。') : null,
       h('div', {style:'display:flex;gap:8px;flex-wrap:wrap'},
         h('button', {class:'btn primary', onclick:() => {
+          const before = localDump().data;
           try {
-            for (const k of Object.keys(localDump().data)) localStorage.removeItem(k);
-            for (const [k,v] of Object.entries(o.data)) if (k.startsWith('pmpv1:') && typeof v === 'string') localStorage.setItem(k, v);
-          } catch(e){ return toast('読み込めませんでした。空き容量を確認してください'); }
+            for (const k of Object.keys(before)) localStorage.removeItem(k);
+            for (const [k, v] of Object.entries(chk.data)) localStorage.setItem(k, v);
+          } catch(e){
+            try { for (const k of Object.keys(localDump().data)) localStorage.removeItem(k); for (const [k, v] of Object.entries(before)) localStorage.setItem(k, v); } catch(e2){}
+            alertBox('読み込めませんでした（端末の保存領域が足りません）。今までの記録に戻しました。');
+            return;
+          }
           location.reload();
         }}, '置き換えて読み込む'),
         h('button', {class:'btn', onclick:() => area.replaceChildren()}, 'やめる'))));
   };
   r.readAsText(file);
 }
+function alertBox(msg){ document.getElementById('banner').replaceChildren(h('div', {class:'banner err', role:'alert'}, msg, ' ', h('button', {class:'btn', style:'margin-left:8px;min-height:36px;padding:2px 10px', onclick:() => location.reload()}, '開き直す'))); window.scrollTo({top:0}); }
 
 let toastT;
 function toast(msg){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(()=>t.remove(), 3200); }
-function saveFailed(){ toast('記録を保存できませんでした。通信状態を確認してください'); }
+function saveFailed(){ toast(S.mode === 'db' ? '記録を保存できませんでした。通信状態を確認してください' : quotaHit ? '端末の保存領域がいっぱいで、記録を保存できません。設定から記録を書き出してください' : '記録を保存できませんでした'); }
 
 /* ===== 続けるための仕組み ===== */
 // 研究上の根拠：実行意図（いつ・どこでを先に決める）、始めるハードルを下げる（まず5問）、
@@ -421,14 +486,20 @@ function saveFailed(){ toast('記録を保存できませんでした。通信�
 function countDays(logs){ const o = {}; for (const l of logs){ const k = dayKey(new Date(l.t)); o[k] = (o[k] || 0) + 1; } return o; }
 const answeredOn = k => S.days[k] || 0;
 const todayAnswered = () => answeredOn(dayKey());
-const stamped = k => answeredOn(k) >= MIN_STAMP;
+const stamped = k => answeredOn(k) >= MIN_STAMP || fullDays().includes(k);
 const dayCap = () => Math.max(10, Math.round(Number(S.settings.minutes || 30) * 60 / SEC_PER_CARD));
-function streakInfo(){
-  const today = dayKey(); let d = stamped(today) ? today : addDays(today, -1); let n = 0, miss = 0;
-  for (let i = 0; i < 1500; i++){ if (stamped(d)){ n++; miss = 0; } else if (++miss >= 2) break; d = addDays(d, -1); }
-  return {n, atRisk: n > 0 && !stamped(today) && !stamped(addDays(today, -1))};
+function streakInfo(){   // 1日の休みは7日に1回までなら続いているとみなす（おやすみ券）
+  const today = dayKey(); let d = stamped(today) ? today : addDays(today, -1); let n = 0, lastGrace = null, i = 0;
+  for (; i < 1500; i++, d = addDays(d, -1)){
+    if (stamped(d)){ n++; continue; }
+    if (stamped(addDays(d, -1)) && (lastGrace === null || dayDiff(d, lastGrace) >= 7) && n > 0){ lastGrace = d; continue; }
+    break;
+  }
+  const total = Object.keys(S.days).filter(stamped).length + fullDays().filter(k => !(answeredOn(k) >= MIN_STAMP) && !S.days[k]).length;
+  const yMiss = !stamped(today) && !stamped(addDays(today, -1));
+  return {n, total, atRisk: n > 0 && yMiss};
 }
-function lastStudyBefore(k){ let best = null; for (const d of Object.keys(S.days)) if (d < k && S.days[d] > 0 && (!best || d > best)) best = d; return best; }
+function lastStudyBefore(k){ let best = null; for (const d of [...Object.keys(S.days), ...fullDays()]) if (d < k && stamped(d) && (!best || d > best)) best = d; return best; }
 function isComeback(){ const today = dayKey(); const p = lastStudyBefore(today); return !!p && dayDiff(p, today) >= 3; }
 function fullDays(){ return S.settings.fullDays || []; }
 function checkFull(){   // その日の予定を終えた（または1日の時間に届いた）日に花丸を押す
@@ -456,7 +527,7 @@ function stampCard(){
   for (let i = 0; i < 35; i++){
     const k = addDays(start, i); const d = keyToDate(k);
     const st = fd.has(k) ? hanko('full', seedOf(k)) : stamped(k) ? hanko('done', seedOf(k)) : null;
-    cells.push(h('div', {class:'d' + (k === today ? ' today' : '') + (k > today ? ' future' : ''), 'aria-label': `${d.getMonth()+1}月${d.getDate()}日 ${fd.has(k) ? '花丸' : stamped(k) ? '済' : ''}`},
+    cells.push(h('div', {class:'d' + (k === today ? ' today' : '') + (k > today ? ' future' : ''), role:'img', 'aria-label': `${d.getMonth()+1}月${d.getDate()}日 ${fd.has(k) ? '花丸' : stamped(k) ? '済' : k > today ? '' : 'なし'}`},
       h('span', {class:'n'}, d.getDate() === 1 || i === 0 ? `${d.getMonth()+1}/${d.getDate()}` : d.getDate()), st));
   }
   return h('div', {}, h('div', {class:'stamps'}, ['月','火','水','木','金','土','日'].map(x => h('div', {class:'dow'}, x)), cells),
@@ -477,6 +548,16 @@ function planEditor(onSaved){
       h('div', {class:'field', style:'margin:0'}, h('label', {for:'plan-time'}, '時刻'), time),
       h('div', {class:'field', style:'margin:0;flex:1;min-width:12em'}, h('label', {for:'plan-place'}, 'どこで・何のあとに'), place)),
     h('button', {class:'btn primary', style:'margin-top:12px', onclick: save}, 'これで決める'));
+}
+function progressLine(){   // 700語のうちどこまで来たか（予定との差だけを伝え、1日のノルマの数字は出さない）
+  const today = dayKey(); const started = Object.values(S.cards).filter(r => r.kind === 'def').length;
+  const total = TERMS.length; const left = daysLeft(); const span = Math.max(1, dayDiff(S.settings.startDay || today, addDays(examKey(), -NEW_STOP_DAYS)));
+  const elapsed = Math.max(0, dayDiff(S.settings.startDay || today, today));
+  const expected = Math.min(total, Math.round(total * elapsed / span));
+  const diff = started - expected;
+  return h('div', {style:'margin-top:14px'},
+    h('div', {class:'dom', style:'grid-template-columns:7.5em minmax(0,1fr) 4.5em'}, h('span', {}, '覚え始めた語'), h('div', {class:'bar'}, h('i', {style:`width:${(started / total * 100).toFixed(1)}%`})), h('span', {class:'v'}, `${started}/${total}`)),
+    left > NEW_STOP_DAYS && elapsed >= 3 ? h('p', {class:'small muted', style:'margin:2px 0 0'}, diff >= 0 ? '予定どおり進んでいます。' : `予定より${-diff}語ゆっくりです。この差は直前期の総復習で取り戻せる範囲か、設定の「学習時間」で調整してください。`) : null);
 }
 const planLine = () => S.settings.planTime ? `毎日 ${S.settings.planTime.replace(/^0/, '')}、${S.settings.planPlace || 'この時間に'}` : null;
 
@@ -516,9 +597,9 @@ function notesTouchedToday(){ return new Set(S.log.day === dayKey() ? S.log.entr
 function newQuota(){
   const today = dayKey(); const left = daysLeft();
   const introducedToday = Object.values(S.cards).filter(r => r.kind === 'def' && firstDay(r) === today).length;
-  if (S.settings.newOverride != null && S.settings.newOverride !== '') return {quota: Math.max(0, Number(S.settings.newOverride) - introducedToday), pace: Number(S.settings.newOverride), reason:'manual'};
   if (left <= NEW_STOP_DAYS) return {quota:0, pace:0, reason:'stopped'};
-  if (isComeback()) return {quota:0, pace:0, reason:'comeback'};   // 休み明けの日は新規なし
+  if (S.settings.newOverride != null && S.settings.newOverride !== '') return {quota: Math.max(0, Number(S.settings.newOverride) - introducedToday), pace: Number(S.settings.newOverride), reason:'manual'};
+  if (isComeback()) return {quota: Math.max(0, COMEBACK_NEW - introducedToday), pace: COMEBACK_NEW, reason:'comeback'};   // 休み明けの日は新規を少しだけ
   const seen = Object.values(S.cards).filter(r => r.kind === 'def').length - introducedToday;
   const planned = Math.max(Number(S.settings.planned) || 800, TERMS.length);
   const pace = Math.ceil(Math.max(0, planned - seen) / Math.max(1, left - NEW_STOP_DAYS));
@@ -530,7 +611,10 @@ function newQuota(){
 }
 function dueReviews(){
   const eod = endOfDay(); const touched = notesTouchedToday();
-  return activeRecs().filter(r => r.fsrs.state === 2 && new Date(r.fsrs.due) < eod && !touched.has(r.note));
+  const due = activeRecs().filter(r => r.fsrs.state === 2 && new Date(r.fsrs.due) < eod && !touched.has(r.note));
+  if (daysLeft() > FINAL_DAYS) return due;
+  const f = scheduler(); const ex = examDate();   // 直前期：試験日に思い出せる見込みが高いものは出さない
+  return due.filter(r => retr(r, ex, f) < 0.92);
 }
 function newCandidates(){
   const today = dayKey(); const touched = notesTouchedToday(); const out = [];
@@ -545,13 +629,17 @@ function newCandidates(){
     if (clash) continue;              // 混同しやすい相手を2日以内に導入していたら後回し
     out.push({note:id, kind:'def'}); recentIntro.set(id, today); quota--;
   }
-  const nq = newQuota(); let extra = Math.max(3, Math.min(nq.pace || 12, nq.byTime ?? 12));   // 逆方向と状況カードの解放（時間に収まる数まで）
+  const nq = newQuota();   // 逆方向と状況カードの解放：1日あたりの上限から、今日すでに解放した分を引く
+  const unlockedToday = Object.values(S.cards).filter(r => r.kind !== 'def' && firstDay(r) === today).length;
+  const unlockCap = nq.reason === 'stopped' ? 10 : nq.reason === 'comeback' || nq.reason === 'manual' && !nq.pace ? 3 : Math.max(3, Math.min(nq.pace || 0, 8, (nq.byTime ?? 0) + 3));
+  let extra = unlockCap - unlockedToday;
+  const aged = (r, hrs) => r.firstSeen && (Date.now() - new Date(r.firstSeen)) >= hrs * 3600e3;   // 4時をまたいだだけで次の段階に進まないように
   for (const r of Object.values(S.cards)){
     if (extra <= 0) break;
     if (r.kind !== 'def' || r.suspended || touched.has(r.note)) continue;
     const t = BY_ID[r.note]; if (!t) continue;
-    if (!S.cards[cardId(r.note,'rev')] && firstDay(r) && firstDay(r) < today){ out.push({note:r.note, kind:'rev'}); extra--; continue; }
-    if (t.situation && !S.cards[cardId(r.note,'sit')] && (r.okDays || []).length >= 2){ out.push({note:r.note, kind:'sit'}); extra--; }
+    if (!S.cards[cardId(r.note,'rev')] && firstDay(r) && firstDay(r) < today && aged(r, 12)){ out.push({note:r.note, kind:'rev'}); extra--; continue; }
+    if (t.situation && !S.cards[cardId(r.note,'sit')] && (r.okDays || []).length >= 2 && aged(r, 36)){ out.push({note:r.note, kind:'sit'}); extra--; }
   }
   return out;
 }
@@ -587,21 +675,21 @@ function todayCounts(){
 /* ===== 評価の記録 ===== */
 function makeRec(note, kind){ return {id: cardId(note,kind), note, kind, fsrs: fromCard(F.createEmptyCard(new Date())), okDays: [], suspended:false, leech:false, firstSeen:null}; }
 function applyGrade(rec, rating, meta){
-  const now = new Date(); const f = scheduler(); const card = toCard(rec);
+  const now = meta.at || new Date(); const f = scheduler(); const card = toCard(rec);
   const before = {st: card.state, s: +card.stability.toFixed(3), d: +card.difficulty.toFixed(3), R: card.state ? +retr(rec, now, f).toFixed(3) : null};
   const res = f.next(card, now, rating);
   const out = structuredClone(rec);
   out.fsrs = fromCard(res.card);
   if (!out.firstSeen) out.firstSeen = now.toISOString();
   if (rating >= 2 && !out.okDays.includes(dayKey())) out.okDays = [...out.okDays, dayKey()].slice(-20);
-  if (rating === 1 && res.card.lapses >= LEECH_LAPSES){ out.suspended = true; out.leech = true; }
+  if (rating === 1 && res.card.lapses >= LEECH_LAPSES && rec.kind !== 'sit'){ out.suspended = true; out.leech = true; }
   saveCard(out);
-  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, pick: meta.pick || null,
-             st: before.st, s: before.s, d: before.d, R: before.R, iv: res.card.scheduled_days, kind: meta.early ? 'early' : 'scheduled', pv: 'fsrs6-default'});
+  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, ...(meta.pick ? {pick: meta.pick} : {}),
+             st: before.st, s: before.s, d: before.d, R: before.R, iv: res.card.scheduled_days, ...(meta.early ? {kind:'early'} : {})});
   return out;
 }
-function previews(rec){
-  const now = new Date(); const p = scheduler().repeat(toCard(rec), now); const o = {};
+function previews(rec, now = new Date()){
+  const p = scheduler().repeat(toCard(rec), now); const o = {};
   for (const g of [1,2,3,4]) o[g] = fmtIv(p[g].card.due - now);
   return o;
 }
@@ -618,11 +706,15 @@ function h(tag, attrs = {}, ...kids){
   return el;
 }
 const termLabel = t => t.abbr ? `${t.ja}（${t.abbr}）` : t.ja;
+const termNode = t => { const parts = termLabel(t).split('・'); return parts.flatMap((x, i) => i < parts.length - 1 ? [x + '・', h('wbr')] : [x]); };
 function setTab(name){ document.body.classList.remove('in-session'); document.querySelectorAll('nav.tabs button').forEach(b => { if (b.id === 'tab-'+name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
 function render(el){ view.replaceChildren(el); setBar(); window.scrollTo({top:0}); }
 const barEl = document.getElementById('bar');
+let barLockUntil = 0;
 function setBar(...nodes){
   nodes = nodes.flat().filter(Boolean);
+  barLockUntil = performance.now() + 400;
+  barEl.style.pointerEvents = 'none'; clearTimeout(setBar.t); setBar.t = setTimeout(() => { barEl.style.pointerEvents = ''; }, 400);
   barEl.replaceChildren(...(nodes.length ? [h('div', {}, nodes)] : []));
   barEl.hidden = !nodes.length;
   document.body.style.setProperty('--barh', nodes.length ? barEl.offsetHeight + 'px' : '0px');
@@ -631,8 +723,13 @@ if (window.ResizeObserver) new ResizeObserver(() => { if (!barEl.hidden) documen
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 /* ===== 今日 ===== */
+let homeDay = null;
+// 開いたまま朝4時を過ぎたら、今日の画面を作り直す
+const refreshDay = () => { if (document.visibilityState === 'visible' && homeDay && homeDay !== dayKey() && !document.body.classList.contains('in-session') && document.getElementById('tab-home').hasAttribute('aria-current')) renderHome(); };
+document.addEventListener('visibilitychange', refreshDay); window.addEventListener('pageshow', refreshDay); window.addEventListener('focus', refreshDay);
 function renderHome(){
-  setTab('home'); keyHandler = null; checkFull();
+  setTab('home'); keyHandler = null; checkFull(); homeDay = dayKey();
+  if (!S.settings.startDay){ S.settings = {...S.settings, startDay: dayKey()}; saveSettings(); }
   const left = daysLeft(); const c = todayCounts(); const f = scheduler(); const ex = examDate();
   const nq = newQuota();
   const total = c.rev + c.learn + c.newDefs + c.unlock;
@@ -646,7 +743,8 @@ function renderHome(){
     h('div', {class:'sub'}, `PMP試験 ${examKey().replaceAll('-','/')} まで`, S.settings.examSet ? '' : '（仮の日付。設定で変更）'),
     h('div', {class:'count'}, h('b', {}, Math.max(0, left)), h('span', {}, '日')),
     h('div', {class:'streak'},
-      sk.n ? h('span', {}, '連続 ', h('strong', {}, sk.n), ' 日') : h('span', {}, h('strong', {}, '今日が1日目')),
+      sk.n ? h('span', {}, '続けている日数 ', h('strong', {}, sk.n), ' 日') : h('span', {}, sk.total ? '今日から再開' : '今日からスタート'),
+      sk.total ? h('span', {}, '学習した日 合計 ', h('strong', {}, sk.total), ' 日') : null,
       ans > 0 && ans < MIN_STAMP ? h('span', {}, `今日のスタンプまで あと${MIN_STAMP - ans}問`) : stamped(today) ? h('span', {}, '今日のスタンプ 済') : null,
       sk.atRisk ? h('span', {}, '昨日は休み。今日やれば続きます') : null),
     planLine() ? h('div', {class:'plan'}, planLine()) : null));
@@ -659,19 +757,19 @@ function renderHome(){
     todayBody = [h('p', {style:'margin:0 0 12px'}, ans ? '今日の分は終わりました。おつかれさまでした。' : '今日やる分はありません。'),
       h('button', {class:'btn wide', onclick:() => startSession(true), disabled: !activeRecs().some(r => r.fsrs.state === 2)}, '追加で復習する（試験日に忘れていそうな順）')];
   } else if (capped){
-    todayBody = [h('p', {style:'margin:0 0 12px'}, `今日の目標（約${S.settings.minutes || 30}分）に届きました。残りの${total}枚は、忘れかけている順に明日以降へ回すので、やめても大丈夫です。`), ...startBtns(true)];
+    todayBody = [h('p', {style:'margin:0 0 12px'}, '今日の分は終わりです。続きは明日、忘れかけている順に出します。まだやりたい日だけ、続けてどうぞ。'), ...startBtns(true)];
   } else {
     const shown = Math.min(total, cap - ans);
     todayBody = [
       h('div', {class:'grid3'},
-        h('div', {class:'stat'}, h('span',{class:'n'}, c.rev + c.learn), h('span',{class:'l'}, '復習')),
+        h('div', {class:'stat'}, h('span',{class:'n'}, Math.min(c.rev + c.learn, Math.max(0, cap - ans - c.newDefs))), h('span',{class:'l'}, '復習')),
         h('div', {class:'stat'}, h('span',{class:'n'}, c.newDefs), h('span',{class:'l'}, '新しい用語')),
         h('div', {class:'stat'}, h('span',{class:'n'}, c.unlock), h('span',{class:'l'}, '次の段階へ'))),
       h('p', {class:'small muted', style:'margin:10px 0 12px'}, `目安 約${Math.max(1, Math.min(c.minutes, Number(S.settings.minutes) || 30))}分${shown < total ? `（今日は${shown}枚まで。残りは明日以降に回します）` : ''}。${MIN_STAMP}問答えるとスタンプが1つ押されます。途中でやめても、答えた分は保存されます。`),
       ...startBtns(false)];
   }
   const todayBox = h('section', {class:'card'}, h('h2', {}, '今日の学習'), h('div', {}, todayBody),
-    nq.reason === 'time' ? h('p', {class:'small muted', style:'margin:10px 0 0'}, `復習が多いため、新しい用語は1日の学習時間に収まる数に抑えています（本来のペースは1日${nq.pace}語）。`) : null,
+    progressLine(),
     nq.reason === 'stopped' ? h('p', {class:'small muted', style:'margin:10px 0 0'}, '試験3週間前に入ったため、新しい用語の追加は止めています。') : null,
     h('p', {class:'small muted', style:'margin:10px 0 0'}, phase));
 
@@ -683,7 +781,7 @@ function renderHome(){
     planEditor(renderHome)) : null;
 
   const stampBox = h('section', {class:'card'}, h('h2', {}, 'スタンプカード'), stampCard(),
-    h('p', {class:'small muted', style:'margin:8px 0 0'}, '1日なら休んでも、連続記録は途切れません。2日続けて休まないことだけ守れば十分です。'));
+    h('p', {class:'small muted', style:'margin:8px 0 0'}, '1日休んでも「続けている日数」はつながります（週に1回まで）。休んでも、合計の記録は消えません。'));
 
   const byDom = {people:[], process:[], business:[]};
   for (const t of TERMS) byDom[t.domain]?.push(t);
@@ -706,20 +804,26 @@ function renderHome(){
     h('h2', {}, '今後7日の復習予定'),
     h('div', {class:'week'}, counts.map(([k, n]) => h('div', {}, h('span', {}, n), h('b', {style:`height:${Math.round(n/mx*56)+2}px`}), h('span', {}, k === today ? '今日' : fmtMD(k))))));
 
-  render(h('div', {style:'display:flex;flex-direction:column;gap:22px'}, band, back, todayBox, plan, stampBox, readiness, week));
+  const remind = [];
+  if (!S.settings.examSet) remind.push(h('p', {class:'banner', style:'margin:0'}, '試験日はまだ仮です。予約したら「設定」で日付を入れてください。毎日の量がその日から計算し直されます。'));
+  if (WEB && S.mode === 'local' && Object.keys(S.cards).length >= 20 && (!S.settings.lastExportAt || Date.now() - new Date(S.settings.lastExportAt) > 7 * 864e5))
+    remind.push(h('div', {class:'banner', style:'margin:0'}, '記録はこのiPhoneの中にだけあります（アイコンを削除すると消えます）。週に1回、控えを書き出しておきましょう。',
+      h('div', {style:'margin-top:8px'}, h('button', {class:'btn', onclick: exportBackup}, '記録を書き出す'))));
+  render(h('div', {style:'display:flex;flex-direction:column;gap:22px'}, band, back, ...remind, todayBox, plan, stampBox, readiness, week));
 }
 
 /* ===== 学習セッション ===== */
 let keyHandler = null;
-document.addEventListener('keydown', e => { if (keyHandler && !e.target.closest('textarea,input')) keyHandler(e); });
+document.addEventListener('keydown', e => { if (keyHandler && !e.target.closest('textarea,input') && performance.now() >= barLockUntil && !e.repeat) keyHandler(e); });
 let sess = null;
 function startSession(extra, mini = false){
   document.body.classList.add('in-session'); const c = todayCounts();
-  sess = {extra, mini, done:0, over: todayAnswered() >= dayCap(), startTotal: extra ? 20 : mini ? MIN_STAMP : Math.max(1, Math.min(c.rev + c.learn + c.newDefs + c.unlock, Math.max(1, dayCap() - todayAnswered())))};
+  sess = {extra, mini, done:0, day: dayKey(), target: mini ? Math.max(1, typeof mini === 'number' ? mini : MIN_STAMP) : 0, over: todayAnswered() >= dayCap(), startTotal: extra ? 20 : mini ? Math.max(1, typeof mini === 'number' ? mini : MIN_STAMP) : Math.max(1, Math.min(c.rev + c.learn + c.newDefs + c.unlock, Math.max(1, dayCap() - todayAnswered())))};
   nextCard();
 }
 function nextCard(){
-  if (sess.mini && sess.done >= MIN_STAMP) return renderMini();
+  if (sess.day !== dayKey()){ sess.day = dayKey(); sess.over = false; }
+  if (sess.mini && sess.done >= sess.target) return renderMini();
   if (!sess.extra && !sess.over && todayAnswered() >= dayCap()) return renderDone(true);
   const it = nextItem(sess.extra);
   if (!it || (sess.extra && sess.done >= 20)) return renderDone();
@@ -731,10 +835,11 @@ function stampPress(){ const k = dayKey(); return stamped(k) ? h('div', {class:'
 function renderMini(){
   keyHandler = null; document.body.classList.remove('in-session'); checkFull();
   render(h('section', {class:'card'},
-    h('h2', {}, `${MIN_STAMP}問できました`), stampPress(),
-    h('p', {style:'margin:0 0 14px'}, '今日のスタンプです。ここでやめても十分。気が乗ったら、もう少しだけ続けましょう。'),
-    h('button', {class:'btn primary wide big-go', onclick:() => { document.body.classList.add('in-session'); sess.mini = false; sess.startTotal = sess.done + Math.max(1, Math.min(todayCounts().rev + todayCounts().learn + todayCounts().newDefs + todayCounts().unlock, dayCap() - todayAnswered())); nextCard(); }}, 'もう少し続ける'),
-    h('button', {class:'btn wide', style:'margin-top:8px', onclick: renderHome}, '今日はここまで')));
+    h('h2', {}, `${sess.done}問できました`), stampPress(),
+    h('p', {style:'margin:0 0 14px'}, stamped(dayKey()) ? '今日のスタンプです。ここでやめても十分。気が乗ったら、あと少しだけ。' : 'ここでやめても大丈夫です。'),
+    h('button', {class:'btn primary wide big-go', onclick:() => { document.body.classList.add('in-session'); sess.target = sess.done + MIN_STAMP; sess.startTotal = sess.target; nextCard(); }}, `あと${MIN_STAMP}問`),
+    h('button', {class:'btn wide', style:'margin-top:8px', onclick:() => { document.body.classList.add('in-session'); sess.mini = false; sess.startTotal = sess.done + Math.max(1, Math.min(todayCounts().rev + todayCounts().learn + todayCounts().newDefs + todayCounts().unlock, dayCap() - todayAnswered())); nextCard(); }}, '今日の分を最後まで'),
+    h('button', {class:'btn link wide', style:'margin-top:4px', onclick: renderHome}, '今日はここまで')));
 }
 function renderDone(capped = false){
   keyHandler = null; document.body.classList.remove('in-session'); checkFull();
@@ -742,11 +847,11 @@ function renderDone(capped = false){
   render(h('section', {class:'card'},
     h('h2', {}, full ? '今日の分、完了です' : stamped(k) ? 'スタンプを押しました' : 'おつかれさまでした'),
     stampPress(),
-    h('p', {style:'margin:0'}, `このセッションで ${sess.done} 枚に答えました。${sk.n ? `連続 ${sk.n} 日。` : ''}`),
-    capped ? h('p', {class:'small', style:'margin:8px 0 0'}, `今日の目標（約${S.settings.minutes || 30}分）に届いたので、ここで区切りました。残りは明日以降に回します。`) : null,
+    h('p', {style:'margin:0'}, `このセッションで ${sess.done} 枚に答えました。${sk.n ? `続けている日数 ${sk.n} 日。` : ''}`),
+    capped ? h('p', {class:'small', style:'margin:8px 0 0'}, '今日の分は終わりです。続きは明日、忘れかけている順に出します。') : null,
     !stamped(k) ? h('p', {class:'small', style:'margin:8px 0 0'}, `あと${MIN_STAMP - ans}問で今日のスタンプです。`) : null,
     h('p', {class:'small muted', style:'margin:8px 0 14px'}, '覚えたばかりの用語は、10分後と翌日に一度ずつ確認すると定着しやすくなります。'),
-    !stamped(k) ? h('button', {class:'btn primary wide', style:'margin-bottom:8px', onclick:() => startSession(false, true)}, `あと${MIN_STAMP - ans}問やる`) : null,
+    !stamped(k) && nextItem(false) ? h('button', {class:'btn primary wide', style:'margin-bottom:8px', onclick:() => startSession(false, MIN_STAMP - ans)}, `あと${MIN_STAMP - ans}問やる`) : null,
     h('button', {class: stamped(k) ? 'btn primary wide' : 'btn wide', onclick: renderHome}, '今日の画面に戻る')));
 }
 function maskTerm(text, t){
@@ -767,7 +872,7 @@ function answerBlock(t, opts = {}){   // opts.noDef: 定義は赤シートの下
   const ta = h('textarea', {id:'memo-'+t.id, placeholder:'例：前の案件の○○がこれに当たる'}); ta.value = memo;
   ta.addEventListener('change', () => saveMemo(t.id, ta.value.trim()));
   return h('div', {class:'ans'},
-    opts.showTerm ? h('div', {}, h('div', {class:'term', style:'margin-top:0'}, termLabel(t)), h('div', {class:'en'}, t.en)) : null,
+    opts.showTerm ? h('div', {}, h('div', {class:'term', style:'margin-top:0'}, termNode(t)), h('div', {class:'en'}, t.en)) : null,
     opts.showEn ? h('div', {class:'en'}, t.en) : null,
     opts.noDef ? null : h('div', {}, h('div', {class:'lab'}, '定義'), h('p', {class:'ink'}, t.definition)),
     t.formula ? h('div', {}, h('span', {class:'formula'}, t.formula)) : null,
@@ -784,33 +889,34 @@ function renderCard(rec, ctx){
     h('div', {class:'progress', style:'margin-bottom:12px'}, h('i', {style:`width:${Math.min(100, sess.done / (sess.done + Math.max(1, remain)) * 100)}%`})),
     h('div', {class:'qhead'},
       h('div', {class:'left'}, h('span', {class:'chip'}, KIND_JA[rec.kind]), h('span', {class:'chip g'}, `${DOMAIN_JA[t.domain]}・${t.area}`), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null),
-      h('button', {class:'btn', style:'min-height:34px;padding:4px 12px;font-size:13px', onclick:() => { renderHome(); }}, 'やめる')));
+      h('button', {class:'btn', style:'min-height:34px;padding:4px 12px;font-size:13px', onclick:() => { renderHome(); }}, 'ここまで')));
   const box = h('div', {class:'flash'}, head);
   render(box);
   let conf = null, ms = null; const pickRef = {v:null};
 
+  let gradeAt = null;
   const gradeRow = (suggest, allowAgain) => {
-    const pv = previews(rec);
-    const defs = [[1,'もう一度','again'],[2,'難しい',''],[3,'正解',''],[4,'簡単','']].filter(g => allowAgain || g[0] !== 1);
+    gradeAt = new Date(); const pv = previews(rec, gradeAt);
+    const defs = [[1,'もう一度','again'],[2,'ギリギリ',''],[3,'思い出せた',''],[4,'かんたん','']].filter(g => allowAgain || g[0] !== 1);
     keyHandler = e => { const n = Number(e.key); const g = defs.find(d => d[0] === (allowAgain ? n : n + 1)); if (g) finish(g[0]); };
     return h('div', {},
       h('p', {class:'hint'}, allowAgain ? '思い出せた度合いを選んでください。' : '正解でした。思い出すのにかかった手間を選んでください。'),
       h('div', {class:'grades' + (allowAgain ? '' : ' three')}, defs.map(([g, label, cls]) =>
-        h('button', {class:`btn ${cls} ${g === suggest ? 'sug' : ''}`, onclick:() => finish(g)}, label, h('small', {}, pv[g])))));
+        h('button', {class:`btn ${cls} ${g === suggest ? 'sug' : ''}`, 'aria-label': `${label}（次は${pv[g]}後）`, onclick:() => finish(g)}, label, h('small', {'aria-hidden':'true'}, pv[g])))));
   };
   const finish = (rating, pick = pickRef.v) => {
     keyHandler = null;
-    applyGrade(rec, rating, {conf, ms, pick, early: ctx.early});
+    applyGrade(rec, rating, {conf, ms, pick, early: ctx.early, at: gradeAt});
     sess.done++; nextCard();
   };
-  const suggestFromConf = c => c === 1 ? 2 : 3;
+  const suggestFromConf = c => c === 1 ? 1 : 3;   // 「わからない」なら「もう一度」をすすめる
 
   if (rec.kind === 'def' || rec.kind === 'rev'){
     // 答えは赤シートの下。自信を選ぶとシートがめくれる
     const inkEl = h('p', {class: rec.kind === 'def' ? 'ink' : 'ink t', 'aria-hidden':'true'}, rec.kind === 'def' ? t.definition : termLabel(t));
     const sheet = h('div', {class:'sheet'}, inkEl, h('span', {class:'lab', 'aria-hidden':'true'}, '赤シート'));
     if (rec.kind === 'def'){
-      box.append(h('div', {class:'term'}, termLabel(t)), h('div', {class:'en'}, t.en),
+      box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en),
         h('p', {class:'hint'}, t.formula ? '定義と式を頭の中で言ってから、自信の度合いを選んでください。' : '定義を頭の中で言ってから、自信の度合いを選んでください。'), sheet);
     } else {
       box.append(h('p', {class:'prompt'}, maskTerm(t.definition, t)),
@@ -824,6 +930,7 @@ function renderCard(rec, ctx){
       sheet.classList.add('lift'); inkEl.removeAttribute('aria-hidden');
       box.append(h('p', {class:'small muted', style:'margin:12px 0 0'}, `回答前の自信：${CONF_JA[c]}`), answerBlock(t, {noDef: true, showEn: rec.kind === 'rev'}));
       setBar(gradeRow(suggestFromConf(c), true));
+      inkEl.tabIndex = -1; inkEl.focus({preventScroll: true});
     };
   } else {
     const ids = distractors(t);
@@ -842,15 +949,16 @@ function renderCard(rec, ctx){
     const reveal = c => {
       conf = c; ms = Math.round(performance.now() - shownAt);
       const ok = pick === t.id;
-      btns.forEach((b, i) => { b.disabled = true; b.style.opacity = 1; if (ids[i] === t.id) b.classList.add('right'); else if (ids[i] === pick) b.classList.add('wrong'); });
+      btns.forEach((b, i) => { b.disabled = true; b.style.opacity = 1; b.classList.remove('sel'); if (ids[i] === t.id) b.classList.add('right'); else if (ids[i] === pick) b.classList.add('wrong'); });
       const wrongT = !ok ? BY_ID[pick] : null;
       confArea.replaceChildren(
-        h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:14px 0 0'}, ok ? '正解' : `不正解：正しくは「${termLabel(t)}」`),
-        !ok && c === 3 ? h('p', {class:'small', style:'margin:4px 0 0'}, '自信を持って間違えた問題は、訂正後に特に定着しやすい種類です。明日もう一度出します。') : null,
+        h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:14px 0 0', tabindex:'-1'}, ok ? '正解' : `不正解：正しくは「${termLabel(t)}」`),
+        !ok && c === 3 ? h('p', {class:'small', style:'margin:4px 0 0'}, '自信を持って間違えた問題は、訂正後に特に定着しやすい種類です。10分後と明日にもう一度出します。') : null,
         answerBlock(t, {showTerm:true}),
         wrongT ? h('div', {class:'other'}, h('div', {class:'lab', style:'font-size:12px;font-weight:700;color:var(--muted)'}, `選んだ「${termLabel(wrongT)}」は`), h('p', {style:'margin:2px 0 0'}, wrongT.definition), wrongT.point ? h('p', {class:'small muted', style:'margin:4px 0 0'}, wrongT.point) : null) : null);
       setBar(ok ? gradeRow(suggestFromConf(c), false)
-                : h('button', {class:'btn primary wide', onclick:() => finish(1, pick)}, '次へ（1日以内にもう一度出ます）'));
+                : h('button', {class:'btn primary wide', onclick:() => finish(1, pick)}, '次へ（10分後と明日にもう一度出ます）'));
+      const vd = confArea.querySelector('.verdict'); if (vd) vd.focus({preventScroll: true});
       window.scrollTo({top: Math.max(0, confArea.getBoundingClientRect().top + window.scrollY - 16), behavior: smooth()});
       if (!ok) keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(1, pick); } };
     };
@@ -905,8 +1013,9 @@ async function renderStats(){
         : h('p', {class:'small muted', style:'margin:0'}, 'まだありません。'),
     ),
     h('div', {class:'card'}, h('h2', {}, '作り直し候補'),
-      leeches.length ? h('div', {}, h('p', {class:'small muted', style:'margin:0 0 8px'}, `${LEECH_LAPSES}回以上忘れたカードは出題を止めています。覚え方ではなくカードの作りに問題がある可能性が高いので、Claudeに作り直しを頼んでください。`),
-          h('ul', {style:'margin:0;padding-left:1.2em'}, leeches.map(r => h('li', {}, termLabel(BY_ID[r.note] || {ja:r.note}), h('span', {class:'muted small'}, `　${KIND_JA[r.kind]}`)))))
+      leeches.length ? h('div', {}, h('p', {class:'small muted', style:'margin:0 0 8px'}, `${LEECH_LAPSES}回以上忘れたカードは、いったん出題を止めています。似た用語と見比べ、答えのあとの「自分の実務では？」に自分の言葉でメモしてから、「もう一度出す」を押してください。`),
+          h('ul', {style:'margin:0;padding-left:1.2em'}, leeches.map(r => h('li', {style:'margin-bottom:6px'}, termLabel(BY_ID[r.note] || {ja:r.note}), h('span', {class:'muted small'}, `　${KIND_JA[r.kind]}　`),
+            h('button', {class:'btn', style:'min-height:44px;padding:4px 12px', onclick:() => { saveCard({...r, suspended:false, leech:false, fsrs: fromCard(F.createEmptyCard(new Date()))}); toast('明日から、また出します'); renderStats(); }}, 'もう一度出す')))))
         : h('p', {class:'small muted', style:'margin:0'}, 'ありません。'),
     ),
   ));
@@ -916,6 +1025,11 @@ async function renderStats(){
 function renderSettings(){
   setTab('settings'); keyHandler = null;
   const st = S.settings;
+  const planNow = h('p', {class:'small', style:'margin:0'}, planLine() ? `いまの予定：${planLine()}` : 'まだ決めていません。');
+  const icsBox = h('div', {style:'margin-top:14px'},
+    h('button', {class:'btn', onclick: exportIcs}, 'カレンダーに毎日の予定を入れる'),
+    h('p', {class:'small muted', style:'margin:6px 0 0'}, 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。'));
+  icsBox.hidden = !(WEB && S.settings.planTime);
   const exam = h('input', {id:'set-exam', type:'date', value: st.exam});
   const minutes = h('input', {id:'set-min', type:'number', min:'5', max:'180', step:'5', value: st.minutes});
   const planned = h('input', {id:'set-planned', type:'number', min:String(TERMS.length), max:'2000', step:'50', value: st.planned});
@@ -923,7 +1037,10 @@ function renderSettings(){
   const save = () => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(exam.value)) return toast('試験日を入力してください');
     S.settings = {...st, examSet: true, exam: exam.value, minutes: Math.max(5, Number(minutes.value) || 30), planned: Math.max(TERMS.length, Number(planned.value) || 800), newOverride: over.value === '' ? null : Math.max(0, Number(over.value))};
-    saveSettings(); toast('設定を保存しました'); renderSettings();
+    saveSettings();
+    const lim = keyToDate(addDays(exam.value, -2)); lim.setHours(ROLLOVER_H + 1, 0, 0, 0); let moved = 0;   // 試験日を越える復習は試験の2日前までに
+    for (const r of Object.values(S.cards)) if (r.fsrs && r.fsrs.state === 2 && new Date(r.fsrs.due) > lim && lim > new Date()){ saveCard({...r, fsrs: {...r.fsrs, due: lim.toISOString()}}); moved++; }
+    toast(moved ? `設定を保存しました（${moved}枚の復習を試験前に移しました）` : '設定を保存しました'); renderSettings();
   };
   const copy = async () => {
     try { const logs = await loadAllLogs(); await navigator.clipboard.writeText(JSON.stringify({exportedAt:new Date().toISOString(), settings:S.settings, cards:S.cards, memos:S.memos, logs}, null, 1)); toast('学習記録をクリップボードにコピーしました'); }
@@ -932,11 +1049,9 @@ function renderSettings(){
   const nq = newQuota();
   render(h('div', {style:'display:flex;flex-direction:column;gap:16px'},
     h('div', {class:'card'}, h('h2', {}, 'いつ・どこでやるか'),
-      h('p', {class:'small', style:'margin:0'}, planLine() ? `いまの予定：${planLine()}` : 'まだ決めていません。'),
-      planEditor(renderSettings),
-      WEB && S.settings.planTime ? h('div', {style:'margin-top:14px'},
-        h('button', {class:'btn', onclick: exportIcs}, 'カレンダーに毎日の予定を入れる'),
-        h('p', {class:'small muted', style:'margin:6px 0 0'}, 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。')) : null),
+      planNow,
+      planEditor(() => { planNow.textContent = `いまの予定：${planLine()}`; icsBox.hidden = !(WEB && S.settings.planTime); }),
+      icsBox),
     h('div', {class:'card'}, h('h2', {}, '学習計画'),
       h('div', {class:'field'}, h('label', {for:'set-exam'}, '試験日'), exam, h('span', {class:'muted'}, '復習の間隔はこの日を越えないように決まります。試験の3週間前に新規の追加を止め、2週間前から復習を増やします。')),
       h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes),
@@ -968,7 +1083,7 @@ document.getElementById('tab-stats').addEventListener('click', renderStats);
 document.getElementById('tab-settings').addEventListener('click', renderSettings);
 (async () => {
   if (!F){ document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '復習の計算に使う部品を読み込めませんでした。ページを開き直してください。')); return; }
-  try { await loadTerms(); await initStore(); try { S.days = countDays(await loadAllLogs()); } catch(e){} }
+  try { await loadTerms(); await initStore(); try { S.days = countDays(await loadAllLogs()); } catch(e){ setTimeout(() => toast('過去の学習日数を読み込めませんでした。スタンプの表示が不完全な場合があります'), 1500); } }
   catch(e){
     document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '学習記録または用語データを読み込めませんでした。', h('button', {class:'btn', style:'margin-left:8px;min-height:32px;padding:2px 10px', onclick:() => location.reload()}, 'もう一度読み込む')));
     view.replaceChildren(); return;
