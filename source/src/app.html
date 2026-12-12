@@ -256,13 +256,15 @@ body.in-session .toast{bottom:calc(var(--barh, 0px) + 12px)}
 .wk th.n,.wk td.n{text-align:right;width:23%}
 .wk td.n{font-family:var(--num);font-style:italic;font-weight:800;font-size:20px;line-height:1.1;padding-top:5px;padding-bottom:5px}
 .wk td.n.now{color:var(--hl)}
+.wk td.n.na{color:var(--muted);font-family:var(--ui);font-style:normal;font-weight:400;font-size:15px}
 .wk td.n small{font-family:var(--ui);font-style:normal;font-weight:400;font-size:11.5px;color:var(--muted);margin-left:2px}
 .wk-note{margin:10px 0 0;font-size:14.5px}
-.wk-nums{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px}
+.wk-nums{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 2px}
 .wk-nums div{display:flex;flex-direction:column}
-.wk-nums b{font-family:var(--num);font-style:italic;font-weight:800;font-size:30px;line-height:1;color:var(--hl)}
+.wk-nums b{font-family:var(--num);font-style:italic;font-weight:800;font-size:22px;line-height:1.1;color:var(--hl)}
 .wk-nums span{font-size:12.5px;color:var(--muted)}
-.wk-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wk-btns{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:4px}
+.wk-btns .btn.link{padding:0 2px;font-weight:400}
 </style>
 </head>
 <body>
@@ -522,7 +524,7 @@ function streakInfo(){   // 1日の休みは7日に1回までなら続いてい�
   const today = dayKey(); let d = stamped(today) ? today : addDays(today, -1); let n = 0, lastGrace = null, i = 0;
   for (; i < 1500; i++, d = addDays(d, -1)){
     if (stamped(d)){ n++; continue; }
-    if (stamped(addDays(d, -1)) && (lastGrace === null || dayDiff(d, lastGrace) >= 7) && n > 0){ lastGrace = d; continue; }
+    if (stamped(addDays(d, -1)) && (lastGrace === null || dayDiff(d, lastGrace) >= 7) && (n > 0 || d === addDays(today, -1))){ lastGrace = d; continue; }   // 今日まだ解いていなくても、昨日の休みはおやすみ券で数える
     break;
   }
   const total = Object.keys(S.days).filter(stamped).length + fullDays().filter(k => !(answeredOn(k) >= MIN_STAMP) && !S.days[k]).length;
@@ -873,7 +875,7 @@ function renderHome(){
   if (WEB && S.mode === 'local' && Object.keys(S.cards).length >= 20 && (!S.settings.lastExportAt || Date.now() - new Date(S.settings.lastExportAt) > 7 * 864e5))
     remind.push(h('div', {class:'banner', style:'margin:0'}, '記録はこのiPhoneの中にだけあります（アイコンを削除すると消えます）。週に1回、控えを書き出しておきましょう。',
       h('div', {style:'margin-top:8px'}, h('button', {class:'btn', onclick: exportBackup}, '記録を書き出す'))));
-  render(h('div', {style:'display:flex;flex-direction:column;gap:22px'}, band, lastWeekCard(), back, ...remind, todayBox, plan, stampBox, readiness, week));
+  render(h('div', {style:'display:flex;flex-direction:column;gap:22px'}, band, back, ...remind, todayBox, lastWeekCard(), plan, stampBox, readiness, week));
 }
 
 /* ===== 学習セッション ===== */
@@ -1033,32 +1035,38 @@ function renderCard(rec, ctx){
 // 週は月曜はじまり（日付の区切りは dayKey と同じ午前4時）。分析タブの「今週のふりかえり」と、新しい週の最初に出す「先週のふりかえり」
 const DOW_JA = ['月','火','水','木','金','土','日'];
 const weekStart = (k = dayKey()) => addDays(k, -((keyToDate(k).getDay() + 6) % 7));
-function weekNums(start, logs){   // logs を渡したときだけ復習の正答率も出す
+function weekNums(start, logs, upto = 6){   // logs を渡したときだけ復習の正答率も出す。upto: 月曜を0として何曜日までの日数を数えるか
   const end = addDays(start, 6); const today = dayKey(); const keys = [];
-  for (let i = 0; i < 7; i++){ const k = addDays(start, i); if (k <= today) keys.push(k); }
+  for (let i = 0; i <= upto; i++){ const k = addDays(start, i); if (k <= today) keys.push(k); }
   const inWk = k => k >= start && k <= end;
   const out = {start, days: keys.filter(stamped).length, answers: keys.reduce((a, k) => a + answeredOn(k), 0),
     newTerms: Object.values(S.cards).filter(r => r.kind === 'def' && inWk(firstDay(r) || '')).length, rate:null, revN:0};
   if (logs){ const xs = logs.filter(l => l.st === 2 && l.kind !== 'early' && inWk(dayKey(new Date(l.t)))); out.revN = xs.length; out.rate = xs.length ? xs.filter(l => l.ok).length / xs.length : null; }
   return out;
 }
-function weekNote(cur, prev){
-  const today = dayKey(); const left = dayDiff(today, addDays(cur.start, 6)) + (stamped(today) ? 0 : 1);
-  if (!cur.days && !prev.days) return `今週はこれからです。まずは${MIN_STAMP}問だけ、やってみましょう。`;
-  if (cur.days > prev.days) return prev.days ? `先週より${cur.days - prev.days}日多く続きました。` : `今週は${cur.days}日、学習できました。`;
-  if (cur.days === prev.days) return `先週と同じ${cur.days}日、続いています。`;
-  // ここ4週で休みが多い曜日（学習を始める前の日は数えない）
+function weekNote(cur){   // 今週（今日まで）と、先週の同じ曜日までを比べる
+  const today = dayKey(); const dow = dayDiff(cur.start, today); const left = 6 - dow + (stamped(today) ? 0 : 1);
+  const p = weekNums(addDays(cur.start, -7), null, dow).days;
+  if (!cur.days && !p) return `今週はこれからです。まずは${MIN_STAMP}問だけ、やってみましょう。`;
+  if (cur.days > p) return p ? `先週の同じ曜日より${cur.days - p}日多く続いています。` : `今週は${cur.days}日、学習できました。`;
+  if (cur.days === p) return `先週の同じ曜日と同じ${cur.days}日、続いています。`;
+  // ここ4週で休みが多い曜日。6日以上できた週の休み（週1回のおやすみ）は数えない。学習を始める前の日も数えない
   const first = [...Object.keys(S.days), ...fullDays()].filter(stamped).sort()[0] || today;
   const miss = [0,0,0,0,0,0,0];
-  for (let i = 1; i <= 28; i++){ const k = addDays(cur.start, -i); if (k >= first && !stamped(k)) miss[(keyToDate(k).getDay() + 6) % 7]++; }
+  for (let w = 1; w <= 4; w++){
+    const ws = addDays(cur.start, -7 * w); const ks = Array.from({length:7}, (_, i) => addDays(ws, i));
+    if (ks.filter(stamped).length >= 6) continue;
+    ks.forEach((k, i) => { if (k >= first && !stamped(k)) miss[i]++; });
+  }
   const mx = Math.max(...miss);
   if (mx >= 2 && miss.filter(x => x === mx).length === 1){ const d = DOW_JA[miss.indexOf(mx)]; return `ここ4週は${d}曜日に休むことが多いようです。${d}曜日は${MIN_STAMP}問だけでも十分です。`; }
-  return left > 0 ? `先週は${prev.days}日。今週はあと${left}日あります。` : `先週は${prev.days}日、今週は${cur.days}日でした。`;
+  return left > 0 ? `先週は同じ曜日までに${p}日。今週はあと${left}日あります。` : `先週は${p}日、今週は${cur.days}日でした。`;
 }
 function weekReview(logs){
   const start = weekStart(); const cur = weekNums(start, logs); const prev = weekNums(addDays(start, -7), logs);
   const pct = x => x == null ? '–' : Math.round(x * 100);
-  const row = (label, a, b, unit) => h('tr', {}, h('td', {}, label), h('td', {class:'n'}, a, unit && a !== '–' ? h('small', {}, unit) : null), h('td', {class:'n now'}, b, unit && b !== '–' ? h('small', {}, unit) : null));
+  const cell = (v, cls, unit) => v === '–' ? h('td', {class:'n na'}, v) : h('td', {class:cls}, v, unit ? h('small', {}, unit) : null);
+  const row = (label, a, b, unit) => h('tr', {}, h('td', {}, label), cell(a, 'n', unit), cell(b, 'n now', unit));
   return h('div', {class:'card', id:'week-review'}, h('h2', {}, '今週のふりかえり'),
     h('table', {class:'wk'}, h('thead', {}, h('tr', {}, h('th', {}, `${fmtMD(start)}〜${fmtMD(addDays(start, 6))}`), h('th', {class:'n'}, '先週'), h('th', {class:'n'}, '今週'))),
       h('tbody', {},
@@ -1066,7 +1074,7 @@ function weekReview(logs){
         row('回答数', prev.answers, cur.answers, '問'),
         row('新しく始めた用語', prev.newTerms, cur.newTerms, '語'),
         row('復習の正答率', pct(prev.rate), pct(cur.rate), '%'))),
-    h('p', {class:'wk-note'}, weekNote(cur, prev)));
+    h('p', {class:'wk-note'}, weekNote(cur)));
 }
 function lastWeekCard(){   // 新しい週の最初だけ。閉じたら settings.weekSeen に週の初日を残す
   const start = weekStart(); if (S.settings.weekSeen === start) return null;
@@ -1074,15 +1082,21 @@ function lastWeekCard(){   // 新しい週の最初だけ。閉じたら setting
   if (!prev.answers) return null;
   for (let i = 0; i < 7; i++) if (answeredOn(addDays(start, i))) return null;   // 今週もう学習したら出さない
   const seen = () => { S.settings = {...S.settings, weekSeen: start}; saveSettings(); };
+  const close = () => {   // 閉じたら「今日の学習」の見出しへ移る（フォーカスが body に落ちないように）
+    seen(); document.getElementById('last-week')?.remove();
+    const hd = [...view.querySelectorAll('h2')].find(x => x.textContent === '今日の学習');
+    if (hd){ hd.setAttribute('tabindex', '-1'); hd.focus(); }
+  };
+  const few = prev.days <= 2;   // 休みが多かった週は数字を大きく見せない
   return h('section', {class:'card', id:'last-week'}, h('h2', {}, '先週のふりかえり'),
-    h('div', {class:'wk-nums'},
+    few ? null : h('div', {class:'wk-nums'},
       h('div', {}, h('b', {}, prev.days), h('span', {}, '学習した日')),
       h('div', {}, h('b', {}, prev.answers), h('span', {}, '回答数')),
       h('div', {}, h('b', {}, prev.newTerms), h('span', {}, '新しく始めた用語'))),
-    h('p', {class:'small', style:'margin:6px 0 0'}, prev.days >= 5 ? '先週もよく続けました。今週もこの調子で。' : '先週の分もちゃんと残っています。今週も少しずつ進めましょう。'),
+    h('p', {class:'small', style:'margin:6px 0 0'}, few ? ['先週は少なめでした。', h('br'), `今週は${MIN_STAMP}問からで大丈夫です。`] : prev.days >= 5 ? `先週は${prev.days}日できました。今週もこの調子で。` : '少ない週があっても、記録はそのまま積み上がっています。今週も少しずつ進めましょう。'),
     h('div', {class:'wk-btns'},
-      h('button', {class:'btn', onclick:() => { seen(); renderStats(); }}, '分析で詳しく見る'),
-      h('button', {class:'btn link', onclick:() => { seen(); document.getElementById('last-week')?.remove(); }}, '閉じる')));
+      h('button', {class:'btn link', onclick:() => { seen(); renderStats(); }}, '分析で詳しく見る'),
+      h('button', {class:'btn link', onclick: close}, '閉じる')));
 }
 
 /* ===== 分析 ===== */
