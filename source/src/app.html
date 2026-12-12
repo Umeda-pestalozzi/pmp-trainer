@@ -160,7 +160,9 @@ textarea{width:100%;min-height:70px;font:inherit;font-size:16px;color:var(--ink)
 .ifthen .field{margin:0 0 10px}
 .ifthen .field input{max-width:none;width:100%;box-sizing:border-box}
 .ifcard{border-left:4px solid var(--hl);background:var(--soft);padding:12px 14px;margin:0 0 14px}
-.ifcard p{margin:0 0 10px;font-weight:700;line-height:1.6}
+.ifcard p{margin:0 0 10px;font-weight:700;line-height:1.6;text-wrap:pretty}
+.ifcard p span{display:inline-block}
+.ifthen p{text-wrap:pretty}
 /* 表 */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -431,7 +433,8 @@ function icsText(){   // 毎日決めた時刻に通知が出る、カレンダ�
     `RRULE:FREQ=DAILY;UNTIL=${examKey().replaceAll('-', '')}T235959`,
     `SUMMARY:${esc('PMP用語（まず5問だけ）')}`, `DESCRIPTION:${esc((S.settings.planPlace ? S.settings.planPlace + '。' : '') + url)}`, `URL:${url}`,
     'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('PMP用語の時間です。まず5問だけ')}`,'TRIGGER:PT0M','END:VALARM',
-    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('まだなら5問だけ')}`,'TRIGGER:PT2H','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
+    ...(secondAlarm() ? ['BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('まだなら5問だけ')}`,'TRIGGER:PT2H','END:VALARM'] : []),
+    'END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
 }
 async function exportIcs(){
   if (daysLeft() < 2) return toast('試験日が近いため、毎日の予定は作りません');
@@ -559,13 +562,16 @@ function stampCard(){
 }
 const PLAN_PRESETS = [['朝の通勤電車で','07:30'],['昼休みに','12:30'],['夕食のあとに','20:00'],['寝る前、布団に入る前に','22:30']];
 const IF_WHEN = ['やる気が出ない','時間がない','予定の時間を過ぎた'], IF_THEN = ['まず5問だけやる','寝る前に5問だけ','翌朝に5問'];
-const ifThenText = () => { const it = S.settings.ifThen; return it && it.when && it.then ? `もし${it.when}なら、${it.then}。` : null; };
+const ifThenParts = () => { const it = S.settings.ifThen; return it && it.when && it.then ? [`もし${it.when}なら、`, `${it.then}。`, ...(/翌朝|明日/.test(it.then) ? ['今夜できるなら、', '5問だけでも。'] : [])] : null; };   // 句のまとまりで折り返す
+const followAt = () => { const m = /^(\d{2}):(\d{2})$/.exec(S.settings.planTime || ''); return m ? Number(m[1]) * 60 + Number(m[2]) + 120 : 20 * 60; };   // 予定の2時間後（分）。予定がなければ夜8時
+const secondAlarm = () => followAt() < 23 * 60;   // 夜11時以降になる2つ目の通知は入れない
+const icsHelp = () => 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。' + (secondAlarm() ? '2時間後にも「まだなら5問だけ」と通知が出ます。この2つ目は、その日の分を済ませた日にも鳴ります。' : '');
 function chipField(id, label, presets, value, ph){   // 候補ボタン＋自由記入
   const inp = h('input', {id, type:'text', maxlength:'30', placeholder: ph, value});
   const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === inp.value.trim())));
   const btns = presets.map(x => h('button', {class:'btn', type:'button', onclick:() => { inp.value = x; mark(); }}, x));
   inp.addEventListener('input', mark); mark();
-  return {inp, el: h('div', {}, h('div', {class:'field'}, h('label', {for:id}, label), h('div', {class:'presets', style:'margin:4px 0 8px'}, btns), inp))};
+  return {inp, el: h('div', {}, h('div', {class:'field'}, h('label', {for:id}, label), h('div', {class:'presets', role:'group', 'aria-label':`「${label}」の候補`, style:'margin:4px 0 8px'}, btns), inp))};
 }
 function planEditor(onSaved){
   const time = h('input', {id:'plan-time', type:'time', value: S.settings.planTime || '07:30'});
@@ -587,7 +593,7 @@ function planEditor(onSaved){
       h('div', {class:'field', style:'margin:0'}, h('label', {for:'plan-time'}, '時刻'), time),
       h('div', {class:'field', style:'margin:0;flex:1;min-width:12em'}, h('label', {for:'plan-place'}, 'どこで・何のあとに'), place)),
     h('div', {class:'ifthen'},
-      h('p', {class:'small', style:'margin:0 0 8px'}, h('b', {}, 'つまずいた日の計画'), '（決めなくても大丈夫です）', h('br'), 'できなかった日にどうするかを先に決めておくと、そこで止まらずに戻れます。'),
+      h('p', {class:'small', style:'margin:0 0 8px'}, h('b', {}, 'つまずいた日の計画'), h('span', {style:'display:inline-block'}, '（決めなくても大丈夫です）'), h('br'), 'できなかった日にどうするかを先に決めておくと、そこで止まらずに戻れます。'),
       wh.el, th.el),
     h('button', {class:'btn primary', style:'margin-top:12px', onclick: save}, 'これで決める'));
 }
@@ -791,11 +797,11 @@ function renderHome(){
       sk.atRisk ? h('span', {}, '昨日は休み。今日やれば続きます') : null),
     planLine() ? h('div', {class:'plan'}, planLine()) : null));
 
-  const hr = new Date().getHours();   // 夜8時を過ぎてまだ・休み明け・続けた日数が途切れそうな日に、自分で決めた「もし〜なら」を出す
-  const ifLine = total && !capped && !stamped(today) && (hr >= 20 || hr < ROLLOVER_H || isComeback() || sk.atRisk) ? ifThenText() : null;
-  const ifCard = ifLine ? h('div', {class:'ifcard'}, h('p', {}, ifLine),
-    h('button', {class:'btn primary wide big-go', onclick:() => startSession(false, true)}, `${MIN_STAMP}問だけやる`)) : null;
-  const startBtns = mini => [ifCard,
+  const nowD = new Date(), nowM = nowD.getHours() * 60 + nowD.getMinutes();   // 予定の2時間後を過ぎてまだ・休み明け・続けた日数が途切れそうな日に、自分で決めた「もし〜なら」を出す
+  const ifLine = total && !capped && !stamped(today) && (nowM >= followAt() || nowD.getHours() < ROLLOVER_H || isComeback() || sk.atRisk) ? ifThenParts() : null;
+  const ifCard = ifLine ? h('div', {class:'ifcard'}, h('p', {}, ifLine.map(x => h('span', {}, x))),
+    h('button', {class:'btn primary wide big-go', onclick:() => startSession(false, true)}, `まず${MIN_STAMP}問だけ`)) : null;
+  const startBtns = mini => [
     h('button', {class:'btn wide' + (ifCard ? '' : ' primary big-go'), onclick:() => startSession(false)}, mini ? '続けて残りもやる' : '学習を始める'),
     !mini && !ifCard ? h('button', {class:'btn wide', style:'margin-top:8px', onclick:() => startSession(false, true)}, `まず${MIN_STAMP}問だけ`) : null];
   let todayBody;
@@ -806,7 +812,7 @@ function renderHome(){
     todayBody = [h('p', {style:'margin:0 0 12px'}, '今日の分は終わりです。続きは明日、忘れかけている順に出します。まだやりたい日だけ、続けてどうぞ。'), ...startBtns(true)];
   } else {
     const shown = Math.min(total, cap - ans);
-    todayBody = [
+    todayBody = [ifCard,
       h('div', {class:'grid3'},
         h('div', {class:'stat'}, h('span',{class:'n'}, Math.min(c.rev + c.learn, Math.max(0, cap - ans - c.newDefs))), h('span',{class:'l'}, '復習')),
         h('div', {class:'stat'}, h('span',{class:'n'}, c.newDefs), h('span',{class:'l'}, '新しい用語')),
@@ -1131,7 +1137,7 @@ function renderSettings(){
   const planNow = h('p', {class:'small', style:'margin:0'}, planLine() ? `いまの予定：${planLine()}` : 'まだ決めていません。');
   const icsBox = h('div', {style:'margin-top:14px'},
     h('button', {class:'btn', onclick: exportIcs}, 'カレンダーに毎日の予定を入れる'),
-    h('p', {class:'small muted', style:'margin:6px 0 0'}, 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。'));
+    h('p', {class:'small muted', style:'margin:6px 0 0'}, icsHelp()));
   icsBox.hidden = !(WEB && S.settings.planTime);
   const exam = h('input', {id:'set-exam', type:'date', value: st.exam});
   const minutes = h('input', {id:'set-min', type:'number', min:'5', max:'180', step:'5', value: st.minutes});
@@ -1153,7 +1159,7 @@ function renderSettings(){
   render(h('div', {style:'display:flex;flex-direction:column;gap:16px'},
     h('div', {class:'card'}, h('h2', {}, 'いつ・どこでやるか'),
       planNow,
-      planEditor(() => { planNow.textContent = `いまの予定：${planLine()}`; icsBox.hidden = !(WEB && S.settings.planTime); }),
+      planEditor(() => { planNow.textContent = `いまの予定：${planLine()}`; icsBox.hidden = !(WEB && S.settings.planTime); icsBox.lastChild.textContent = icsHelp(); }),
       icsBox),
     h('div', {class:'card'}, h('h2', {}, '学習計画'),
       h('div', {class:'field'}, h('label', {for:'set-exam'}, '試験日'), exam, h('span', {class:'muted'}, '復習の間隔はこの日を越えないように決まります。試験の3週間前に新規の追加を止め、2週間前から復習を増やします。')),
