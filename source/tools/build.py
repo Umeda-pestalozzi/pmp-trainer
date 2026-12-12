@@ -66,37 +66,44 @@ sub('<title>PMP用語トレーナー</title>', '''<title>PMP用語トレーナ�
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PMP用語">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f2f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11161d" media="(prefers-color-scheme: dark)">''')
+<meta name="theme-color" content="#ffe94a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1c07" media="(prefers-color-scheme: dark)">''')
 (web/'index.html').write_text(w, encoding='utf-8')
 shutil.copy(root/'dist/terms.json', web/'terms.json')
 shutil.copy(FSRS_SRC, web/'fsrs.js')
 (web/'manifest.webmanifest').write_text(json.dumps({
   "name":"PMP用語トレーナー","short_name":"PMP用語","lang":"ja","start_url":"./","scope":"./","display":"standalone",
-  "background_color":"#f2f3ef","theme_color":"#2c4c85",
+  "background_color":"#ffe94a","theme_color":"#ffe94a",
   "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},
            {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}, ensure_ascii=False, indent=1), encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
-for size in (180, 192, 512):
-    im = Image.new('RGB', (size, size), '#2c4c85'); d = ImageDraw.Draw(im)
-    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(size*0.27))
+import math
+for size in (180, 192, 512):   # 蛍光ペンの黄色に黒の「PMP」、右下に赤い花丸
+    S4 = size*4; im = Image.new('RGB', (S4, S4), '#ffe94a'); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(S4*0.30))
     bb = d.textbbox((0,0), 'PMP', font=f); tw, th = bb[2]-bb[0], bb[3]-bb[1]
-    d.text(((size-tw)/2 - bb[0], size*0.40 - th/2 - bb[1]), 'PMP', font=f, fill='white')
-    y = size*0.66; r = size*0.045
-    for i, c in enumerate(('#ffffff', '#ffffff', '#8fb0ec', '#8fb0ec')):   # 間隔が開いていく復習を表す4つの点
-        x = size*0.26 + [0, 0.10, 0.25, 0.48][i]*size
-        d.ellipse([x-r, y-r, x+r, y+r], fill=c)
-    im.save(web/f'icon-{size}.png')
+    d.text(((S4-tw)/2 - bb[0], S4*0.40 - th/2 - bb[1]), 'PMP', font=f, fill='#161616')
+    cx, cy, R = S4*0.70, S4*0.72, S4*0.15; w = int(S4*0.022)
+    pts = [(cx + (R*(0.83+0.17*abs(math.sin(a*4.5))))*math.cos(a), cy + (R*(0.83+0.17*abs(math.sin(a*4.5))))*math.sin(a)) for a in [i/360*2*math.pi for i in range(361)]]
+    d.line(pts, fill='#c8361c', width=w, joint='curve')
+    sp = [(cx + (R*0.08 + R*0.6*t)*math.cos(t*2.3*2*math.pi), cy + (R*0.08 + R*0.6*t)*math.sin(t*2.3*2*math.pi)) for t in [i/150 for i in range(151)]]
+    d.line(sp, fill='#c8361c', width=w, joint='curve')
+    im.resize((size, size), Image.LANCZOS).save(web/f'icon-{size}.png')
 files = ['./', 'index.html', 'terms.json', 'fsrs.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
 ver = hashlib.sha256(b''.join((web/f).read_bytes() for f in files[1:])).hexdigest()[:10]
 (web/'sw.js').write_text(f'''// 版: {ver}（中身が変わると版も変わり、古い保存分を入れ替える）
 const CACHE = 'pmp-{ver}';
 const FILES = {json.dumps(files)};
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
-self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
+self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'pmp-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com'){{
+    e.respondWith(caches.open('pmp-fonts').then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => {{ if (r.ok || r.type === 'opaque') c.put(e.request, r.clone()); return r; }}))));
+    return;
+  }}
+  if (u.origin !== location.origin) return;
   // 通信できれば最新を取り、できなければ保存分を使う
   e.respondWith(fetch(e.request).then(r => {{ if (r.ok) {{ const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); }} return r; }})
     .catch(() => caches.match(e.request, {{ignoreSearch: true}})));
