@@ -66,19 +66,20 @@ sub('<title>PMP用語トレーナー</title>', '''<title>PMP用語トレーナ�
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PMP用語">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#06102a">''')
+<meta name="theme-color" content="#0f2f86">''')
 (web/'index.html').write_text(w, encoding='utf-8')
 shutil.copy(root/'dist/terms.json', web/'terms.json')
 shutil.copy(FSRS_SRC, web/'fsrs.js')
 (web/'manifest.webmanifest').write_text(json.dumps({
   "name":"PMP用語トレーナー","short_name":"PMP用語","lang":"ja","start_url":"./","scope":"./","display":"standalone",
-  "background_color":"#0b1530","theme_color":"#06102a",
+  "background_color":"#0c2363","theme_color":"#0f2f86",
   "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},
            {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}, ensure_ascii=False, indent=1), encoding='utf-8')
 from PIL import Image, ImageDraw, ImageFont
 import math
 for size in (180, 192, 512):   # 紺の地に白の斜体「PMP」、赤と黄の斜めライン
-    S4 = size*4; im = Image.new('RGB', (S4, S4), '#0b1530'); d = ImageDraw.Draw(im)
+    S4 = size*4; im = Image.new('RGB', (S4, S4)); d = ImageDraw.Draw(im)
+    for y in range(S4): d.line([(0, y), (S4, y)], fill=(int(29-(29-12)*y/S4), int(85-(85-35)*y/S4), int(208-(208-99)*y/S4)))   # 光沢のある青
     def band(x0, w, col):
         sk = S4*0.42; d.polygon([(x0, S4), (x0+w, S4), (x0+w+sk, 0), (x0+sk, 0)], fill=col)
     band(S4*0.50, S4*0.07, '#e4002b'); band(S4*0.60, S4*0.025, '#ffc906')

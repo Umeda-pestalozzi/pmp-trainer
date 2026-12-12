@@ -1,5 +1,5 @@
-// 版: 3619d55c0c（中身が変わると版も変わり、古い保存分を入れ替える）
-const CACHE = 'pmp-3619d55c0c';
+// 版: b44cd06f37（中身が変わると版も変わり、古い保存分を入れ替える）
+const CACHE = 'pmp-b44cd06f37';
 const FILES = ["./", "index.html", "terms.json", "fsrs.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'pmp-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
