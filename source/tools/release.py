@@ -48,6 +48,7 @@ try:
         ('5. 数日間の使い方（スタンプ・続けた日数・休み明け・時間上限）', 'tests/habit.js', lambda o: 'HABIT OK' in o),
         ('6. 過去の版の記録をそのまま開ける・読み込める', 'tests/compat.js', lambda o: 'COMPAT OK' in o),
         ('7. 実際のペースに合わせた1日の上限', 'tests/pace.js', lambda o: 'PACE OK' in o),
+        ('8. つまずいた日の計画（もし〜なら）・2つ目の通知', 'tests/ifthen.js', lambda o: 'IFTHEN OK' in o),
     ]
     for name, test, good in checks:
         try:

@@ -156,6 +156,11 @@ textarea{width:100%;min-height:70px;font:inherit;font-size:16px;color:var(--ink)
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .presets .btn{min-height:44px;padding:8px 12px;font-weight:400;border-color:var(--line)}
 .presets .btn[aria-pressed="true"]{border-color:var(--rule);background:var(--soft);font-weight:700}
+.ifthen{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.ifthen .field{margin:0 0 10px}
+.ifthen .field input{max-width:none;width:100%;box-sizing:border-box}
+.ifcard{border-left:4px solid var(--hl);background:var(--soft);padding:12px 14px;margin:0 0 14px}
+.ifcard p{margin:0 0 10px;font-weight:700;line-height:1.6}
 /* 表 */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -413,7 +418,8 @@ function icsText(){   // 毎日決めた時刻に通知が出る、カレンダ�
     'UID:pmp-daily@pmp-trainer', `SEQUENCE:${Math.floor(Date.now() / 1000)}`, `DTSTAMP:${now}`, `DTSTART:${start}T${hh}${mm}00`, `DURATION:PT${Math.max(5, Number(S.settings.minutes) || 30)}M`,
     `RRULE:FREQ=DAILY;UNTIL=${examKey().replaceAll('-', '')}T235959`,
     `SUMMARY:${esc('PMP用語（まず5問だけ）')}`, `DESCRIPTION:${esc((S.settings.planPlace ? S.settings.planPlace + '。' : '') + url)}`, `URL:${url}`,
-    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('PMP用語の時間です。まず5問だけ')}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('PMP用語の時間です。まず5問だけ')}`,'TRIGGER:PT0M','END:VALARM',
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc('まだなら5問だけ')}`,'TRIGGER:PT2H','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n') + '\r\n';
 }
 async function exportIcs(){
   if (daysLeft() < 2) return toast('試験日が近いため、毎日の予定は作りません');
@@ -432,6 +438,7 @@ function checkBackup(o){
     if (k === 'pmpv1:settings'){
       if (x.exam != null && !/^\d{4}-\d{2}-\d{2}$/.test(x.exam)) delete x.exam;
       if (x.planTime != null && !/^\d{2}:\d{2}$/.test(x.planTime)) delete x.planTime;
+      if (x.ifThen != null && !(x.ifThen && typeof x.ifThen.when === 'string' && typeof x.ifThen.then === 'string')) delete x.ifThen;   // 任意の項目。形が違えば捨てて読み込む
       data[k] = JSON.stringify(x); continue;
     }
     data[k] = v;
@@ -539,19 +546,37 @@ function stampCard(){
     h('div', {class:'legend'}, h('span', {}, hanko('full'), 'その日の分を全部'), h('span', {}, hanko('done'), `${MIN_STAMP}問以上`)));
 }
 const PLAN_PRESETS = [['朝の通勤電車で','07:30'],['昼休みに','12:30'],['夕食のあとに','20:00'],['寝る前、布団に入る前に','22:30']];
+const IF_WHEN = ['やる気が出ない','時間がない','予定の時間を過ぎた'], IF_THEN = ['まず5問だけやる','寝る前に5問だけ','翌朝に5問'];
+const ifThenText = () => { const it = S.settings.ifThen; return it && it.when && it.then ? `もし${it.when}なら、${it.then}。` : null; };
+function chipField(id, label, presets, value, ph){   // 候補ボタン＋自由記入
+  const inp = h('input', {id, type:'text', maxlength:'30', placeholder: ph, value});
+  const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === inp.value.trim())));
+  const btns = presets.map(x => h('button', {class:'btn', type:'button', onclick:() => { inp.value = x; mark(); }}, x));
+  inp.addEventListener('input', mark); mark();
+  return {inp, el: h('div', {}, h('div', {class:'field'}, h('label', {for:id}, label), h('div', {class:'presets', style:'margin:4px 0 8px'}, btns), inp))};
+}
 function planEditor(onSaved){
   const time = h('input', {id:'plan-time', type:'time', value: S.settings.planTime || '07:30'});
   const place = h('input', {id:'plan-place', type:'text', maxlength:'40', placeholder:'例：朝の通勤電車で', value: S.settings.planPlace || ''});
   const btns = PLAN_PRESETS.map(([pl, tm]) => h('button', {class:'btn', type:'button', 'aria-pressed': String(place.value === pl), onclick:() => { place.value = pl; time.value = tm; btns.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === pl))); }}, pl));
+  const it = S.settings.ifThen || {};
+  const wh = chipField('if-when', 'もし', IF_WHEN, it.when || '', '例：疲れて帰ってきた'), th = chipField('if-then', 'なら', IF_THEN, it.then || '', '例：まず5問だけやる');
   const save = () => {
     if (!/^\d{2}:\d{2}$/.test(time.value)) return toast('時刻を入れてください');
-    S.settings = {...S.settings, planTime: time.value, planPlace: place.value.trim()}; saveSettings(); toast('決めました。その時間に開けば十分です'); onSaved && onSaved();
+    const w = wh.inp.value.trim().replace(/(なら|ならば)?[、。]*$/, ''), t = th.inp.value.trim().replace(/[、。]+$/, '');
+    if (!w !== !t) return toast(w ? '「なら」のほうも入れてください' : '「もし」のほうも入れてください');
+    const next = {...S.settings, planTime: time.value, planPlace: place.value.trim()};
+    if (w) next.ifThen = {when: w, then: t}; else delete next.ifThen;
+    S.settings = next; saveSettings(); toast('決めました。その時間に開けば十分です'); onSaved && onSaved();
   };
   return h('div', {},
     h('div', {class:'presets'}, btns),
     h('div', {class:'row', style:'align-items:flex-end;gap:10px'},
       h('div', {class:'field', style:'margin:0'}, h('label', {for:'plan-time'}, '時刻'), time),
       h('div', {class:'field', style:'margin:0;flex:1;min-width:12em'}, h('label', {for:'plan-place'}, 'どこで・何のあとに'), place)),
+    h('div', {class:'ifthen'},
+      h('p', {class:'small', style:'margin:0 0 8px'}, h('b', {}, 'つまずいた日の計画'), '（決めなくても大丈夫です）', h('br'), 'できなかった日にどうするかを先に決めておくと、そこで止まらずに戻れます。'),
+      wh.el, th.el),
     h('button', {class:'btn primary', style:'margin-top:12px', onclick: save}, 'これで決める'));
 }
 function progressLine(){   // 700語のうちどこまで来たか（予定との差だけを伝え、1日のノルマの数字は出さない）
@@ -754,9 +779,13 @@ function renderHome(){
       sk.atRisk ? h('span', {}, '昨日は休み。今日やれば続きます') : null),
     planLine() ? h('div', {class:'plan'}, planLine()) : null));
 
-  const startBtns = mini => [
-    h('button', {class:'btn primary wide big-go', onclick:() => startSession(false)}, mini ? '続けて残りもやる' : '学習を始める'),
-    !mini ? h('button', {class:'btn wide', style:'margin-top:8px', onclick:() => startSession(false, true)}, `まず${MIN_STAMP}問だけ`) : null];
+  const hr = new Date().getHours();   // 夜8時を過ぎてまだ・休み明け・続けた日数が途切れそうな日に、自分で決めた「もし〜なら」を出す
+  const ifLine = total && !capped && !stamped(today) && (hr >= 20 || hr < ROLLOVER_H || isComeback() || sk.atRisk) ? ifThenText() : null;
+  const ifCard = ifLine ? h('div', {class:'ifcard'}, h('p', {}, ifLine),
+    h('button', {class:'btn primary wide big-go', onclick:() => startSession(false, true)}, `${MIN_STAMP}問だけやる`)) : null;
+  const startBtns = mini => [ifCard,
+    h('button', {class:'btn wide' + (ifCard ? '' : ' primary big-go'), onclick:() => startSession(false)}, mini ? '続けて残りもやる' : '学習を始める'),
+    !mini && !ifCard ? h('button', {class:'btn wide', style:'margin-top:8px', onclick:() => startSession(false, true)}, `まず${MIN_STAMP}問だけ`) : null];
   let todayBody;
   if (!total){
     todayBody = [h('p', {style:'margin:0 0 12px'}, ans ? '今日の分は終わりました。おつかれさまでした。' : '今日やる分はありません。'),
