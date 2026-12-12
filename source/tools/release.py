@@ -49,6 +49,7 @@ try:
         ('6. 過去の版の記録をそのまま開ける・読み込める', 'tests/compat.js', lambda o: 'COMPAT OK' in o),
         ('7. 実際のペースに合わせた1日の上限', 'tests/pace.js', lambda o: 'PACE OK' in o),
         ('8. つまずいた日の計画（もし〜なら）・2つ目の通知', 'tests/ifthen.js', lambda o: 'IFTHEN OK' in o),
+        ('9. 週のふりかえり（今週と先週の比べ・新しい週の最初だけ出る案内）', 'tests/weekly.js', lambda o: 'WEEKLY OK' in o),
     ]
     for name, test, good in checks:
         try:
