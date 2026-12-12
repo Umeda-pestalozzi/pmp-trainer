@@ -498,19 +498,22 @@ function countDays(logs){ const o = {}; for (const l of logs){ const k = dayKey(
 const answeredOn = k => S.days[k] || 0;
 const todayAnswered = () => answeredOn(dayKey());
 const stamped = k => answeredOn(k) >= MIN_STAMP || fullDays().includes(k);
-const dayCap = () => Math.max(10, Math.round(Number(S.settings.minutes || 30) * 60 / secPerCard()));
-// 実際のペース：直近7日（今日を除く）の、同じ日の続けて答えた間隔の中央値。90秒を超える間隔は休憩とみなす。60件未満なら目安の20秒
-const PACE_DAYS = 7, PACE_MIN_SAMPLES = 60, PACE_MAX_GAP = 90;
+const capFor = minutes => Math.max(10, Math.round(Number(minutes || 30) * 60 / secPerCard()));
+const dayCap = () => capFor(S.settings.minutes);
+// 実際のペース：直近2週間（今日を除く14日）の、同じ日の続けて答えた間隔の平均。90秒を超える間隔は休憩とみなす。60件未満なら目安の20秒
+const PACE_DAYS = 14, PACE_MIN_SAMPLES = 60, PACE_MAX_GAP = 90;
 function computePace(logs, today = dayKey()){
-  const byDay = {};
-  for (const l of logs){ const t = Date.parse(l && l.t); if (!isFinite(t)) continue; const k = dayKey(new Date(t)); if (k < today) (byDay[k] = byDay[k] || []).push(t); }
+  const byDay = {}; const from = addDays(today, -PACE_DAYS);
+  for (const l of logs){ const t = Date.parse(l && l.t); if (!isFinite(t)) continue; const k = dayKey(new Date(t)); if (k >= from && k < today) (byDay[k] = byDay[k] || []).push(t); }
   const gaps = [];
-  for (const k of Object.keys(byDay).sort().slice(-PACE_DAYS)){ const ts = byDay[k].sort((a, b) => a - b); for (let i = 1; i < ts.length; i++){ const g = (ts[i] - ts[i-1]) / 1000; if (g > 0 && g <= PACE_MAX_GAP) gaps.push(g); } }
+  for (const k of Object.keys(byDay)){ const ts = byDay[k].sort((a, b) => a - b); for (let i = 1; i < ts.length; i++){ const g = (ts[i] - ts[i-1]) / 1000; if (g > 0 && g <= PACE_MAX_GAP) gaps.push(g); } }
   if (gaps.length < PACE_MIN_SAMPLES) return {day: today, sec: SEC_PER_CARD, samples: gaps.length, personal: false};
-  gaps.sort((a, b) => a - b); const m = gaps.length >> 1; const med = gaps.length % 2 ? gaps[m] : (gaps[m-1] + gaps[m]) / 2;
-  return {day: today, sec: Math.round(Math.min(40, Math.max(10, med))), samples: gaps.length, personal: true};
+  const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+  return {day: today, sec: Math.round(Math.min(40, Math.max(10, mean))), samples: gaps.length, personal: true};
 }
-async function refreshPace(){ const day = dayKey(); if (S.pace && S.pace.loading === day) return; S.pace = {...(S.pace || {}), loading: day}; try { S.pace = computePace(await loadAllLogs(), day); } catch(e){ S.pace = {day, sec: SEC_PER_CARD, samples: 0, personal: false}; } }
+async function refreshPace(){ const day = dayKey(); if (S.pace && S.pace.loading === day) return; S.pace = {...(S.pace || {}), loading: day}; try { S.pace = computePace(await loadAllLogs(), day); } catch(e){ S.pace = {day, sec: SEC_PER_CARD, samples: 0, personal: false}; }
+  if (dayKey() === day && !document.body.classList.contains('in-session') && document.getElementById('tab-home').hasAttribute('aria-current')) renderHome(); }   // 日付が変わった直後の画面を新しいペースで描き直す
+const paceText = minutes => (S.pace && S.pace.personal ? `1問あたり約${S.pace.sec}秒のペースです（直近2週間）。` : `まだ記録が少ないので、1問${SEC_PER_CARD}秒として計算しています。`) + `${Math.max(5, Number(minutes) || 30)}分なら1日約${capFor(Math.max(5, Number(minutes) || 30))}問です。`;
 function secPerCard(){ if (S.pace && S.pace.day !== dayKey()) refreshPace(); return S.pace && S.pace.sec || SEC_PER_CARD; }
 function streakInfo(){   // 1日の休みは7日に1回までなら続いているとみなす（おやすみ券）
   const today = dayKey(); let d = stamped(today) ? today : addDays(today, -1); let n = 0, lastGrace = null, i = 0;
@@ -599,7 +602,16 @@ function progressLine(){   // 700語のうちどこまで来たか（予定と�
   const diff = started - expected;
   return h('div', {style:'margin-top:14px'},
     h('div', {class:'dom', style:'grid-template-columns:7.5em minmax(0,1fr) 4.5em'}, h('span', {}, '覚え始めた語'), h('div', {class:'bar'}, h('i', {style:`width:${(started / total * 100).toFixed(1)}%`})), h('span', {class:'v'}, `${started}/${total}`)),
-    left > NEW_STOP_DAYS && elapsed >= 3 ? h('p', {class:'small muted', style:'margin:2px 0 0'}, diff >= 0 ? '予定どおり進んでいます。' : `予定より${-diff}語ゆっくりです。この差は直前期の総復習で取り戻せる範囲か、設定の「学習時間」で調整してください。`) : null);
+    left > NEW_STOP_DAYS && elapsed >= 3 ? h('p', {class:'small muted', style:'margin:2px 0 0'}, diff >= 0 ? '予定どおり進んでいます。' : behindText(started, total, left, elapsed)) : null);
+}
+function behindText(started, total, left, elapsed){   // 予定より遅いとき：今のペースのままの見通しと、全部に届くのに足りない時間を正直に伝える（新規は試験の3週間前に止まる）
+  const today = dayKey(); const introLeft = Math.max(1, left - NEW_STOP_DAYS); const days = Math.max(1, Math.min(14, elapsed));
+  const from = addDays(today, -days);
+  const recent = Object.values(S.cards).filter(r => r.kind === 'def' && firstDay(r) && firstDay(r) >= from && firstDay(r) < today).length;
+  const reach = Math.min(total, started + Math.round(recent / days * introLeft));
+  if (reach >= total) return '予定より少しゆっくりですが、今のペースでも試験までに全部の語を始められます。';
+  const more = Math.max(5, Math.round((total - reach) * VIEWS_PER_NEW * secPerCard() / introLeft / 60 / 5) * 5);
+  return `今のペースだと、試験までに始められるのは約${reach}語です。全部に届くには1日あと約${more}分です（設定の「1日の学習時間」で変えられます）。`;
 }
 const planLine = () => S.settings.planTime ? `毎日 ${S.settings.planTime.replace(/^0/, '')}、${S.settings.planPlace || 'この時間に'}` : null;
 
@@ -1134,12 +1146,14 @@ function renderSettings(){
     h('p', {class:'small muted', style:'margin:6px 0 0'}, 'iPhoneのカレンダーに、この時刻の毎日の予定（試験日まで）を追加します。時刻になると通知が出ます。'));
   icsBox.hidden = !(WEB && S.settings.planTime);
   const exam = h('input', {id:'set-exam', type:'date', value: st.exam});
-  const minutes = h('input', {id:'set-min', type:'number', min:'5', max:'180', step:'5', value: st.minutes});
+  const minutes = h('input', {id:'set-min', type:'number', min:'5', max:'180', step:'5', value: st.minutes, 'aria-describedby':'pace-line'});
+  const paceLine = h('span', {class:'muted', id:'pace-line'}, paceText(st.minutes));
+  minutes.addEventListener('input', () => { paceLine.textContent = paceText(minutes.value); });
   const planned = h('input', {id:'set-planned', type:'number', min:String(TERMS.length), max:'2000', step:'50', value: st.planned});
   const over = h('input', {id:'set-new', type:'number', min:'0', max:'100', placeholder:'自動', value: st.newOverride ?? ''});
   const save = () => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(exam.value)) return toast('試験日を入力してください');
-    S.settings = {...st, examSet: true, exam: exam.value, minutes: Math.max(5, Number(minutes.value) || 30), planned: Math.max(TERMS.length, Number(planned.value) || 800), newOverride: over.value === '' ? null : Math.max(0, Number(over.value))};
+    S.settings = {...S.settings, examSet: true, exam: exam.value, minutes: Math.max(5, Number(minutes.value) || 30), planned: Math.max(TERMS.length, Number(planned.value) || 800), newOverride: over.value === '' ? null : Math.max(0, Number(over.value))};
     saveSettings();
     const lim = keyToDate(addDays(exam.value, -2)); lim.setHours(ROLLOVER_H + 1, 0, 0, 0); let moved = 0;   // 試験日を越える復習は試験の2日前までに
     for (const r of Object.values(S.cards)) if (r.fsrs && r.fsrs.state === 2 && new Date(r.fsrs.due) > lim && lim > new Date()){ saveCard({...r, fsrs: {...r.fsrs, due: lim.toISOString()}}); moved++; }
@@ -1157,7 +1171,7 @@ function renderSettings(){
       icsBox),
     h('div', {class:'card'}, h('h2', {}, '学習計画'),
       h('div', {class:'field'}, h('label', {for:'set-exam'}, '試験日'), exam, h('span', {class:'muted'}, '復習の間隔はこの日を越えないように決まります。試験の3週間前に新規の追加を止め、2週間前から復習を増やします。')),
-      h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes, h('span', {class:'muted', id:'pace-line'}, S.pace && S.pace.personal ? `あなたのペース：1問 約${S.pace.sec}秒（直近7日）→ 1日 約${dayCap()}問` : `まだ記録が少ないので、1問${SEC_PER_CARD}秒として計算しています`)),
+      h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes, paceLine),
       h('div', {class:'field'}, h('label', {for:'set-planned'}, '最終的に覚える用語数'), planned, h('span', {class:'muted'}, `いま収録しているのは${TERMS.length}語です。この数を新規追加期間で割って1日の新規数を決めます（現在 1日${nq.pace}語）。`)),
       h('div', {class:'field'}, h('label', {for:'set-new'}, '1日の新規数を固定する'), over, h('span', {class:'muted'}, '空欄なら自動で決めます。')),
       h('button', {class:'btn primary', onclick: save}, '保存する')),
