@@ -3,7 +3,7 @@ const {chromium,devices}=require('playwright');const fs=require('fs');
 await c.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
 const ext=[];c.on('request',r=>{const u=r.url();if(!u.startsWith('http://localhost')&&!u.includes('fonts.googleapis'))ext.push(u)});
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
-const U='http://localhost:8766/';
+const U='http://localhost:'+(process.env.PMP_PORT||8766)+'/';
 await p.goto(U);await p.waitForSelector('text=今日の学習',{timeout:8000});
 console.log('banner:',await p.locator('#banner').innerText());
 await p.screenshot({path:'/tmp/w_home.png'});
@@ -15,9 +15,9 @@ await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.wai
 console.log('sw controlled',await p.evaluate(()=>!!navigator.serviceWorker.controller));
 await c.setOffline(true);await p.reload();await p.waitForSelector('text=今日の学習',{timeout:8000});console.log('offline load ok');await c.setOffline(false);
 // export
-await p.click('#tab-settings');await p.screenshot({path:'/tmp/w_set.png',fullPage:true});
+await p.click('#tab-settings');await p.screenshot({path:'/tmp/pmp'+(process.env.PMP_PORT||8766)+'_set.png',fullPage:true});
 const [dl]=await Promise.all([p.waitForEvent('download'),p.click('text=記録を書き出す')]);
-const f='/tmp/backup_test.json';await dl.saveAs(f);console.log('export name',dl.suggestedFilename());
+const f='/tmp/pmp'+(process.env.PMP_PORT||8766)+'_backup.json';await dl.saveAs(f);console.log('export name',dl.suggestedFilename());
 const o=JSON.parse(fs.readFileSync(f,'utf8'));console.log('export keys',Object.keys(o.data));
 // wipe, import
 await p.evaluate(()=>localStorage.clear());await p.reload();await p.click('#tab-settings');
@@ -26,6 +26,6 @@ console.log('confirm:',(await p.locator('.banner').last().innerText()).slice(0,8
 await p.click('text=置き換えて読み込む');await p.waitForSelector('text=今日の学習');
 console.log('cards after import',await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('pmpv1:cards')||'{}')).length));
 // bad file
-await p.click('#tab-settings');fs.writeFileSync('/tmp/bad.json','{"x":1}');await p.setInputFiles('input[type=file]','/tmp/bad.json');await p.waitForTimeout(300);
+await p.click('#tab-settings');fs.writeFileSync('/tmp/pmp'+(process.env.PMP_PORT||8766)+'_bad.json','{"x":1}');await p.setInputFiles('input[type=file]','/tmp/pmp'+(process.env.PMP_PORT||8766)+'_bad.json');await p.waitForTimeout(300);
 console.log('bad:',await p.locator('.banner.err').innerText());
 console.log('external',ext);console.log('errors',errs);await b.close()})()
