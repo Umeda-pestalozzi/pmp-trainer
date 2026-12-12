@@ -47,6 +47,7 @@ try:
         ('4. iPhone SE 幅で全用語が画面からはみ出さない', 'tests/overflow.js', lambda o: 'overflow check done OK' in o),
         ('5. 数日間の使い方（スタンプ・続けた日数・休み明け・時間上限）', 'tests/habit.js', lambda o: 'HABIT OK' in o),
         ('6. 過去の版の記録をそのまま開ける・読み込める', 'tests/compat.js', lambda o: 'COMPAT OK' in o),
+        ('5-2. つまずいた日の計画（もし〜なら）・2つ目の通知', 'tests/ifthen.js', lambda o: 'IFTHEN OK' in o),
     ]
     for name, test, good in checks:
         try:
