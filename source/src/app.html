@@ -479,7 +479,20 @@ function countDays(logs){ const o = {}; for (const l of logs){ const k = dayKey(
 const answeredOn = k => S.days[k] || 0;
 const todayAnswered = () => answeredOn(dayKey());
 const stamped = k => answeredOn(k) >= MIN_STAMP || fullDays().includes(k);
-const dayCap = () => Math.max(10, Math.round(Number(S.settings.minutes || 30) * 60 / SEC_PER_CARD));
+const dayCap = () => Math.max(10, Math.round(Number(S.settings.minutes || 30) * 60 / secPerCard()));
+// 実際のペース：直近7日（今日を除く）の、同じ日の続けて答えた間隔の中央値。90秒を超える間隔は休憩とみなす。60件未満なら目安の20秒
+const PACE_DAYS = 7, PACE_MIN_SAMPLES = 60, PACE_MAX_GAP = 90;
+function computePace(logs, today = dayKey()){
+  const byDay = {};
+  for (const l of logs){ const t = Date.parse(l && l.t); if (!isFinite(t)) continue; const k = dayKey(new Date(t)); if (k < today) (byDay[k] = byDay[k] || []).push(t); }
+  const gaps = [];
+  for (const k of Object.keys(byDay).sort().slice(-PACE_DAYS)){ const ts = byDay[k].sort((a, b) => a - b); for (let i = 1; i < ts.length; i++){ const g = (ts[i] - ts[i-1]) / 1000; if (g > 0 && g <= PACE_MAX_GAP) gaps.push(g); } }
+  if (gaps.length < PACE_MIN_SAMPLES) return {day: today, sec: SEC_PER_CARD, samples: gaps.length, personal: false};
+  gaps.sort((a, b) => a - b); const m = gaps.length >> 1; const med = gaps.length % 2 ? gaps[m] : (gaps[m-1] + gaps[m]) / 2;
+  return {day: today, sec: Math.round(Math.min(40, Math.max(10, med))), samples: gaps.length, personal: true};
+}
+async function refreshPace(){ const day = dayKey(); if (S.pace && S.pace.loading === day) return; S.pace = {...(S.pace || {}), loading: day}; try { S.pace = computePace(await loadAllLogs(), day); } catch(e){ S.pace = {day, sec: SEC_PER_CARD, samples: 0, personal: false}; } }
+function secPerCard(){ if (S.pace && S.pace.day !== dayKey()) refreshPace(); return S.pace && S.pace.sec || SEC_PER_CARD; }
 function streakInfo(){   // 1日の休みは7日に1回までなら続いているとみなす（おやすみ券）
   const today = dayKey(); let d = stamped(today) ? today : addDays(today, -1); let n = 0, lastGrace = null, i = 0;
   for (; i < 1500; i++, d = addDays(d, -1)){
@@ -595,7 +608,7 @@ function newQuota(){
   const seen = Object.values(S.cards).filter(r => r.kind === 'def').length - introducedToday;
   const planned = Math.max(Number(S.settings.planned) || 800, TERMS.length);
   const pace = Math.ceil(Math.max(0, planned - seen) / Math.max(1, left - NEW_STOP_DAYS));
-  const budget = Math.floor(Number(S.settings.minutes || 30) * 60 / SEC_PER_CARD);
+  const budget = Math.floor(Number(S.settings.minutes || 30) * 60 / secPerCard());
   const dueNow = dueReviews().length;
   const byTime = Math.max(0, Math.floor((budget - dueNow) / VIEWS_PER_NEW));
   const cap = Math.min(pace, byTime + introducedToday);
@@ -660,7 +673,7 @@ function todayCounts(){
   const nw = newCandidates(); const seen = new Set(); const nwU = nw.filter(c => !seen.has(c.note) && seen.add(c.note));
   const rev = dueReviews().length; const learn = activeRecs().filter(r => (r.fsrs.state === 1 || r.fsrs.state === 3)).length;
   const newDefs = nwU.filter(c => c.kind === 'def').length; const unlock = nwU.length - newDefs;
-  const minutes = Math.round(((rev + learn + unlock) * SEC_PER_CARD + newDefs * VIEWS_PER_NEW * SEC_PER_CARD) / 60);
+  const sec = secPerCard(); const minutes = Math.round(((rev + learn + unlock) * sec + newDefs * VIEWS_PER_NEW * sec) / 60);
   return {rev, learn, newDefs, unlock, minutes};
 }
 
@@ -1046,7 +1059,7 @@ function renderSettings(){
       icsBox),
     h('div', {class:'card'}, h('h2', {}, '学習計画'),
       h('div', {class:'field'}, h('label', {for:'set-exam'}, '試験日'), exam, h('span', {class:'muted'}, '復習の間隔はこの日を越えないように決まります。試験の3週間前に新規の追加を止め、2週間前から復習を増やします。')),
-      h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes),
+      h('div', {class:'field'}, h('label', {for:'set-min'}, '1日の学習時間（分）'), minutes, h('span', {class:'muted', id:'pace-line'}, S.pace && S.pace.personal ? `あなたのペース：1問 約${S.pace.sec}秒（直近7日）→ 1日 約${dayCap()}問` : `まだ記録が少ないので、1問${SEC_PER_CARD}秒として計算しています`)),
       h('div', {class:'field'}, h('label', {for:'set-planned'}, '最終的に覚える用語数'), planned, h('span', {class:'muted'}, `いま収録しているのは${TERMS.length}語です。この数を新規追加期間で割って1日の新規数を決めます（現在 1日${nq.pace}語）。`)),
       h('div', {class:'field'}, h('label', {for:'set-new'}, '1日の新規数を固定する'), over, h('span', {class:'muted'}, '空欄なら自動で決めます。')),
       h('button', {class:'btn primary', onclick: save}, '保存する')),
@@ -1075,7 +1088,7 @@ document.getElementById('tab-stats').addEventListener('click', renderStats);
 document.getElementById('tab-settings').addEventListener('click', renderSettings);
 (async () => {
   if (!F){ document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '復習の計算に使う部品を読み込めませんでした。ページを開き直してください。')); return; }
-  try { await loadTerms(); await initStore(); try { S.days = countDays(await loadAllLogs()); } catch(e){ setTimeout(() => toast('過去の学習日数を読み込めませんでした。スタンプの表示が不完全な場合があります'), 1500); } }
+  try { await loadTerms(); await initStore(); try { const logs = await loadAllLogs(); S.days = countDays(logs); S.pace = computePace(logs); } catch(e){ setTimeout(() => toast('過去の学習日数を読み込めませんでした。スタンプの表示が不完全な場合があります'), 1500); } }
   catch(e){
     document.getElementById('banner').replaceChildren(h('div', {class:'banner err'}, '学習記録または用語データを読み込めませんでした。', h('button', {class:'btn', style:'margin-left:8px;min-height:32px;padding:2px 10px', onclick:() => location.reload()}, 'もう一度読み込む')));
     view.replaceChildren(); return;

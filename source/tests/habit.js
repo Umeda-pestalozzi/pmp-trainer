@@ -12,7 +12,7 @@ const play=async(max=400)=>{for(let i=0;i<max;i++){
   if(await p.locator('.opt').count()){await p.locator('.opt').first().click();await p.locator('.conf button').nth(2).click();await p.clock.runFor(500);
      if(await p.locator('#bar button:has-text("次へ")').count()) await p.locator('#bar button:has-text("次へ")').click(); else await p.locator('.grades button').nth(1).click();}
   else {await p.locator('.conf button').nth(2).click();await p.clock.runFor(500);await p.locator('.grades button').nth(2).click();}
-  await p.clock.runFor(60000);} return max;};
+  await p.clock.runFor(91000);} return max;};   // 答えの間隔を90秒超にして、実際のペース（tests/pace.js）の計算に入れない＝1問20秒のまま
 const settings=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('pmpv1:settings')||'{}'));
 await open();
 for(let d=0;d<4;d++){
