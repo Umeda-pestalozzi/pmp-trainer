@@ -34,6 +34,7 @@ for t in out:
     bad = [c for c in t['confusable'] if c not in by]
     if bad: warns.append(f"{t['id']}: 存在しない混同相手 {bad} を削除")
     t['confusable'] = [c for c in t['confusable'] if c in by and c != t['id']]
+orig_conf = {t['id']: list(t['confusable']) for t in out}   # 相互に足す前の、データに書かれた混同相手
 for t in out:   # 混同は相互に
     for c in list(t['confusable']):
         if t['id'] not in by[c]['confusable']: by[c]['confusable'].append(t['id'])
@@ -56,7 +57,7 @@ for t in out:
     if pa is not None and not (isinstance(pa, list) and 1 <= len(pa) <= 6 and all(isinstance(x, dict) and set(x) == {'sym','label'} and 1 <= len(x['label']) <= 16 for x in pa)): errs.append(f"{t['id']}: parts は [{{sym,label}}] 1〜6個、label 16字以内")
     if STRICT:
         if g is None or an is None: errs.append(f"{t['id']}: gist/analogy がない")
-        own = [c for c in t['confusable']]
+        own = orig_conf.get(t['id'], [])
         if own and not (isinstance(df, dict) and df): errs.append(f"{t['id']}: diff がない")
         if t['type'] == '順序型' and not st: errs.append(f"{t['id']}: 順序型なのに steps がない")
         if t['type'] == '数式型' and t['formula'] and not pa: errs.append(f"{t['id']}: 数式型なのに parts がない")

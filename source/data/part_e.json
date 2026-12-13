@@ -21,7 +21,14 @@
    "scope_baseline",
    "performance_measurement_baseline"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "承認済みで実績と比べる基準の日程",
+  "analogy": "家族で決めた旅行の行程表の確定版。遅れたらこの版と比べる",
+  "diff": {
+   "cost_baseline": "スケジュールは日程の基準、コストは予算の基準",
+   "scope_baseline": "スケジュールはいつやるかの基準、スコープは何をやるか",
+   "performance_measurement_baseline": "スケジュールは日程だけ、PMBは3つを統合した基準"
+  }
  },
  {
   "id": "cost_baseline",
@@ -47,7 +54,14 @@
    "contingency_reserve",
    "funding_requirements"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "承認された時期別の予算の基準",
+  "analogy": "月ごとに使う予定額を決めた家計の予算表（想定した出費の予備込み）",
+  "diff": {
+   "management_reserve": "ベースラインはMRを含まない、MRはその外に置く",
+   "contingency_reserve": "ベースラインは予備込みの全体、コンティンジェンシー予備はその一部",
+   "funding_requirements": "ベースラインは予算の基準、資金要求はそれにMRを足した額"
+  }
  },
  {
   "id": "scope_baseline",
@@ -71,7 +85,14 @@
    "cost_baseline",
    "performance_measurement_baseline"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "記述書・WBS・WBS辞書の承認済み基準",
+  "analogy": "家の間取り図と、部屋ごとの説明書をセットで確定させたもの",
+  "diff": {
+   "schedule_baseline": "スコープは何をやるかの基準、スケジュールはいつやるか",
+   "cost_baseline": "スコープは作業範囲の基準、コストは予算の基準",
+   "performance_measurement_baseline": "スコープは範囲のみ、PMBは範囲・日程・コストの統合"
+  }
  },
  {
   "id": "performance_measurement_baseline",
@@ -95,7 +116,14 @@
    "schedule_baseline",
    "scope_baseline"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "範囲・日程・コストを合わせた評価の基準",
+  "analogy": "間取り・工程表・予算表を一つに束ね、進み具合を測るものさし",
+  "diff": {
+   "cost_baseline": "PMBは3つの統合、コスト・ベースラインはその一部",
+   "schedule_baseline": "PMBは3つの統合、スケジュール・ベースラインはその一部",
+   "scope_baseline": "PMBは3つの統合、スコープ・ベースラインはその一部"
+  }
  },
  {
   "id": "activity",
@@ -122,7 +150,14 @@
    "activity_list",
    "milestone"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "スケジュールに載せて実行する作業",
+  "analogy": "「壁を塗る」「棚を付ける」のような、日程に入れる一つひとつの作業",
+  "diff": {
+   "work_package": "アクティビティは動詞で表す作業、WPは成果物単位のまとまり",
+   "activity_list": "アクティビティは作業そのもの、リストはその一覧",
+   "milestone": "アクティビティは期間がある、マイルストーンは期間ゼロの時点"
+  }
  },
  {
   "id": "activity_list",
@@ -146,7 +181,14 @@
    "activity_attributes",
    "wbs"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "実施する作業を並べた一覧",
+  "analogy": "引っ越しの前にやることを書き出した、やることリスト",
+  "diff": {
+   "activity": "リストは一覧、アクティビティは一つひとつの作業",
+   "activity_attributes": "リストは作業の一覧、属性は作業ごとの詳細情報",
+   "wbs": "リストは日程用の作業一覧、WBSは成果物を軸にした分解"
+  }
  },
  {
   "id": "activity_attributes",
@@ -169,7 +211,13 @@
    "activity_list",
    "activity"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "作業ごとの詳しい情報",
+  "analogy": "やることリストの各項目に添えた「担当・順番・必要な道具」のメモ",
+  "diff": {
+   "activity_list": "属性は各作業の詳細、リストは作業の一覧",
+   "activity": "属性は作業を説明する情報、アクティビティは作業そのもの"
+  }
  },
  {
   "id": "milestone",
@@ -194,7 +242,13 @@
    "activity",
    "milestone_chart"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "期間ゼロの重要な節目",
+  "analogy": "家づくりの「上棟」や「引き渡し」のような区切りの時点",
+  "diff": {
+   "activity": "マイルストーンは時点で資源ゼロ、アクティビティは期間と資源を使う",
+   "milestone_chart": "マイルストーンは節目そのもの、チャートはそれを並べた図"
+  }
  },
  {
   "id": "hammock_activity",
@@ -221,7 +275,14 @@
    "activity",
    "milestone_chart"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "複数の作業を1本にまとめた表示",
+  "analogy": "壁・床・照明の作業を「内装工事」として1本の棒で見せる",
+  "diff": {
+   "gantt_chart": "ハンモックはまとめた作業の表示、ガントは日程表そのもの",
+   "activity": "ハンモックは作業の束、アクティビティは個々の作業",
+   "milestone_chart": "ハンモックは期間を持つ、マイルストーン・チャートは時点だけ"
+  }
  },
  {
   "id": "pdm",
@@ -248,7 +309,13 @@
    "network_diagram",
    "fs_relationship"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "作業を箱、依存を矢印で描く作図法",
+  "analogy": "料理の手順を付箋に書き、順番を矢印でつないだ図",
+  "diff": {
+   "network_diagram": "PDMは描き方の手法、ネットワーク図はできあがる図",
+   "fs_relationship": "PDMは作図法、FSはその中で使う関係の一種"
+  }
  },
  {
   "id": "fs_relationship",
@@ -274,7 +341,14 @@
    "ff_relationship",
    "sf_relationship"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "前が終わってから次を始める",
+  "analogy": "壁の塗装が終わってから、家具を運び入れる",
+  "diff": {
+   "ss_relationship": "FSは前の終了で次が開始、SSは前の開始で次も開始",
+   "ff_relationship": "FSは終わりと始まりを結ぶ、FFは終わり同士を結ぶ",
+   "sf_relationship": "FSは前の終了で次が開始、SFは前の開始で次が終了"
+  }
  },
  {
   "id": "ss_relationship",
@@ -300,7 +374,14 @@
    "ff_relationship",
    "lag"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "前が始まったら次も始められる",
+  "analogy": "コンクリートの流し込みが始まったら、表面ならしも始められる",
+  "diff": {
+   "fs_relationship": "SSは開始同士、FSは前の終了と次の開始",
+   "ff_relationship": "SSは開始同士、FFは終了同士を結ぶ",
+   "lag": "SSは関係の種類、ラグはそこに付ける待ち時間"
+  }
  },
  {
   "id": "ff_relationship",
@@ -326,7 +407,14 @@
    "fs_relationship",
    "sf_relationship"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "前が終わらないと次も終われない",
+  "analogy": "原稿の執筆が終わらないと、校正も終われない",
+  "diff": {
+   "ss_relationship": "FFは終了同士、SSは開始同士",
+   "fs_relationship": "FFは終了同士、FSは前の終了と次の開始",
+   "sf_relationship": "FFは前の終了で次が終了、SFは前の開始で次が終了"
+  }
  },
  {
   "id": "sf_relationship",
@@ -352,7 +440,14 @@
    "ff_relationship",
    "ss_relationship"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "前が始まるまで次は終われない",
+  "analogy": "夜勤の人は、朝の担当が来て勤務を始めるまで帰れない",
+  "diff": {
+   "fs_relationship": "SFは前の開始で次が終了、FSは前の終了で次が開始",
+   "ff_relationship": "SFは開始と終了を結ぶ、FFは終了同士",
+   "ss_relationship": "SFは開始と終了を結ぶ、SSは開始同士"
+  }
  },
  {
   "id": "mandatory_dependency",
@@ -379,7 +474,14 @@
    "external_dependency",
    "internal_dependency"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "法や作業の性質で動かせない順序",
+  "analogy": "基礎ができないと柱は立てられない、という変えられない順番",
+  "diff": {
+   "discretionary_dependency": "強制は変えられない順序、任意はチームが選んだ順序",
+   "external_dependency": "強制は順序を変えられない、外部はチーム外の作業に左右される",
+   "internal_dependency": "強制は動かせない順序、内部はチーム内の作業同士の順序"
+  }
  },
  {
   "id": "discretionary_dependency",
@@ -406,7 +508,13 @@
    "mandatory_dependency",
    "fast_tracking"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "慣習などでチームが選んだ順序",
+  "analogy": "「掃除は上から下へ」という、変えようと思えば変えられる習慣の順番",
+  "diff": {
+   "mandatory_dependency": "任意は見直せる順序、強制は動かせない順序",
+   "fast_tracking": "任意依存は並行化の候補、ファスト・トラッキングは重ねる手法"
+  }
  },
  {
   "id": "external_dependency",
@@ -429,7 +537,13 @@
    "internal_dependency",
    "mandatory_dependency"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "プロジェクト外の作業や出来事との依存",
+  "analogy": "役所から建築許可が下りないと、工事を始められない",
+  "diff": {
+   "internal_dependency": "外部はチームの管理外、内部はチームで調整できる",
+   "mandatory_dependency": "外部は誰の管理下かの区分、強制は変えられるかの区分"
+  }
  },
  {
   "id": "internal_dependency",
@@ -452,7 +566,13 @@
    "external_dependency",
    "mandatory_dependency"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "プロジェクト内の作業同士の依存",
+  "analogy": "自分たちの設計が終わってから、自分たちで部品を作る",
+  "diff": {
+   "external_dependency": "内部はチームで調整できる、外部はチームの管理外",
+   "mandatory_dependency": "内部は誰の管理下かの区分、強制は変えられるかの区分"
+  }
  },
  {
   "id": "network_diagram",
@@ -479,7 +599,14 @@
    "gantt_chart",
    "critical_path"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "作業の順序関係を示す図",
+  "analogy": "料理を「下ごしらえ→煮る→盛り付け」と矢印でつないだ流れ図",
+  "diff": {
+   "pdm": "ネットワーク図はできた図、PDMはそれを描く手法",
+   "gantt_chart": "ネットワーク図は順序を示す、ガントは期間を日付上に示す",
+   "critical_path": "ネットワーク図は全体の図、CPはその中の最長経路"
+  }
  },
  {
   "id": "forward_pass",
@@ -505,7 +632,21 @@
    "critical_path",
    "total_float"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "前から順に最早の開始・終了日を出す計算",
+  "analogy": "出発時刻から順に、各地点に最も早く着ける時刻を足し算で出す",
+  "diff": {
+   "backward_pass": "フォワードは前から最早日、バックワードは後ろから最遅日",
+   "critical_path": "フォワード・パスは計算の手順、CPはその結果わかる経路",
+   "total_float": "フォワード・パスはES・EFを出す計算、TFはその結果から出す余裕"
+  },
+  "steps": [
+   "開始作業のESを決める",
+   "ES＋所要期間でEFを出す",
+   "後続のESに先行EFを使う",
+   "合流点は先行EFの最大値",
+   "最後の作業まで繰り返す"
+  ]
  },
  {
   "id": "backward_pass",
@@ -531,7 +672,21 @@
    "total_float",
    "free_float"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "後ろから逆に最遅の開始・終了日を出す計算",
+  "analogy": "待ち合わせ時刻から逆算し、遅くとも何時に家を出るかを決める",
+  "diff": {
+   "forward_pass": "バックワードは後ろから最遅日、フォワードは前から最早日",
+   "total_float": "バックワードはLS・LFを出す計算、TFはそれを使って出す余裕",
+   "free_float": "バックワードは最遅日の計算、FFは後続ESとの差で出す余裕"
+  },
+  "steps": [
+   "最終作業のLFを決める",
+   "LF−所要期間でLSを出す",
+   "先行のLFに後続LSを使う",
+   "分岐点は後続LSの最小値",
+   "最初の作業まで繰り返す"
+  ]
  },
  {
   "id": "near_critical_path",
@@ -556,7 +711,13 @@
    "critical_path",
    "total_float"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "余裕が少なく最長になりかけの経路",
+  "analogy": "一番長い煮込みほどではないが、少し遅れると逆転するパン焼きの流れ",
+  "diff": {
+   "critical_path": "ニアは少しの遅れで最長になる経路、CPは今の最長経路",
+   "total_float": "ニアは余裕の小さい経路、TFは余裕の日数そのもの"
+  }
  },
  {
   "id": "negative_float",
@@ -583,7 +744,14 @@
    "critical_path",
    "schedule_compression"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "今の計画では期限に間に合わない状態",
+  "analogy": "電車に間に合うには5分前に家を出るべきだったのに、まだ家にいる状態",
+  "diff": {
+   "total_float": "負のフロートはTFがマイナスの状態、TFは余裕の日数",
+   "critical_path": "負のフロートは期限超過のサイン、CPは最長の経路",
+   "schedule_compression": "負のフロートは問題の状態、短縮はその対処の手法"
+  }
  },
  {
   "id": "critical_chain",
@@ -610,7 +778,14 @@
    "project_buffer",
    "feeding_buffer"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "資源も考え、余裕をまとめて管理する手法",
+  "analogy": "各自がこっそり持つ予備時間を集め、班全体の予備としてまとめて持つ",
+  "diff": {
+   "critical_path": "CCMは資源とバッファーも考える、CPは順序と期間だけで求める",
+   "project_buffer": "CCMは手法全体、プロジェクト・バッファーは末尾の余裕",
+   "feeding_buffer": "CCMは手法全体、合流バッファーは合流点の余裕"
+  }
  },
  {
   "id": "project_buffer",
@@ -634,7 +809,14 @@
    "critical_chain",
    "contingency_reserve"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "最長の連鎖の最後に置くまとめた余裕",
+  "analogy": "旅行の帰りの便の前に、全体の遅れに備えて空けておく半日",
+  "diff": {
+   "feeding_buffer": "プロジェクト・バッファーは末尾、合流バッファーは合流点に置く",
+   "critical_chain": "バッファーは置く余裕、CCMはそれを使う手法",
+   "contingency_reserve": "バッファーはCCMの期間の余裕、予備は特定リスク用の予備"
+  }
  },
  {
   "id": "feeding_buffer",
@@ -659,7 +841,13 @@
    "project_buffer",
    "critical_chain"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "脇の連鎖が合流する手前に置く余裕",
+  "analogy": "別行動の家族が合流する前に、待ち合わせまで取っておく余裕時間",
+  "diff": {
+   "project_buffer": "合流バッファーは合流点、プロジェクト・バッファーは最後に置く",
+   "critical_chain": "合流バッファーは余裕の一つ、CCMは手法全体"
+  }
  },
  {
   "id": "student_syndrome",
@@ -682,7 +870,13 @@
    "parkinsons_law",
    "padding"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "余裕があっても着手を先延ばしする傾向",
+  "analogy": "夏休みの宿題に最終週まで手を付けない",
+  "diff": {
+   "parkinsons_law": "学生症候群は始めるのが遅い、パーキンソンは時間を使い切る",
+   "padding": "学生症候群は着手の遅れ、パディングは見積りの水増し"
+  }
  },
  {
   "id": "parkinsons_law",
@@ -706,7 +900,14 @@
    "padding",
    "gold_plating"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "仕事は与えられた時間いっぱいに膨らむ",
+  "analogy": "2時間あると思うと、1時間で済む掃除にも2時間かけてしまう",
+  "diff": {
+   "student_syndrome": "パーキンソンは時間を使い切る、学生症候群は着手を遅らせる",
+   "padding": "パーキンソンは余裕を使い切る現象、パディングは余裕を足す行為",
+   "gold_plating": "パーキンソンは時間を埋める、ゴールドは頼まれない機能を足す"
+  }
  },
  {
   "id": "padding",
@@ -733,7 +934,14 @@
    "contingency_reserve",
    "parkinsons_law"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "根拠を示さず見積りに足す余分",
+  "analogy": "30分で着く道を、念のためと黙って1時間と伝えておく",
+  "diff": {
+   "reserve_analysis": "パディングは隠れた上乗せ、予備設定分析は根拠ある予備の設定",
+   "contingency_reserve": "パディングは隠れた余分、コンティンジェンシーは明示した予備",
+   "parkinsons_law": "パディングは余裕を足す行為、パーキンソンはそれを使い切る現象"
+  }
  },
  {
   "id": "rolling_wave",
@@ -758,7 +966,13 @@
    "progressive_elaboration",
    "planning_package"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "近い作業は詳しく、遠い作業は粗く計画",
+  "analogy": "旅行の初日は細かく決め、3日目以降は近づいてから詳しく決める",
+  "diff": {
+   "progressive_elaboration": "ローリング・ウェーブは具体的な手法、段階的詳細化は考え方",
+   "planning_package": "ローリング・ウェーブは手法、計画パッケージは遠い作業の仮置き"
+  }
  },
  {
   "id": "progressive_elaboration",
@@ -782,7 +996,14 @@
    "scope_creep",
    "rom_estimate"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "情報が増えるにつれ計画を詳しくする",
+  "analogy": "家づくりで間取りを決め、次に壁紙、最後にコンセント位置と詰めていく",
+  "diff": {
+   "rolling_wave": "段階的詳細化は考え方、ローリング・ウェーブは日程計画の手法",
+   "scope_creep": "段階的詳細化は範囲内で詳しくする、クリープは無断の範囲拡大",
+   "rom_estimate": "段階的詳細化は計画を詰める流れ、ROMはその初期の粗い見積り"
+  }
  },
  {
   "id": "planning_package",
@@ -808,7 +1029,14 @@
    "work_package",
    "rolling_wave"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "詳細が未定の作業の仮置き枠",
+  "analogy": "旅程表の「3日目：観光（詳細は後日）」という枠",
+  "diff": {
+   "control_account": "計画パッケージはCAの下の要素、CAは管理の上位単位",
+   "work_package": "計画パッケージは詳細未定、WPは詳細まで定めた単位",
+   "rolling_wave": "計画パッケージは仮置きの要素、ローリング・ウェーブは手法"
+  }
  },
  {
   "id": "control_account",
@@ -834,7 +1062,14 @@
    "planning_package",
    "cost_aggregation"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "範囲・予算・日程を合わせて測る管理点",
+  "analogy": "家計簿の「食費」のように、項目ごとに予算と実績を比べる管理の単位",
+  "diff": {
+   "work_package": "CAは複数のWPを束ねる管理点、WPは最下層の作業",
+   "planning_package": "CAは管理点、計画パッケージはその下の詳細未定の枠",
+   "cost_aggregation": "CAは管理の単位、コスト集約は積み上げる手順"
+  }
  },
  {
   "id": "gantt_chart",
@@ -861,7 +1096,14 @@
    "network_diagram",
    "hammock_activity"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "作業の期間を横棒で示す日程表",
+  "analogy": "時間割のように、作業ごとの開始から終了までを横線で塗った表",
+  "diff": {
+   "milestone_chart": "ガントは作業の期間を示す、マイルストーン・チャートは節目だけ",
+   "network_diagram": "ガントは期間を日付上に示す、ネットワーク図は順序を示す",
+   "hammock_activity": "ガントは日程表、ハンモックはその中で作業をまとめた1本"
+  }
  },
  {
   "id": "milestone_chart",
@@ -884,7 +1126,13 @@
    "gantt_chart",
    "milestone"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "重要な節目の日だけを示す日程表",
+  "analogy": "家づくりの「着工・上棟・引き渡し」の日だけを書いた予定表",
+  "diff": {
+   "gantt_chart": "マイルストーン・チャートは節目だけ、ガントは作業の期間も示す",
+   "milestone": "チャートは節目を並べた図、マイルストーンは節目そのもの"
+  }
  },
  {
   "id": "schedule_compression",
@@ -910,7 +1158,14 @@
    "fast_tracking",
    "resource_leveling"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "範囲を減らさず期間を縮める手法の総称",
+  "analogy": "料理の品数は減らさず、人を増やしたり同時に作ったりして早く出す",
+  "diff": {
+   "crashing": "短縮は総称、クラッシングは資源を足すその一手法",
+   "fast_tracking": "短縮は総称、ファスト・トラッキングは並行化の一手法",
+   "resource_leveling": "短縮は期間を縮める、平準化は期間が延びることもある"
+  }
  },
  {
   "id": "what_if_analysis",
@@ -936,7 +1191,13 @@
    "monte_carlo",
    "sensitivity_analysis"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "「もし〜なら」を想定して影響を見る",
+  "analogy": "「もし雨なら」「もし渋滞なら」と、場合ごとに到着時刻を考える",
+  "diff": {
+   "monte_carlo": "What-ifは決めた想定ごと、モンテカルロは多数回の乱数試行",
+   "sensitivity_analysis": "What-ifは状況を想定、感度分析はどの要因が効くかを比べる"
+  }
  },
  {
   "id": "monte_carlo",
@@ -962,7 +1223,14 @@
    "quantitative_risk",
    "triangular_distribution"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "何千回も試算して結果の確率を出す",
+  "analogy": "サイコロを何千回も振って、合計がどの値になりやすいかを調べる",
+  "diff": {
+   "what_if_analysis": "モンテカルロは多数回の試行、What-ifは決めた想定ごと",
+   "quantitative_risk": "モンテカルロは手法の一つ、定量的リスク分析はそのプロセス",
+   "triangular_distribution": "モンテカルロは多数回の試行、単純平均は3つの値の平均"
+  }
  },
  {
   "id": "duration",
@@ -988,7 +1256,13 @@
    "effort",
    "pert"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "開始から終了までにかかる期間",
+  "analogy": "引っ越し作業が月曜から水曜までの3日かかる、という長さ",
+  "diff": {
+   "effort": "所要期間はかかる日数、工数は何人日の労力か",
+   "pert": "所要期間は期間そのもの、PERTはそれを見積る手法"
+  }
  },
  {
   "id": "effort",
@@ -1014,7 +1288,13 @@
    "duration",
    "bottom_up_estimating"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "作業に必要な労働の量（人日など）",
+  "analogy": "1人で6日かかる作業は6人日。3人なら2日で終わりうる",
+  "diff": {
+   "duration": "工数は労力の量、所要期間はかかる日数",
+   "bottom_up_estimating": "工数は見積る対象、ボトムアップは見積る手法"
+  }
  },
  {
   "id": "triangular_distribution",
@@ -1041,7 +1321,28 @@
    "pert_sd",
    "monte_carlo"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "3つの値を同じ重さで平均する見積り",
+  "analogy": "通勤が早くて30分・普通40分・遅くて70分なら、足して3で割る",
+  "diff": {
+   "pert": "単純平均は3で割る、PERTは最可能値を4倍して6で割る",
+   "pert_sd": "単純平均は期待値を出す、標準偏差はばらつきを出す",
+   "monte_carlo": "単純平均は1回の計算、モンテカルロは多数回の試行"
+  },
+  "parts": [
+   {
+    "sym": "O",
+    "label": "楽観値"
+   },
+   {
+    "sym": "M",
+    "label": "最可能値"
+   },
+   {
+    "sym": "P",
+    "label": "悲観値"
+   }
+  ]
  },
  {
   "id": "pert_sd",
@@ -1066,7 +1367,27 @@
    "pert",
    "triangular_distribution"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "見積りのばらつきの大きさ",
+  "analogy": "通勤が30〜90分とぶれる人は、30〜40分の人より到着が読みにくい",
+  "diff": {
+   "pert": "標準偏差はばらつき、PERTの期待値は平均的な見込み",
+   "triangular_distribution": "標準偏差はばらつき、単純平均は期待値を出す式"
+  },
+  "parts": [
+   {
+    "sym": "σ",
+    "label": "標準偏差（ばらつき）"
+   },
+   {
+    "sym": "P",
+    "label": "悲観値"
+   },
+   {
+    "sym": "O",
+    "label": "楽観値"
+   }
+  ]
  },
  {
   "id": "rom_estimate",
@@ -1093,7 +1414,14 @@
    "analogous_estimating",
    "progressive_elaboration"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "初期に作る粗い見積り（−25〜＋75%）",
+  "analogy": "家を建てたいと思った段階で「だいたい3千万円前後」と言う",
+  "diff": {
+   "definitive_estimate": "ROMは初期の広い幅、確定見積りは詳細化後の狭い幅",
+   "analogous_estimating": "ROMは精度の段階、類推は見積りの手法",
+   "progressive_elaboration": "ROMは初期の粗さ、段階的詳細化はそれを詰める流れ"
+  }
  },
  {
   "id": "definitive_estimate",
@@ -1118,7 +1446,13 @@
    "rom_estimate",
    "bottom_up_estimating"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "詳細化後の精度の高い見積り（−5〜＋10%）",
+  "analogy": "設計図が固まったあと工務店が出す、項目ごとの正式な見積書",
+  "diff": {
+   "rom_estimate": "確定は詳細化後の狭い幅、ROMは初期の広い幅",
+   "bottom_up_estimating": "確定は精度の段階、ボトムアップはそれを得る手法"
+  }
  },
  {
   "id": "basis_of_estimates",
@@ -1141,7 +1475,13 @@
    "padding",
    "assumption"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "見積りがどう出たかの裏付け",
+  "analogy": "旅費の見積りに「繁忙期料金・4人分で計算」と添えたメモ",
+  "diff": {
+   "padding": "見積りの根拠は理由を明示、パディングは根拠なく上乗せ",
+   "assumption": "見積りの根拠は裏付けの文書、前提条件はそこに書く要素の一つ"
+  }
  },
  {
   "id": "expert_judgment",
@@ -1166,7 +1506,13 @@
    "analogous_estimating",
    "delphi"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "詳しい人の知識と経験を借りる",
+  "analogy": "家を買う前に、建築に詳しい知人に意見を聞く",
+  "diff": {
+   "analogous_estimating": "専門家の判断は知見の活用全般、類推は過去実績を使う見積り",
+   "delphi": "専門家の判断は知見の活用、デルファイは匿名で意見を集約する手法"
+  }
  },
  {
   "id": "learning_curve",
@@ -1191,7 +1537,12 @@
   "confusable": [
    "parametric_estimating"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "繰り返すほど1回あたりが速く安くなる",
+  "analogy": "餃子を包むのは、10個目より100個目のほうがずっと速い",
+  "diff": {
+   "parametric_estimating": "習熟曲線は単価が下がっていく、パラメトリックは規模に比例"
+  }
  },
  {
   "id": "reserve_analysis",
@@ -1217,7 +1568,14 @@
    "management_reserve",
    "padding"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "リスクに備える予備の量を決め見直す",
+  "analogy": "旅行で起こりうるトラブルから予備費を決め、途中で残りを見直す",
+  "diff": {
+   "contingency_reserve": "予備設定分析は決める手法、コンティンジェンシー予備は決まった予備",
+   "management_reserve": "予備設定分析は分析の手法、マネジメント予備はその対象の一つ",
+   "padding": "予備設定分析は根拠を示す、パディングは隠れた上乗せ"
+  }
  },
  {
   "id": "resource_calendar",
@@ -1240,7 +1598,13 @@
    "project_calendar",
    "resource_leveling"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "資源ごとにいつ使えるかを示す暦",
+  "analogy": "家族それぞれの手帳に書かれた、空いている日の予定",
+  "diff": {
+   "project_calendar": "資源カレンダーは人や物ごと、プロジェクト・カレンダーは全体",
+   "resource_leveling": "資源カレンダーは使える日の情報、平準化はそれに合わせる調整"
+  }
  },
  {
   "id": "project_calendar",
@@ -1262,7 +1626,12 @@
   "confusable": [
    "resource_calendar"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "プロジェクト全体の稼働日の定め",
+  "analogy": "学校の年間予定のような、全体の授業日と休日の決まり",
+  "diff": {
+   "resource_calendar": "プロジェクト・カレンダーは全体共通、資源カレンダーは各資源の空き"
+  }
  },
  {
   "id": "timebox",
@@ -1287,7 +1656,13 @@
    "sprint",
    "rolling_wave"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "期間を固定し中身を調整するやり方",
+  "analogy": "「掃除は30分だけ」と決め、時間内にできる所だけやる",
+  "diff": {
+   "sprint": "タイムボックスは考え方、スプリントはその代表例",
+   "rolling_wave": "タイムボックスは期間を固定、ローリング・ウェーブは詳細化の時期を分ける"
+  }
  },
  {
   "id": "schedule_management_plan",
@@ -1310,7 +1685,13 @@
    "schedule_baseline",
    "cost_management_plan"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "日程をどう作りどう管理するかのルール",
+  "analogy": "「予定表は週1回更新、3日以上遅れたら報告」と決めた家族のルール",
+  "diff": {
+   "schedule_baseline": "計画書は管理のルール、ベースラインは承認済みの日程そのもの",
+   "cost_management_plan": "スケジュールの計画書は日程、コストの計画書はお金の管理ルール"
+  }
  },
  {
   "id": "cost_management_plan",
@@ -1334,7 +1715,14 @@
    "schedule_management_plan",
    "control_threshold"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "コストをどう見積り管理するかのルール",
+  "analogy": "「家計簿は千円単位、予算を1割超えたら見直す」という家のルール",
+  "diff": {
+   "cost_baseline": "計画書は管理のルール、ベースラインは承認済みの予算そのもの",
+   "schedule_management_plan": "コストの計画書はお金、スケジュールの計画書は日程の管理ルール",
+   "control_threshold": "計画書はルール全体、しきい値はその中で決める許容の線"
+  }
  },
  {
   "id": "control_threshold",
@@ -1361,7 +1749,14 @@
    "risk_threshold",
    "cost_management_plan"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "どこまでの差異なら許すかの線",
+  "analogy": "「体温が37.5度を超えたら病院へ」と前もって決めておく目安",
+  "diff": {
+   "corrective_action": "しきい値は対応を始める線、是正処置は超えた後の対応",
+   "risk_threshold": "コントロールしきい値は実績の差異、リスク閾値は不確実さの許容",
+   "cost_management_plan": "しきい値は許容の線、計画書はそれを定める文書"
+  }
  },
  {
   "id": "cost_aggregation",
@@ -1387,7 +1782,20 @@
    "control_account",
    "cost_baseline"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "作業のコストを順に積み上げて予算にする",
+  "analogy": "料理ごとの材料費を献立ごとに足し、さらに1週間の食費にまとめる",
+  "diff": {
+   "bottom_up_estimating": "コスト集約は予算への積み上げ、ボトムアップは見積りの手法",
+   "control_account": "コスト集約は積み上げの手順、CAは途中の管理単位",
+   "cost_baseline": "コスト集約は予算を作る手順、ベースラインはできた予算"
+  },
+  "steps": [
+   "アクティビティのコスト",
+   "ワーク・パッケージに集計",
+   "コントロール・アカウントに集計",
+   "プロジェクト全体に集計"
+  ]
  },
  {
   "id": "funding_limit_reconciliation",
@@ -1413,7 +1821,14 @@
    "resource_leveling",
    "cost_baseline"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "資金の上限に合わせて作業時期をずらす",
+  "analogy": "毎月の小遣いの範囲に収まるよう、買い物の一部を翌月に回す",
+  "diff": {
+   "funding_requirements": "調整は資金枠に合わせる作業、資金要求は必要な額と時期",
+   "resource_leveling": "資金限度での調整はお金の枠、平準化は人や設備の枠に合わせる",
+   "cost_baseline": "調整は支出時期を直す作業、ベースラインはその結果の予算"
+  }
  },
  {
   "id": "funding_requirements",
@@ -1439,7 +1854,14 @@
    "management_reserve",
    "funding_limit_reconciliation"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "いつ、いくら資金が要るかの見通し",
+  "analogy": "家を建てるとき、着工・上棟・完成の各時点で払うお金の予定",
+  "diff": {
+   "cost_baseline": "資金要求はMRを含む、コスト・ベースラインは含まない",
+   "management_reserve": "資金要求は必要資金の全体、MRはそこに足す予備",
+   "funding_limit_reconciliation": "資金要求は必要な額、調整は資金枠に合わせて時期をずらす"
+  }
  },
  {
   "id": "s_curve",
@@ -1465,7 +1887,13 @@
    "cost_baseline",
    "burnup"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "累積のコストや作業量を描いたS字のグラフ",
+  "analogy": "引っ越し作業の累計は、始めと終わりがゆっくりで中盤に一気に増える",
+  "diff": {
+   "cost_baseline": "Sカーブはグラフの形、コスト・ベースラインは予算の基準",
+   "burnup": "Sカーブはコストなどの累積、バーンアップは完了量と総量"
+  }
  },
  {
   "id": "direct_cost",
@@ -1490,7 +1918,13 @@
    "indirect_cost",
    "variable_cost"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "その案件のためだけに出る費用",
+  "analogy": "家族旅行の交通費や宿泊費のように、その旅行だけにかかるお金",
+  "diff": {
+   "indirect_cost": "直接はその案件だけ、間接は複数で共有し配賦",
+   "variable_cost": "直接は割り当て方の軸、変動は量で増減するかの軸"
+  }
  },
  {
   "id": "indirect_cost",
@@ -1516,7 +1950,13 @@
    "direct_cost",
    "fixed_cost"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "複数の案件で共有し配分する費用",
+  "analogy": "家の光熱費のように、家族全員で使って分担するお金",
+  "diff": {
+   "direct_cost": "間接は共有して配賦、直接はその案件だけ",
+   "fixed_cost": "間接は割り当て方の軸、固定は量と無関係かの軸"
+  }
  },
  {
   "id": "fixed_cost",
@@ -1541,7 +1981,13 @@
    "variable_cost",
    "indirect_cost"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "量に関係なく一定額かかる費用",
+  "analogy": "何回使っても毎月同じ額のスマホの定額料金",
+  "diff": {
+   "variable_cost": "固定は量に関係なく一定、変動は量に比例する",
+   "indirect_cost": "固定は量との関係の軸、間接は割り当て方の軸"
+  }
  },
  {
   "id": "variable_cost",
@@ -1566,7 +2012,13 @@
    "fixed_cost",
    "direct_cost"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "量に比例して増減する費用",
+  "analogy": "使った分だけ増える、電気代の使用量に応じた部分",
+  "diff": {
+   "fixed_cost": "変動は量に比例、固定は量に関係なく一定",
+   "direct_cost": "変動は量との関係の軸、直接は割り当て方の軸"
+  }
  },
  {
   "id": "sunk_cost",
@@ -1592,7 +2044,13 @@
    "opportunity_cost",
    "business_case"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "もう取り戻せない過去の支出",
+  "analogy": "見始めた映画がつまらなくても、払った入場料は戻ってこない",
+  "diff": {
+   "opportunity_cost": "埋没は払って戻らない額、機会費用は諦めた選択肢の価値",
+   "business_case": "埋没コストは判断に入れない、ビジネスケースは今後の損得で判断"
+  }
  },
  {
   "id": "opportunity_cost",
@@ -1617,7 +2075,23 @@
    "sunk_cost",
    "npv"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "選ばなかった案から得られたはずの価値",
+  "analogy": "休日に遊びに行くと、その日のバイトで稼げたはずの1万円を手放す",
+  "diff": {
+   "sunk_cost": "機会費用は諦めた価値、埋没は過去に払った額",
+   "npv": "機会費用は選ばなかった案の価値、NPVは案ごとの現在価値の損得"
+  },
+  "parts": [
+   {
+    "sym": "機会費用",
+    "label": "選んだ案で手放した価値"
+   },
+   {
+    "sym": "最も大きい価値",
+    "label": "選ばなかった案の中の最大値"
+   }
+  ]
  },
  {
   "id": "life_cycle_costing",
@@ -1643,7 +2117,13 @@
    "value_engineering",
    "cost_of_quality"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "買ってから捨てるまでの総額で判断",
+  "analogy": "本体が安いプリンターより、インク代込みの総額が安い機種を選ぶ",
+  "diff": {
+   "value_engineering": "LCCは生涯の総額で比べる、VEは機能を保ち費用を下げる",
+   "cost_of_quality": "LCCは生涯の総コスト、品質コストは品質に関わる費用"
+  }
  },
  {
   "id": "value_engineering",
@@ -1669,7 +2149,13 @@
    "life_cycle_costing",
    "grade"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "機能を保ったまま費用を下げる工夫",
+  "analogy": "味は落とさずに、旬の安い食材に替えて料理の原価を下げる",
+  "diff": {
+   "life_cycle_costing": "VEは機能を保ち安くする、LCCは生涯の総額で比べる",
+   "grade": "VEは機能を保つ工夫、グレードを下げると機能が減る"
+  }
  },
  {
   "id": "depreciation",
@@ -1692,7 +2178,13 @@
    "fixed_cost",
    "life_cycle_costing"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "資産の購入費を使う年数に分けて費用にする",
+  "analogy": "5年使う車の代金を、毎年5分の1ずつ費用として数える",
+  "diff": {
+   "fixed_cost": "減価償却は費用の配分処理、固定費は量に関係ない費用",
+   "life_cycle_costing": "減価償却は会計処理、LCCは生涯総額で判断する考え方"
+  }
  },
  {
   "id": "eac_atypical",
@@ -1718,7 +2210,32 @@
    "eac_cpi_spi",
    "etc"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "残りは予算どおり進む前提の完成時総額",
+  "analogy": "初日は渋滞で遅れたが、残りは予定どおりと見て旅費を出し直す",
+  "diff": {
+   "eac": "こちらは残りを予算どおり、BAC÷CPIは今の効率が続く前提",
+   "eac_cpi_spi": "こちらは効率で割らない、もう一方はCPI×SPIで割る",
+   "etc": "こちらは完了時の総額、ETCは残りの分だけ"
+  },
+  "parts": [
+   {
+    "sym": "AC",
+    "label": "実コスト"
+   },
+   {
+    "sym": "BAC",
+    "label": "完成時総予算"
+   },
+   {
+    "sym": "EV",
+    "label": "出来高"
+   },
+   {
+    "sym": "BAC − EV",
+    "label": "残りの作業の予算額"
+   }
+  ]
  },
  {
   "id": "eac_cpi_spi",
@@ -1742,7 +2259,36 @@
    "eac_atypical",
    "tcpi"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "費用と日程の両方の効率を残りに反映",
+  "analogy": "お金の使い方も進み方も悪いままなら、残りの費用はさらに膨らむと見る",
+  "diff": {
+   "eac": "こちらはCPIとSPIの両方を使う、BAC÷CPIはCPIだけ",
+   "eac_atypical": "こちらは効率で割る、もう一方は残りを予算どおりと見る",
+   "tcpi": "こちらは予測総額、TCPIは今後必要な効率"
+  },
+  "parts": [
+   {
+    "sym": "AC",
+    "label": "実コスト"
+   },
+   {
+    "sym": "BAC",
+    "label": "完成時総予算"
+   },
+   {
+    "sym": "EV",
+    "label": "出来高"
+   },
+   {
+    "sym": "CPI",
+    "label": "コスト効率の指数"
+   },
+   {
+    "sym": "SPI",
+    "label": "日程効率の指数"
+   }
+  ]
  },
  {
   "id": "percent_complete",
@@ -1769,7 +2315,28 @@
    "fifty_fifty_rule",
    "weighted_milestone"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "作業がどこまで進んだかの割合",
+  "analogy": "300ページの本を120ページまで読んだら40%",
+  "diff": {
+   "ev": "完了率は割合、EVはそれにBACを掛けた金額",
+   "fifty_fifty_rule": "完了率は進み具合を測る、50/50は開始と完了で半分ずつ",
+   "weighted_milestone": "完了率は割合で測る、重み付けは中間の節目の達成で計上"
+  },
+  "parts": [
+   {
+    "sym": "EV",
+    "label": "出来高"
+   },
+   {
+    "sym": "BAC",
+    "label": "完成時総予算"
+   },
+   {
+    "sym": "完了率",
+    "label": "実際に終わった割合"
+   }
+  ]
  },
  {
   "id": "fifty_fifty_rule",
@@ -1796,7 +2363,14 @@
    "weighted_milestone",
    "percent_complete"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "始めで半分、終わりで残り半分を計上",
+  "analogy": "手伝いを始めたらお小遣いの半分、終えたら残り半分を渡す決まり",
+  "diff": {
+   "zero_hundred_rule": "50/50は開始時に半分計上、0/100は完了まで0",
+   "weighted_milestone": "50/50は短い作業向け、重み付けは長い作業を区切る",
+   "percent_complete": "50/50は決まった割合で計上、完了率は進み具合を測る"
+  }
  },
  {
   "id": "zero_hundred_rule",
@@ -1821,7 +2395,13 @@
    "fifty_fifty_rule",
    "weighted_milestone"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "完了するまで出来高を0とする",
+  "analogy": "宿題は全部終えて提出するまで、1ページも済んだと数えない",
+  "diff": {
+   "fifty_fifty_rule": "0/100は完了まで0、50/50は開始時に半分計上",
+   "weighted_milestone": "0/100は完了時に全額、重み付けは節目ごとに計上"
+  }
  },
  {
   "id": "weighted_milestone",
@@ -1847,7 +2427,14 @@
    "zero_hundred_rule",
    "percent_complete"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "中間の節目ごとに出来高を計上",
+  "analogy": "家づくりで基礎・上棟・内装の完了ごとに、決めた割合を済みとする",
+  "diff": {
+   "fifty_fifty_rule": "重み付けは長い作業向け、50/50は短い作業向け",
+   "zero_hundred_rule": "重み付けは節目ごとに計上、0/100は完了時のみ",
+   "percent_complete": "重み付けは検証できる節目で計上、完了率は割合で測る"
+  }
  },
  {
   "id": "level_of_effort",
@@ -1872,7 +2459,13 @@
    "weighted_milestone",
    "percent_complete"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "成果物を生まず時間に応じて続く支援作業",
+  "analogy": "工事の期間中ずっと続く、現場監督の見回りのような仕事",
+  "diff": {
+   "weighted_milestone": "LOEは時間の経過で計上、重み付けは節目の達成で計上",
+   "percent_complete": "LOEはEV＝PVとみなす、完了率は進み具合を測る"
+  }
  },
  {
   "id": "earned_schedule",
@@ -1895,6 +2488,30 @@
    "spi",
    "sv"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "出来高を時間に換算した進み具合",
+  "analogy": "今の仕上がりは予定表の何日目の分か、で遅れを日数で見る",
+  "diff": {
+   "spi": "SPI(t)は時間で測り終盤も有効、SPIは金額で測り終盤に1へ寄る",
+   "sv": "SV(t)は日数の差、SVは金額の差"
+  },
+  "parts": [
+   {
+    "sym": "ES",
+    "label": "今の出来高が予定上で当たる時点"
+   },
+   {
+    "sym": "AT",
+    "label": "実際の経過時間"
+   },
+   {
+    "sym": "SV(t)",
+    "label": "時間で見た日程差異"
+   },
+   {
+    "sym": "SPI(t)",
+    "label": "時間で見た日程効率"
+   }
+  ]
  }
 ]

@@ -19,7 +19,13 @@
   "confusable": [
    "issue",
    "risk_register"
-  ]
+  ],
+  "gist": "まだ起きていない不確かな出来事",
+  "analogy": "旅行の日に雨が降るかも、晴れて絶景かも、という起きる前の不確かさ",
+  "diff": {
+   "issue": "リスクはまだ起きていない、課題はすでに起きている",
+   "risk_register": "リスクは出来事そのもの、登録簿はそれを記録する文書"
+  }
  },
  {
   "id": "issue",
@@ -45,7 +51,14 @@
    "risk",
    "workaround",
    "risk_register"
-  ]
+  ],
+  "gist": "すでに起きていて対処が要る問題",
+  "analogy": "旅行の当日に実際に雨が降ってきた、という目の前の問題",
+  "diff": {
+   "risk": "課題は起きた問題、リスクはまだ起きていない不確かさ",
+   "workaround": "課題は対処すべき問題、ワークアラウンドはその場の対処",
+   "risk_register": "課題は課題ログで管理、リスクはリスク登録簿で管理"
+  }
  },
  {
   "id": "risk_avoid",
@@ -70,7 +83,14 @@
    "risk_mitigate",
    "risk_exploit",
    "risk_accept"
-  ]
+  ],
+  "gist": "計画を変えて脅威そのものをなくす",
+  "analogy": "台風が来そうなので、旅行の日程そのものをずらす",
+  "diff": {
+   "risk_mitigate": "回避は脅威をなくす、軽減は確率や影響を下げるだけ",
+   "risk_exploit": "回避は脅威を確実に起こさない、活用は好機を確実に起こす",
+   "risk_accept": "回避は計画を変えて手を打つ、受容は事前の対策をしない"
+  }
  },
  {
   "id": "risk_mitigate",
@@ -96,7 +116,14 @@
    "risk_avoid",
    "risk_transfer",
    "risk_enhance"
-  ]
+  ],
+  "gist": "脅威の確率や影響を前もって下げる",
+  "analogy": "大事な書類のデータを複数の場所に保存し、なくしたときの被害を小さくする",
+  "diff": {
+   "risk_avoid": "軽減は脅威が残る、回避は脅威そのものをなくす",
+   "risk_transfer": "軽減は自分で下げる、転嫁は第三者に負担を移す",
+   "risk_enhance": "軽減は脅威を小さくする、強化は好機を大きくする"
+  }
  },
  {
   "id": "risk_transfer",
@@ -122,7 +149,14 @@
    "risk_share",
    "risk_mitigate",
    "fixed_price"
-  ]
+  ],
+  "gist": "脅威の負担を第三者に移す",
+  "analogy": "旅行のキャンセルに備えて保険に入り、損失を保険会社に負ってもらう",
+  "diff": {
+   "risk_share": "転嫁は脅威の負担を移す、共有は好機を第三者と分け合う",
+   "risk_mitigate": "転嫁は負担する人を変える、軽減は確率や影響を下げる",
+   "fixed_price": "転嫁は対応の考え方、定額契約はコスト超過を売り手に移す手段"
+  }
  },
  {
   "id": "risk_accept",
@@ -148,7 +182,14 @@
    "risk_avoid",
    "contingency_reserve",
    "workaround"
-  ]
+  ],
+  "gist": "脅威を認めて事前の対策はしない",
+  "analogy": "小雨くらいなら仕方ないと割り切り、念のため予備費だけ用意しておく",
+  "diff": {
+   "risk_avoid": "受容は計画を変えない、回避は計画を変えて脅威をなくす",
+   "contingency_reserve": "受容は対応の方針、予備はそのために確保する時間やお金",
+   "workaround": "受容は事前に決める方針、ワークアラウンドは起きた後の即席対処"
+  }
  },
  {
   "id": "risk_exploit",
@@ -173,7 +214,14 @@
    "risk_enhance",
    "risk_avoid",
    "risk_share"
-  ]
+  ],
+  "gist": "好機を確実に起こすよう手を打つ",
+  "analogy": "人気店の予約開始と同時に申し込み、確実に席を取る",
+  "diff": {
+   "risk_enhance": "活用は確率100%を狙う、強化は確率を上げるだけ",
+   "risk_avoid": "活用は好機を確実にする、回避は脅威を確実になくす",
+   "risk_share": "活用は自分で確実にする、共有は第三者と組んで分け合う"
+  }
  },
  {
   "id": "risk_enhance",
@@ -198,7 +246,14 @@
    "risk_exploit",
    "risk_mitigate",
    "risk_share"
-  ]
+  ],
+  "gist": "好機の確率や効果を高める",
+  "analogy": "抽選に当たりやすくするため、応募の口数を増やす",
+  "diff": {
+   "risk_exploit": "強化は確率を上げる、活用は確実に起こす",
+   "risk_mitigate": "強化は好機を大きくする、軽減は脅威を小さくする",
+   "risk_share": "強化は自分で高める、共有は第三者と組んで掴む"
+  }
  },
  {
   "id": "risk_share",
@@ -223,7 +278,14 @@
    "risk_transfer",
    "risk_exploit",
    "risk_enhance"
-  ]
+  ],
+  "gist": "好機を第三者と組んで分け合う",
+  "analogy": "一人では出店できない人気イベントに、友人の店と共同で出て利益を分ける",
+  "diff": {
+   "risk_transfer": "共有は好機を分け合う、転嫁は脅威の負担を移す",
+   "risk_exploit": "共有は他者と組む、活用は自分で確実にする",
+   "risk_enhance": "共有は他者と組んで掴む、強化は自分で確率を上げる"
+  }
  },
  {
   "id": "secondary_risk",
@@ -245,7 +307,13 @@
   "confusable": [
    "residual_risk",
    "workaround"
-  ]
+  ],
+  "gist": "対応策を打ったせいで生まれる新しいリスク",
+  "analogy": "防犯のため窓に鉄格子を付けたら、火事のとき逃げにくくなった",
+  "diff": {
+   "residual_risk": "二次リスクは対応で新たに生まれる、残存は対応後も残る分",
+   "workaround": "二次リスクは対応から生じるリスク、ワークアラウンドは計画外の対処"
+  }
  },
  {
   "id": "residual_risk",
@@ -269,7 +337,13 @@
   "confusable": [
    "secondary_risk",
    "contingency_reserve"
-  ]
+  ],
+  "gist": "対応した後もなお残るリスク",
+  "analogy": "傘を持って出ても、横なぐりの雨なら少しは濡れてしまう",
+  "diff": {
+   "secondary_risk": "残存は元のリスクの残り、二次リスクは対応で新たに生じる",
+   "contingency_reserve": "残存はリスクそのもの、予備はそれに備えて確保する分"
+  }
  },
  {
   "id": "contingency_reserve",
@@ -295,7 +369,14 @@
    "management_reserve",
    "risk_accept",
    "residual_risk"
-  ]
+  ],
+  "gist": "特定済みリスクに備えベースライン内に持つ予備",
+  "analogy": "雨で1泊延びるかもと見込んで、旅費にあらかじめ組み込んでおく予備費",
+  "diff": {
+   "management_reserve": "こちらは既知リスク用でPM裁量、MRは未知用で承認が要る",
+   "risk_accept": "予備は確保する時間やお金、受容はそれを使う対応方針",
+   "residual_risk": "予備は備えの資金や時間、残存リスクは備える対象"
+  }
  },
  {
   "id": "management_reserve",
@@ -320,7 +401,13 @@
   "confusable": [
    "contingency_reserve",
    "bac"
-  ]
+  ],
+  "gist": "想定外の事態に備えるベースライン外の予備",
+  "analogy": "家計で使い道を決めずに取っておく、もしもの時の貯金",
+  "diff": {
+   "contingency_reserve": "MRは未知のリスク用、コンティンジェンシーは特定済みリスク用",
+   "bac": "MRはBACに含まれない、BACはベースラインの総額"
+  }
  },
  {
   "id": "risk_appetite",
@@ -342,7 +429,13 @@
   "confusable": [
    "risk_threshold",
    "eef"
-  ]
+  ],
+  "gist": "どれだけ不確実さを引き受ける気があるか",
+  "analogy": "投資で「多少の損は覚悟で大きく狙う」か「元本重視」かという姿勢",
+  "diff": {
+   "risk_threshold": "選好は大まかな姿勢、閾値は具体的な数値の線引き",
+   "eef": "選好は不確実さを取る度合い、EEFはそれも含む組織の環境全般"
+  }
  },
  {
   "id": "risk_threshold",
@@ -366,7 +459,13 @@
   "confusable": [
    "risk_appetite",
    "cv"
-  ]
+  ],
+  "gist": "ここを超えたら対応する許容の線",
+  "analogy": "「旅費が予算を1万円超えたら計画を見直す」と決めた線",
+  "diff": {
+   "risk_appetite": "閾値は測れる数値の線、選好は大まかな姿勢",
+   "cv": "閾値は許容する限度、CVは実際に出た差異の額"
+  }
  },
  {
   "id": "emv",
@@ -391,6 +490,26 @@
   "confusable": [
    "contingency_reserve",
    "risk"
+  ],
+  "gist": "確率×金額を合計した平均的な損得",
+  "analogy": "3割の確率で10万円損するなら、平均すれば3万円の損と見積もる",
+  "diff": {
+   "contingency_reserve": "EMVは計算した期待値、予備は実際に確保する額",
+   "risk": "EMVはリスクを金額で評価する手法、リスクは評価される出来事"
+  },
+  "parts": [
+   {
+    "sym": "Σ",
+    "label": "すべての結果を合計"
+   },
+   {
+    "sym": "発生確率",
+    "label": "その結果が起きる確率"
+   },
+   {
+    "sym": "金額的影響",
+    "label": "損得の額（脅威はマイナス）"
+   }
   ]
  },
  {
@@ -417,7 +536,14 @@
    "risk_accept",
    "issue",
    "secondary_risk"
-  ]
+  ],
+  "gist": "起きた問題へのその場しのぎの対処",
+  "analogy": "予約したバスが運休したので、その場でタクシーを探す",
+  "diff": {
+   "risk_accept": "ワークアラウンドは事後の即席対処、受容は事前に決める方針",
+   "issue": "ワークアラウンドは対処の行動、課題は対処すべき問題",
+   "secondary_risk": "ワークアラウンドは計画外の対処、二次リスクは対応で生じたリスク"
+  }
  },
  {
   "id": "manage_quality",
@@ -443,7 +569,13 @@
   "confusable": [
    "control_quality",
    "cost_of_quality"
-  ]
+  ],
+  "gist": "作り方が適切かを見て改善する",
+  "analogy": "料理の味見ではなく、レシピや手順そのものが良いかを見直す",
+  "diff": {
+   "control_quality": "マネジメントは作り方を改善、コントロールは成果物を検査",
+   "cost_of_quality": "品質のマネジメントは活動、品質コストは品質にかかる費用"
+  }
  },
  {
   "id": "control_quality",
@@ -469,7 +601,14 @@
    "manage_quality",
    "validate_scope",
    "grade"
-  ]
+  ],
+  "gist": "成果物が要求どおりかを検査する",
+  "analogy": "できあがった料理を味見して、レシピどおりかを確かめる",
+  "diff": {
+   "manage_quality": "コントロールは成果物を検査、マネジメントは作り方を見直す",
+   "validate_scope": "コントロールは内部で正しさを検査、妥当性確認は顧客が受け入れ",
+   "grade": "品質のコントロールは要求への適合を見る、グレードは機能の格"
+  }
  },
  {
   "id": "cost_of_quality",
@@ -492,7 +631,14 @@
    "manage_quality",
    "control_quality",
    "grade"
-  ]
+  ],
+  "gist": "品質を守る費用と不良で生じる費用の合計",
+  "analogy": "車の定期点検代と、故障したときの修理代をすべて足した額",
+  "diff": {
+   "manage_quality": "品質コストは費用の考え方、品質のマネジメントは改善の活動",
+   "control_quality": "品質コストは費用全体、品質のコントロールは検査の活動",
+   "grade": "品質コストは品質にかかる費用、グレードは機能の格付け"
+  }
  },
  {
   "id": "grade",
@@ -516,7 +662,13 @@
   "confusable": [
    "control_quality",
    "cost_of_quality"
-  ]
+  ],
+  "gist": "用途は同じで機能や仕様の格が違う区分",
+  "analogy": "同じ車種でも、装備の多い上位グレードと標準グレードがある",
+  "diff": {
+   "control_quality": "グレードは機能の格、品質のコントロールは要求を満たすかの検査",
+   "cost_of_quality": "グレードは格付け、品質コストは品質にかかる費用"
+  }
  },
  {
   "id": "fixed_price",
@@ -541,7 +693,14 @@
    "cost_reimbursable",
    "tm_contract",
    "risk_transfer"
-  ]
+  ],
+  "gist": "決めた金額で請け負う契約",
+  "analogy": "引っ越しを「一式5万円」で頼み、時間がかかっても追加料金はなし",
+  "diff": {
+   "cost_reimbursable": "定額は売り手がコストのリスクを負う、実費償還は買い手が負う",
+   "tm_contract": "定額は総額を固定、T&Mは単価を決めて使った分だけ払う",
+   "risk_transfer": "定額契約は契約の形、転嫁はリスク対応の考え方"
+  }
  },
  {
   "id": "cost_reimbursable",
@@ -566,7 +725,13 @@
   "confusable": [
    "fixed_price",
    "tm_contract"
-  ]
+  ],
+  "gist": "かかった実費に手数料を足して払う契約",
+  "analogy": "家の改修で「材料と手間の実費＋手数料」を後から精算する",
+  "diff": {
+   "fixed_price": "実費償還は買い手がリスクを負う、定額は売り手が負う",
+   "tm_contract": "実費償還は実費＋手数料、T&Mは決めた単価×使った量"
+  }
  },
  {
   "id": "tm_contract",
@@ -591,7 +756,13 @@
   "confusable": [
    "fixed_price",
    "cost_reimbursable"
-  ]
+  ],
+  "gist": "時間や資材の単価×使った量で払う契約",
+  "analogy": "家事代行を1時間3千円で頼み、使った時間の分だけ払う",
+  "diff": {
+   "fixed_price": "T&Mは使った分を払う、定額は総額が最初から決まる",
+   "cost_reimbursable": "T&Mは決めた単価で払う、実費償還は実費＋手数料"
+  }
  },
  {
   "id": "risk_register",
@@ -615,6 +786,12 @@
   "confusable": [
    "risk",
    "issue"
-  ]
+  ],
+  "gist": "特定したリスクの情報をまとめた台帳",
+  "analogy": "旅行前に「起きそうなこと・対策・担当」を書き出した心配ごとリスト",
+  "diff": {
+   "risk": "登録簿は記録する文書、リスクは記録される出来事",
+   "issue": "リスク登録簿は起きる前を記録、課題は起きた後に課題ログへ"
+  }
  }
 ]
