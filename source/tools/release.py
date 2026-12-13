@@ -52,6 +52,7 @@ try:
         ('9. 週のふりかえり（今週と先週の比べ・新しい週の最初だけ出る案内）', 'tests/weekly.js', lambda o: 'WEEKLY OK' in o),
         ('10. 意味の問題の4択（おまかせ・思い出せないときの4択・自信に合わせた評価・iPhone SE 幅）', 'tests/choice.js', lambda o: 'CHOICE OK' in o),
         ('11. 画面の作り（今日の1行と開始ボタン・0を並べない・スタンプは直近4週・はみ出しなし・押す所44px・短い動き）', 'tests/design.js', lambda o: 'DESIGN OK' in o),
+        ('12. 解説の見せ方（一言→図→たとえ→違い→くわしく・答える前に出さない・はみ出しなし・押す所44px）', 'tests/aids.js', lambda o: 'AIDS OK' in o),
     ]
     for name, test, good in checks:
         try:
