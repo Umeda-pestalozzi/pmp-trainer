@@ -73,7 +73,7 @@ const wl=await p.evaluate(id=>termLabel(BY_ID[id]),wrong);
 const vline=await p.locator('.vline').innerText();console.log('verdict:',vline.replace(/\n/g,' / '));
 ok(vline.includes(`あなた：${q.ids.indexOf(wrong)+1}番（${wl}の説明）`)&&vline.includes(`正解：${q.ids.indexOf(A)+1}番`),'「あなた：N番／正解：M番」が出ない');
 ok(await p.evaluate(()=>{const v=document.querySelector('.vline'),o=document.querySelector('.opts');return !!(v.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_FOLLOWING)&&v.getBoundingClientRect().top>=0&&v.getBoundingClientRect().bottom<=innerHeight;}),'正誤が選択肢の上で画面内に出ない');
-const other=await p.locator('.contrast').innerText();console.log('wrong block:',other.replace(/\n+/g,' / '));
+const other=await p.locator('.vline .pick-diff').innerText();console.log('wrong block:',other.replace(/\n+/g,' / '));   // 選んだ語との違いは判定のすぐ下（.vline の中）
 ok(/選んだ説明は/.test(other)&&other.includes(wl)&&!/選んだ用語：/.test(other),'選んだ説明の見比べが想定と違う');
 ok(await p.locator('.contrast p.small').count()<=2,'見比べの行が2つを超える');
 ok(await p.locator('text=自信があったのに違った問題は、ここで覚え直すと特に残りやすいです。').count()===1,'自信ありの不正解の案内がない');
