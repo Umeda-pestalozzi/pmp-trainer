@@ -20,8 +20,9 @@ def run(cmd, timeout=600):
     return p.returncode, p.stdout + p.stderr
 
 # 1. データ検証とビルド（公開場所には写さない）
+os.environ['STRICT_AIDS'] = '1'   # 全語に一言・たとえ・違い（と手順・式の記号）がそろっていること
 code, out = run([sys.executable, 'tools/build.py'])
-step('1. 用語データの検証とビルド', code == 0, out.strip().splitlines()[-1] if out.strip() else '')
+step('1. 用語データの検証とビルド（解説の項目もすべて）', code == 0, out.strip().splitlines()[-1] if out.strip() else '')
 if code != 0:
     print(out); sys.exit(1)
 
