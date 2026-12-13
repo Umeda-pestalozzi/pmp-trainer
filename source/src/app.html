@@ -1011,8 +1011,7 @@ function defChoices(t){   // 意味の4択 → [{id, text}]。似た用語を優
     pick.push(o);
   }
   const texts = pick.map(o => defOptText(o.id, t));
-  let right = mine;   // ひっかけのどれにも出てこない、用語名の3文字以上の語は正解の説明でも伏せる
-  for (const w of tok.filter(w => w.length >= 3).sort((a,b) => b.length - a.length)) if (right.includes(w) && !texts.some(x => x.includes(w))) right = right.split(w).join(MASK);
+  const right = mine;   // 正解の説明だけを伏せると、伏せ字そのものが手がかりになる。用語名と同じ語を含むひっかけを優先して選ぶことで手がかりを消す
   return shuffle([{id: t.id, text: right}, ...pick.map((o, i) => ({id: o.id, text: texts[i]}))]);
 }
 function answerBlock(t, opts = {}){   // opts.noDef: 定義は赤シートの下に出しているので省く
