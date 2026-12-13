@@ -24,7 +24,14 @@
    "inverted_triangle",
    "integrated_change_control",
    "constraint"
-  ]
+  ],
+  "gist": "スコープ・期間・コストは連動する",
+  "analogy": "作る料理の量を増やせば、調理時間も材料費も増えるという関係",
+  "diff": {
+   "inverted_triangle": "三重制約＝3つが連動する／逆三角形＝何を固定するかの違い",
+   "integrated_change_control": "三重制約＝連動の考え方／統合変更管理＝影響を見て変更を決める仕組み",
+   "constraint": "三重制約＝代表的な3つの関係／制約条件＝選択肢を縛るもの全般"
+  }
  },
  {
   "id": "inverted_triangle",
@@ -50,7 +57,14 @@
    "triple_constraint",
    "adaptive_approach",
    "predictive_approach"
-  ]
+  ],
+  "gist": "適応型は期間と費用を固定し中身を調整",
+  "analogy": "旅行で予算と日数を先に決め、行き先は行きたい順に回れるだけ回るようなもの",
+  "diff": {
+   "triple_constraint": "逆三角形＝何を固定するか／三重制約＝3つが連動するという考え",
+   "adaptive_approach": "逆三角形＝適応型の制約の考え方／適応型＝開発アプローチそのもの",
+   "predictive_approach": "予測型＝スコープを固定／逆三角形の適応型＝期間とコストを固定"
+  }
  },
  {
   "id": "scrum_values",
@@ -76,7 +90,14 @@
    "empiricism",
    "working_agreements",
    "agile_manifesto"
-  ]
+  ],
+  "gist": "確約・集中・公開・尊敬・勇気の5つ",
+  "analogy": "部活で大事にする「挨拶・時間厳守・助け合い」のような、チームの心構え",
+  "diff": {
+   "empiricism": "価値基準＝チームの心構え／経験主義＝透明性・検査・適応の進め方",
+   "working_agreements": "価値基準＝スクラム共通の5つ／ワーキング・アグリーメント＝チーム独自",
+   "agile_manifesto": "価値基準＝スクラムの5つ／アジャイル宣言＝アジャイル全体の4つの価値"
+  }
  },
  {
   "id": "cone_of_uncertainty",
@@ -102,7 +123,14 @@
    "rom_estimate",
    "progressive_elaboration",
    "definitive_estimate"
-  ]
+  ],
+  "gist": "初期ほど見積りの誤差が大きい",
+  "analogy": "車で遠出した朝は到着時刻が読めないが、目的地が近づくほど正確に分かるようなもの",
+  "diff": {
+   "rom_estimate": "コーン＝誤差が狭まる考え方／ROM＝初期の幅の広い見積り",
+   "progressive_elaboration": "コーン＝見積り誤差の変化／段階的詳細化＝計画を詳しくしていくこと",
+   "definitive_estimate": "コーン＝狭まる過程全体／確定見積り＝後半の幅の狭い見積り"
+  }
  },
  {
   "id": "design_thinking",
@@ -126,7 +154,14 @@
    "lean_startup",
    "prototype",
    "persona"
-  ]
+  ],
+  "gist": "利用者への共感から解決策を探る",
+  "analogy": "祖母の暮らしぶりを見て困りごとを知り、手すりの位置を試しながら決めるようなもの",
+  "diff": {
+   "lean_startup": "デザイン思考＝利用者の課題を見つける／リーン・スタートアップ＝事業仮説を検証",
+   "prototype": "デザイン思考＝進め方全体／プロトタイプ＝その中で作る試作品",
+   "persona": "デザイン思考＝進め方／ペルソナ＝共感のために描く利用者像"
+  }
  },
  {
   "id": "disciplined_agile",
@@ -150,7 +185,14 @@
    "safe",
    "hybrid_approach",
    "tailoring"
-  ]
+  ],
+  "gist": "状況に合う進め方を選ぶPMIの道具箱",
+  "analogy": "いろいろな調理法を集めた本から、材料と時間に合う作り方を選ぶようなもの",
+  "diff": {
+   "safe": "DA＝進め方を選ぶための道具箱／SAFe＝大規模アジャイルの枠組み",
+   "hybrid_approach": "DA＝選び方の道具箱／ハイブリッド＝選んだ結果の進め方の一つ",
+   "tailoring": "DA＝選択肢を示す道具箱／テーラリング＝調整する行為そのもの"
+  }
  },
  {
   "id": "pre_mortem",
@@ -177,7 +219,14 @@
    "brainstorming",
    "groupthink",
    "delphi"
-  ]
+  ],
+  "gist": "失敗したと仮定して原因を先に洗い出す",
+  "analogy": "旅行の前に「台無しになったとしたら何が原因か」と家族で話し合うようなもの",
+  "diff": {
+   "brainstorming": "プレモーテム＝失敗を前提に考える／ブレスト＝自由に発想を広げる",
+   "groupthink": "プレモーテム＝懸念を言いやすくする手法／集団浅慮＝異論が出ず誤る現象",
+   "delphi": "プレモーテム＝皆で失敗要因を出す／デルファイ法＝匿名の専門家意見を集約"
+  }
  },
  {
   "id": "cppc",
@@ -203,7 +252,14 @@
    "cpff",
    "cost_reimbursable",
    "cpif"
-  ]
+  ],
+  "gist": "実費に比例したフィーを上乗せする契約",
+  "analogy": "工事代の1割を手間賃として払う約束。工事代がかさむほど業者の取り分も増える",
+  "diff": {
+   "cpff": "CPPC＝フィーが実費に比例／CPFF＝フィーは定額",
+   "cost_reimbursable": "CPPC＝その一種／実費償還契約＝実費を払う契約の総称",
+   "cpif": "CPPC＝費用が増えるほど売り手が得／CPIF＝成果に応じてフィーが増減"
+  }
  },
  {
   "id": "agile_contract",
@@ -229,7 +285,14 @@
    "fixed_price",
    "tm_contract",
    "agile_manifesto"
-  ]
+  ],
+  "gist": "変化を前提に小分けで納品・支払う契約",
+  "analogy": "家の改装を部屋ごとに頼み、仕上がりを見て次の部屋の内容を決めるようなもの",
+  "diff": {
+   "fixed_price": "アジャイル型＝スコープを固定しない／定額契約＝スコープと価格を固定",
+   "tm_contract": "アジャイル型＝段階的に納品し優先度を入れ替え／T&M＝時間と材料で支払う",
+   "agile_manifesto": "アジャイル型契約＝契約の形／アジャイル宣言＝契約交渉より協調を重視"
+  }
  },
  {
   "id": "theory_of_constraints",
@@ -255,6 +318,20 @@
    "critical_chain",
    "wip_limit",
    "value_stream_mapping"
+  ],
+  "gist": "一番の弱点を見つけて集中的に改善",
+  "analogy": "鎖の強さは一番弱い輪で決まるので、まずその輪を強くするという発想",
+  "diff": {
+   "critical_chain": "TOC＝改善の考え方全般／CCPM＝それをスケジュールに応用した手法",
+   "wip_limit": "TOC＝ボトルネックに集中／WIP制限＝仕掛りの量を抑える仕組み",
+   "value_stream_mapping": "TOC＝制約に集中して改善／VSM＝価値の流れを図にしムダを探す"
+  },
+  "steps": [
+   "制約を見つける",
+   "制約を最大限に活用する",
+   "他を制約のペースに合わせる",
+   "制約の能力を高める",
+   "次の制約へ繰り返す"
   ]
  },
  {
@@ -282,7 +359,14 @@
    "acceptance_criteria",
    "project_charter",
    "kpi"
-  ]
+  ],
+  "gist": "成功と言える測れる条件",
+  "analogy": "旅行なら「予算内で、全員が楽しめて、無事に帰る」と出発前に決めておく条件",
+  "diff": {
+   "acceptance_criteria": "成功基準＝プロジェクト全体の成功条件／受け入れ基準＝成果物の合格条件",
+   "project_charter": "成功基準＝条件そのもの／憲章＝それを記録する文書",
+   "kpi": "成功基準＝成功の判断条件／KPI＝順調かを監視する指標"
+  }
  },
  {
   "id": "talent_triangle",
@@ -308,7 +392,14 @@
    "leadership_vs_management",
    "t_shaped",
    "emotional_intelligence"
-  ]
+  ],
+  "gist": "専門家に必要な能力の3分野",
+  "analogy": "料理人に要る、包丁さばき、客とのやりとり、店の経営感覚の3つのようなもの",
+  "diff": {
+   "leadership_vs_management": "3分野＝能力の全体像／リーダーシップと管理＝導くと管理するの違い",
+   "t_shaped": "トライアングル＝能力の分類／T字型＝深い専門と幅広い知識を持つ人材像",
+   "emotional_intelligence": "トライアングル＝3分野の枠組み／EI＝パワー・スキルに含まれる力"
+  }
  },
  {
   "id": "shu_ha_ri",
@@ -334,6 +425,18 @@
    "situational_leadership",
    "tuckman",
    "coaching"
+  ],
+  "gist": "型を守り、破り、離れる成長の段階",
+  "analogy": "料理をレシピ通りに作り、次にアレンジし、やがて自分の味を生み出すようなもの",
+  "diff": {
+   "situational_leadership": "守破離＝学ぶ側の成長段階／状況対応型＝相手の段階に応じた導き方",
+   "tuckman": "守破離＝個人の習熟段階／タックマン＝チームの成長段階",
+   "coaching": "守破離＝成長の段階／コーチング＝成長を引き出す関わり方"
+  },
+  "steps": [
+   "守：型を忠実に守る",
+   "破：型を破り応用する",
+   "離：型を離れ独自に進む"
   ]
  },
  {
@@ -360,6 +463,20 @@
    "psychological_safety",
    "tuckman",
    "groupthink"
+  ],
+  "gist": "チームを損なう5つの積み重なる問題",
+  "analogy": "家の土台が傾くと、壁、屋根と上に向かって次々に歪んでいくような問題",
+  "diff": {
+   "psychological_safety": "機能不全＝信頼の欠如から積み上がる問題／心理的安全性＝安心して発言できる状態",
+   "tuckman": "機能不全＝チームの問題の階層／タックマン＝チームの成長段階",
+   "groupthink": "機能不全＝5つの問題の階層／集団浅慮＝衝突を避けて誤る現象"
+  },
+  "steps": [
+   "信頼の欠如",
+   "衝突への恐れ",
+   "コミットメントの欠如",
+   "説明責任の回避",
+   "結果への無関心"
   ]
  },
  {
@@ -387,7 +504,14 @@
    "spike",
    "sprint",
    "release_planning"
-  ]
+  ],
+  "gist": "開発の反復を始める前の準備期間",
+  "analogy": "引っ越しの前に、段ボールやトラックを手配しておく準備の期間",
+  "diff": {
+   "spike": "スプリント・ゼロ＝開始前の準備全般／スパイク＝特定の疑問を調べる短い調査",
+   "sprint": "スプリント・ゼロ＝開発前の準備／スプリント＝製品の増分を作る反復",
+   "release_planning": "スプリント・ゼロ＝開発前の準備／リリース計画＝いつ何を出すかの計画"
+  }
  },
  {
   "id": "risk_adjusted_backlog",
@@ -413,7 +537,14 @@
    "product_backlog",
    "spike",
    "risk_burndown"
-  ]
+  ],
+  "gist": "リスク対応の作業も入れて並べた一覧",
+  "analogy": "家事のやることリストに「雨どいの点検」など備えの作業も入れて順番を決めるもの",
+  "diff": {
+   "product_backlog": "リスク調整済み＝リスク対応も含め順位付け／PB＝作業項目の一覧全般",
+   "spike": "バックログ＝作業の一覧／スパイク＝不確かさを減らす調査作業の一つ",
+   "risk_burndown": "バックログ＝リスク対応の計画／リスク・バーンダウン＝リスク量の推移の図"
+  }
  },
  {
   "id": "risk_burndown",
@@ -439,7 +570,14 @@
    "burndown",
    "risk_register",
    "risk_adjusted_backlog"
-  ]
+  ],
+  "gist": "残っているリスクの総量の推移",
+  "analogy": "旅行準備で残る心配ごとの大きさを毎日合計し、減ってきたかを確かめるグラフ",
+  "diff": {
+   "burndown": "リスク版＝残るリスクの量／バーンダウン＝残る作業の量",
+   "risk_register": "バーンダウン＝リスク総量の推移の図／リスク登録簿＝個々のリスクの記録",
+   "risk_adjusted_backlog": "バーンダウン＝リスク量の推移／調整済みバックログ＝対応を含む作業一覧"
+  }
  },
  {
   "id": "feasibility_study",
@@ -466,7 +604,14 @@
    "business_case",
    "needs_assessment",
    "cost_benefit_analysis"
-  ]
+  ],
+  "gist": "着手前に実現できるかを調べる",
+  "analogy": "家を建てる前に、地盤や予算、建築規制から本当に建てられるかを調べるようなもの",
+  "diff": {
+   "business_case": "実現可能性調査＝できるかの調査／ビジネスケース＝やる価値の根拠文書",
+   "needs_assessment": "実現可能性調査＝実現できるか／ニーズ評価＝本当に必要か",
+   "cost_benefit_analysis": "実現可能性調査＝技術や法規など多面的／費用便益分析＝費用と便益の比較"
+  }
  },
  {
   "id": "retrospective_stages",
@@ -492,6 +637,20 @@
    "retrospective",
    "facilitation",
    "pdca"
+  ],
+  "gist": "振り返りの会を進める5つの流れ",
+  "analogy": "家族会議を、場づくり、事実確認、話し合い、決定、締めの順に進めるようなもの",
+  "diff": {
+   "retrospective": "5段階＝会の進め方／レトロスペクティブ＝振り返りの会そのもの",
+   "facilitation": "5段階＝振り返りの型／ファシリテーション＝会を円滑に進める技術全般",
+   "pdca": "5段階＝一回の会の流れ／PDCA＝改善を回し続ける循環"
+  },
+  "steps": [
+   "場を設定する",
+   "データを集める",
+   "洞察を得る",
+   "何をするか決める",
+   "会を締めくくる"
   ]
  },
  {
@@ -518,6 +677,12 @@
   "confusable": [
    "team_performance_assessment",
    "constructive_feedback"
-  ]
+  ],
+  "gist": "周囲の多方面から意見を集める",
+  "analogy": "部活での自分の態度を、監督だけでなく先輩・同級生・後輩からも聞くようなもの",
+  "diff": {
+   "team_performance_assessment": "360度＝個人への多方面の意見／チーム評価＝チーム全体の成果と力",
+   "constructive_feedback": "360度＝意見を集める仕組み／建設的なフィードバック＝改善に効く伝え方"
+  }
  }
 ]

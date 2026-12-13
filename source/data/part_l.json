@@ -24,7 +24,14 @@
    "hybrid_approach",
    "suitability_filter",
    "project_management_principles"
-  ]
+  ],
+  "gist": "案件に合わせて進め方を調整する",
+  "analogy": "家族の人数や好みに合わせて、レシピの分量や味付けを変えるようなもの",
+  "diff": {
+   "hybrid_approach": "テーラリング＝調整する行為／ハイブリッド＝調整の結果の一つの進め方",
+   "suitability_filter": "テーラリング＝調整そのもの／適合性評価＝どの型が合うかを見る道具",
+   "project_management_principles": "テーラリング＝具体的な調整／原則＝調整の拠り所となる指針"
+  }
  },
  {
   "id": "stewardship",
@@ -51,7 +58,14 @@
    "value_responsibility",
    "accountability",
    "sustainability"
-  ]
+  ],
+  "gist": "預かったものを誠実に大切に扱う姿勢",
+  "analogy": "借りた家を自分の家以上に丁寧に使い、ご近所にも気を配って暮らすようなもの",
+  "diff": {
+   "value_responsibility": "スチュワードシップ＝PMBOKの原則／責任＝倫理規定の価値の一つ",
+   "accountability": "スチュワードシップ＝任された者の姿勢全般／説明責任＝結果を説明する義務",
+   "sustainability": "スチュワードシップ＝資源を預かる者の姿勢／サステナビリティ＝持続の考え方"
+  }
  },
  {
   "id": "systems_thinking",
@@ -77,7 +91,14 @@
    "local_global_optimization",
    "feedback_loop",
    "complexity"
-  ]
+  ],
+  "gist": "全体のつながりで物事を見る",
+  "analogy": "庭の一角にまいた肥料が雨で流れ、池の魚にまで影響すると考えるような見方",
+  "diff": {
+   "local_global_optimization": "システム思考＝見方そのもの／部分と全体の最適＝そこから出る注意点",
+   "feedback_loop": "システム思考＝全体の見方／フィードバック・ループ＝その中の循環",
+   "complexity": "システム思考＝捉え方／複雑さ＝捉える対象の性質"
+  }
  },
  {
   "id": "adaptability_resilience",
@@ -103,7 +124,13 @@
   "confusable": [
    "risk_response_optimization",
    "adaptive_approach"
-  ]
+  ],
+  "gist": "変化に合わせ、つまずいても立ち直る力",
+  "analogy": "雨で遠足が中止になっても、すぐ室内の遊びに切り替えて楽しめるクラスの力",
+  "diff": {
+   "risk_response_optimization": "適応力と回復力＝備える力／リスク対応の最適化＝対応の選び方",
+   "adaptive_approach": "適応力と回復力＝どの進め方にも要る力／適応型＝開発アプローチの一つ"
+  }
  },
  {
   "id": "value_focus",
@@ -130,7 +157,14 @@
    "business_value",
    "benefits_realization",
    "value_delivery_system"
-  ]
+  ],
+  "gist": "作ることより得られる価値を目的にする",
+  "analogy": "料理を作り終えることより、家族が満足して食べることを目的にするようなもの",
+  "diff": {
+   "business_value": "価値に焦点＝原則・姿勢／ビジネス価値＝得られる便益そのもの",
+   "benefits_realization": "価値に焦点＝原則／ベネフィット実現＝便益を生み定着させる管理",
+   "value_delivery_system": "価値に焦点＝原則／価値実現システム＝価値を生む組織の仕組み"
+  }
  },
  {
   "id": "quality_built_in",
@@ -157,7 +191,14 @@
    "prevention_over_inspection",
    "manage_quality",
    "definition_of_done"
-  ]
+  ],
+  "gist": "品質は検査でなく作る過程で作り込む",
+  "analogy": "焦げてから捨てるのではなく、火加減とタイマーで焦がさないように作るようなもの",
+  "diff": {
+   "prevention_over_inspection": "作り込み＝第7版の原則／検査より予防＝品質管理の基本思想",
+   "manage_quality": "作り込み＝原則／品質のマネジメント＝プロセスを監査し改善する活動",
+   "definition_of_done": "作り込み＝考え方／完成の定義＝品質を確かめる合意した条件"
+  }
  },
  {
   "id": "project_management_principles",
@@ -182,7 +223,13 @@
   "confusable": [
    "tailoring",
    "ethics_code"
-  ]
+  ],
+  "gist": "どの進め方でも使える行動の指針",
+  "analogy": "「安全運転」の心得のように、どの道でも通用するが細かい操作手順は示さないもの",
+  "diff": {
+   "tailoring": "原則＝拠り所となる指針／テーラリング＝それを踏まえて進め方を調整",
+   "ethics_code": "PMの原則＝仕事の進め方の指針／倫理規定＝専門家としての行動の価値基準"
+  }
  },
  {
   "id": "transparency",
@@ -208,7 +255,14 @@
    "information_radiator",
    "value_honesty",
    "empiricism"
-  ]
+  ],
+  "gist": "情報を隠さず見えるようにする",
+  "analogy": "家族の共有カレンダーに予定を全部書き込み、誰でも見られるようにするようなもの",
+  "diff": {
+   "information_radiator": "透明性＝姿勢・原則／情報ラジエーター＝見えるようにする道具",
+   "value_honesty": "透明性＝情報を見えるようにする／誠実＝真実を伝える倫理の価値",
+   "empiricism": "透明性＝経験主義の柱の一つ／経験主義＝検査と適応を含む考え方全体"
+  }
  },
  {
   "id": "collaborative_team_environment",
@@ -234,7 +288,14 @@
    "team_charter",
    "working_agreements",
    "psychological_safety"
-  ]
+  ],
+  "gist": "助け合えるチームの場を整える",
+  "analogy": "引っ越しの手伝いで、役割と段取りを決め、皆が声を掛け合える状態をつくるようなもの",
+  "diff": {
+   "team_charter": "協働的な環境＝目指す状態／チーム憲章＝そのための取り決めの文書",
+   "working_agreements": "協働的な環境＝目指す状態／ワーキング・アグリーメント＝日々の約束事",
+   "psychological_safety": "協働的な環境＝チームの場全体／心理的安全性＝安心して発言できる感覚"
+  }
  },
  {
   "id": "risk_response_optimization",
@@ -260,7 +321,14 @@
    "risk_mitigate",
    "risk_appetite",
    "adaptability_resilience"
-  ]
+  ],
+  "gist": "リスク対応を重要度と費用対効果で選ぶ",
+  "analogy": "雨の確率に応じて、折りたたみ傘で済ますか予定ごと変えるかを決めるようなもの",
+  "diff": {
+   "risk_mitigate": "最適化＝対応の選び方の原則／軽減＝脅威への対応の一つの手段",
+   "risk_appetite": "最適化＝対応を選ぶこと／リスク選好＝どこまで受け入れるかの姿勢",
+   "adaptability_resilience": "最適化＝リスク対応の選び方／適応力と回復力＝変化や打撃に耐える力"
+  }
  },
  {
   "id": "local_global_optimization",
@@ -287,7 +355,14 @@
    "systems_thinking",
    "flow_efficiency",
    "seven_wastes"
-  ]
+  ],
+  "gist": "部分の効率より全体の成果を見る",
+  "analogy": "洗濯だけ急いでも、干す場所が足りなければ家事全体は早く終わらないという話",
+  "diff": {
+   "systems_thinking": "部分と全体＝陥りやすい落とし穴／システム思考＝全体を見る考え方",
+   "flow_efficiency": "全体最適＝考え方／フロー効率＝流れの速さを測る指標",
+   "seven_wastes": "部分と全体＝見方の注意点／7つのムダ＝取り除く対象の分類"
+  }
  },
  {
   "id": "complexity",
@@ -313,7 +388,14 @@
    "uncertainty",
    "cynefin_complex",
    "systems_thinking"
-  ]
+  ],
+  "gist": "部分から全体を予測しにくい性質",
+  "analogy": "親戚一同の旅行の行き先決めのように、思惑が絡み合って結果が読みにくい状態",
+  "diff": {
+   "uncertainty": "複雑さ＝要素の絡み合い／不確実性＝知識や情報の不足",
+   "cynefin_complex": "複雑さ＝性質一般／複雑な領域＝因果が事後にしか分からない状況",
+   "systems_thinking": "複雑さ＝対象の性質／システム思考＝それを捉える見方"
+  }
  },
  {
   "id": "cynefin",
@@ -340,7 +422,14 @@
    "stacey_matrix",
    "cynefin_complex",
    "complexity"
-  ]
+  ],
+  "gist": "状況を領域に分け、対応の仕方を選ぶ",
+  "analogy": "晴れ・曇り・嵐と空模様を見分けて、服装と持ち物を変えるようなもの",
+  "diff": {
+   "stacey_matrix": "クネビン＝因果の分かりやすさで分類／ステイシー＝要求と技術の2軸",
+   "cynefin_complex": "フレームワーク＝全体／複雑な領域＝その中の一つの領域",
+   "complexity": "クネビン＝状況を分ける枠組み／複雑さ＝状況の性質"
+  }
  },
  {
   "id": "stacey_matrix",
@@ -367,7 +456,14 @@
    "cynefin",
    "suitability_filter",
    "adaptive_approach"
-  ]
+  ],
+  "gist": "要求と技術の確かさで状況を分ける図",
+  "analogy": "献立が決まっているか、作り方を知っているかで料理の難しさを分けるようなもの",
+  "diff": {
+   "cynefin": "ステイシー＝要求と技術の2軸／クネビン＝因果の分かりやすさで分類",
+   "suitability_filter": "ステイシー＝状況を整理する図／適合性評価＝進め方を選ぶ評価の道具",
+   "adaptive_approach": "ステイシー＝状況の整理／適応型＝その結果選ばれうる進め方"
+  }
  },
  {
   "id": "vuca",
@@ -393,7 +489,14 @@
    "volatility",
    "uncertainty",
    "ambiguity"
-  ]
+  ],
+  "gist": "予測しにくい激動の環境を表す4語",
+  "analogy": "天気も道路状況も地図も行き先も、どれも当てにならないまま運転するような状況",
+  "diff": {
+   "volatility": "VUCA＝4つの総称／変動性＝そのうち変化の速さと大きさ",
+   "uncertainty": "VUCA＝4つの総称／不確実性＝そのうち先が読めないこと",
+   "ambiguity": "VUCA＝4つの総称／曖昧さ＝そのうち意味が定まらないこと"
+  }
  },
  {
   "id": "ambiguity",
@@ -419,7 +522,14 @@
    "uncertainty",
    "volatility",
    "vuca"
-  ]
+  ],
+  "gist": "意味がはっきりせず解釈が分かれる",
+  "analogy": "「適当に片付けておいて」と言われ、どこまでやればよいか分からない状態",
+  "diff": {
+   "uncertainty": "曖昧さ＝解釈が複数ある／不確実性＝先に何が起きるか分からない",
+   "volatility": "曖昧さ＝意味が定まらない／変動性＝変化が速く大きい",
+   "vuca": "曖昧さ＝その一要素／VUCA＝4要素の総称"
+  }
  },
  {
   "id": "volatility",
@@ -445,7 +555,14 @@
    "uncertainty",
    "ambiguity",
    "vuca"
-  ]
+  ],
+  "gist": "急で大きな変化が起きやすい性質",
+  "analogy": "野菜の値段が天候しだいで毎週大きく上がったり下がったりするような状態",
+  "diff": {
+   "uncertainty": "変動性＝変化が急で大きい／不確実性＝何が起きるか分からない",
+   "ambiguity": "変動性＝変化の速さと大きさ／曖昧さ＝意味が定まらない",
+   "vuca": "変動性＝その一要素／VUCA＝4要素の総称"
+  }
  },
  {
   "id": "uncertainty",
@@ -471,7 +588,14 @@
    "ambiguity",
    "risk",
    "complexity"
-  ]
+  ],
+  "gist": "先に何が起こるか分からない状態",
+  "analogy": "初めて行く土地の来月の天気のように、手がかりが足りず予想しきれない状態",
+  "diff": {
+   "ambiguity": "不確実性＝情報不足で予測できない／曖昧さ＝解釈が複数ある",
+   "risk": "不確実性＝分からなさそのもの／リスク＝目標に影響しうる不確かな事象",
+   "complexity": "不確実性＝知識の不足／複雑さ＝要素の絡み合い"
+  }
  },
  {
   "id": "cynefin_clear",
@@ -497,7 +621,13 @@
   "confusable": [
    "cynefin_complicated",
    "cynefin"
-  ]
+  ],
+  "gist": "因果が誰にでも明らかな状況",
+  "analogy": "電球が切れたら新しいものに替える、というように答えが決まっている場面",
+  "diff": {
+   "cynefin_complicated": "明白＝誰でも分かり定石で対応／煩雑＝専門家の分析が必要",
+   "cynefin": "明白な領域＝その一領域／クネビン＝領域分けの枠組み全体"
+  }
  },
  {
   "id": "cynefin_complicated",
@@ -523,7 +653,14 @@
    "cynefin_clear",
    "cynefin_complex",
    "cynefin"
-  ]
+  ],
+  "gist": "専門家が分析すれば因果が分かる状況",
+  "analogy": "車の異音は素人には分からないが、整備士が調べれば原因が分かるような場面",
+  "diff": {
+   "cynefin_clear": "煩雑＝分析が必要／明白＝誰にでも因果が明らか",
+   "cynefin_complex": "煩雑＝分析で答えが分かる／複雑＝試してみて初めて分かる",
+   "cynefin": "煩雑な領域＝その一領域／クネビン＝領域分けの枠組み全体"
+  }
  },
  {
   "id": "cynefin_complex",
@@ -547,7 +684,14 @@
    "cynefin_complicated",
    "cynefin_chaotic",
    "safe_to_fail_experiment"
-  ]
+  ],
+  "gist": "試してみて初めて因果が分かる状況",
+  "analogy": "子育てのように、やってみて反応を見ながら良いやり方を探るしかない場面",
+  "diff": {
+   "cynefin_complicated": "複雑＝事後にしか分からず実験する／煩雑＝事前の分析で分かる",
+   "cynefin_chaotic": "複雑＝まず探索してから対応／混沌＝まず行動して安定させる",
+   "safe_to_fail_experiment": "複雑な領域＝状況／安全に失敗できる実験＝そこで使う手段"
+  }
  },
  {
   "id": "cynefin_chaotic",
@@ -572,7 +716,13 @@
   "confusable": [
    "cynefin_complex",
    "cynefin"
-  ]
+  ],
+  "gist": "まず動いて安定させるべき非常事態",
+  "analogy": "台所で火が出たら、原因を考える前にまず火を消すような場面",
+  "diff": {
+   "cynefin_complex": "混沌＝まず行動して安定させる／複雑＝まず小さく試して探る",
+   "cynefin": "混沌とした領域＝その一領域／クネビン＝領域分けの枠組み全体"
+  }
  },
  {
   "id": "emergence",
@@ -598,7 +748,14 @@
    "complexity",
    "systems_thinking",
    "emergent_risk"
-  ]
+  ],
+  "gist": "相互作用から予想外の性質が現れる",
+  "analogy": "一人ひとりは普通に歩いているだけなのに、駅で自然と人の流れの列ができるようなもの",
+  "diff": {
+   "complexity": "創発＝現れる現象／複雑さ＝その背景にある性質",
+   "systems_thinking": "創発＝現象／システム思考＝それを踏まえて全体を見る考え方",
+   "emergent_risk": "創発＝現象一般／創発的リスク＝事前に見えず後から現れるリスク"
+  }
  },
  {
   "id": "feedback_loop",
@@ -624,7 +781,14 @@
    "systems_thinking",
    "empiricism",
    "retrospective"
-  ]
+  ],
+  "gist": "結果が戻って次の行動を変える循環",
+  "analogy": "味見をして塩を足し、また味見をして調える料理の繰り返しのようなもの",
+  "diff": {
+   "systems_thinking": "ループ＝循環のしくみ／システム思考＝それを含む全体の見方",
+   "empiricism": "ループ＝循環のしくみ／経験主義＝検査と適応で進める考え方",
+   "retrospective": "ループ＝一般的な循環／レトロスペクティブ＝チームで振り返る場"
+  }
  },
  {
   "id": "set_based_design",
@@ -650,7 +814,14 @@
    "alternatives_analysis",
    "last_responsible_moment",
    "prototype"
-  ]
+  ],
+  "gist": "複数案を並行させて徐々に絞る設計",
+  "analogy": "家具を一つに決めず候補を数点残し、部屋の寸法が確定してから選ぶようなもの",
+  "diff": {
+   "alternatives_analysis": "セットベース＝検証しながら徐々に絞る／代替案分析＝比べて選ぶ",
+   "last_responsible_moment": "セットベース＝設計の進め方／最終責任時点＝決める時期の考え方",
+   "prototype": "セットベース＝進め方／プロトタイプ＝検証に使う試作品"
+  }
  },
  {
   "id": "safe_to_fail_experiment",
@@ -676,7 +847,14 @@
    "fail_fast",
    "cynefin_complex",
    "a_b_testing"
-  ]
+  ],
+  "gist": "失敗しても痛手が小さい試し",
+  "analogy": "新しいレシピを、来客の日ではなく普段の家族の夕食で試してみるようなもの",
+  "diff": {
+   "fail_fast": "安全な実験＝損害を抑えた試行／フェイル・ファスト＝早く失敗して学ぶ姿勢",
+   "cynefin_complex": "安全な実験＝手段／複雑な領域＝実験が求められる状況",
+   "a_b_testing": "安全な実験＝分からないことを学ぶ／A/Bテスト＝2案の効果を比べる"
+  }
  },
  {
   "id": "last_responsible_moment",
@@ -701,7 +879,13 @@
   "confusable": [
    "set_based_design",
    "rolling_wave"
-  ]
+  ],
+  "gist": "決定を遅らせられる限界の時点",
+  "analogy": "旅行の宿を、キャンセル料がかかる直前まで天気予報を見てから決めるようなもの",
+  "diff": {
+   "set_based_design": "最終責任時点＝決める時期／セットベース＝複数案を並行させる進め方",
+   "rolling_wave": "最終責任時点＝決定の時期／ローリング・ウェーブ＝近い作業から詳細に計画"
+  }
  },
  {
   "id": "leading_indicator",
@@ -727,7 +911,14 @@
    "lagging_indicator",
    "kpi",
    "trend_analysis"
-  ]
+  ],
+  "gist": "結果より先に動く兆しの指標",
+  "analogy": "体重が増える前に、間食の回数が増えてきたことに気づくようなもの",
+  "diff": {
+   "lagging_indicator": "先行＝事前に兆しを捉える／遅行＝事後に結果を確かめる",
+   "kpi": "先行指標＝動く時期による分類／KPI＝重要な指標として選んだもの",
+   "trend_analysis": "先行指標＝兆しを測る指標／傾向分析＝時系列の変化を調べる分析"
+  }
  },
  {
   "id": "lagging_indicator",
@@ -754,7 +945,14 @@
    "leading_indicator",
    "kpi",
    "escaped_defects"
-  ]
+  ],
+  "gist": "起きた結果を後から測る指標",
+  "analogy": "健康診断の結果のように、日頃の暮らしぶりの成果を後になって知る数値",
+  "diff": {
+   "leading_indicator": "遅行＝結果を事後に測る／先行＝結果より前に兆しを捉える",
+   "kpi": "遅行指標＝時期による分類／KPI＝重要な指標として選んだもの",
+   "escaped_defects": "遅行指標＝分類の名前／流出欠陥＝遅行指標の具体例の一つ"
+  }
  },
  {
   "id": "smart_criteria",
@@ -779,7 +977,13 @@
   "confusable": [
    "kpi",
    "okr"
-  ]
+  ],
+  "gist": "良い目標かを5つの観点で点検する",
+  "analogy": "「やせたい」を「3か月で2kg減らす」と言い直すときに使う物差し",
+  "diff": {
+   "kpi": "SMART＝目標の立て方の基準／KPI＝監視に使う指標そのもの",
+   "okr": "SMART＝目標を点検する基準／OKR＝目標と成果を組で設定する手法"
+  }
  },
  {
   "id": "nps",
@@ -804,6 +1008,26 @@
   "confusable": [
    "customer_satisfaction",
    "voc"
+  ],
+  "gist": "人に勧めたい度合いで支持を測る",
+  "analogy": "「この店を友人に勧めますか」と聞き、勧める人の割合から勧めない人の割合を引く",
+  "diff": {
+   "customer_satisfaction": "NPS＝勧めたいかで測る指標／顧客満足＝期待を満たした度合い",
+   "voc": "NPS＝数値の指標／VOC＝顧客の生の要望や不満の情報"
+  },
+  "parts": [
+   {
+    "sym": "NPS",
+    "label": "ネット・プロモーター・スコア"
+   },
+   {
+    "sym": "推奨者",
+    "label": "9〜10点をつけた人"
+   },
+   {
+    "sym": "批判者",
+    "label": "0〜6点をつけた人"
+   }
   ]
  },
  {
@@ -830,7 +1054,14 @@
    "lean_startup",
    "kpi",
    "hawthorne_effect"
-  ]
+  ],
+  "gist": "見栄えは良いが判断に役立たない数",
+  "analogy": "登録しただけの会員数を自慢しても、実際に通っている人数は分からないようなもの",
+  "diff": {
+   "lean_startup": "虚栄の指標＝避けるべき数値／リーン・スタートアップ＝行動に効く指標で学ぶ",
+   "kpi": "虚栄の指標＝判断に役立たない／KPI＝判断に使う重要な指標",
+   "hawthorne_effect": "虚栄の指標＝指標選びの誤り／ホーソン効果＝観察で行動が変わる現象"
+  }
  },
  {
   "id": "hawthorne_effect",
@@ -854,7 +1085,14 @@
    "vanity_metrics",
    "observation",
    "cognitive_bias"
-  ]
+  ],
+  "gist": "見られていると行動が変わる現象",
+  "analogy": "授業参観の日だけ、子どもたちがいつもより静かに授業を受けるようなもの",
+  "diff": {
+   "vanity_metrics": "ホーソン効果＝観察で行動がゆがむ／虚栄の指標＝役に立たない指標",
+   "observation": "ホーソン効果＝観察で起きる副作用／観察＝業務を見て情報を集める手法",
+   "cognitive_bias": "ホーソン効果＝観察される側の変化／認知バイアス＝判断する人の思考の偏り"
+  }
  },
  {
   "id": "correlation_vs_causation",
@@ -880,7 +1118,14 @@
    "regression_analysis",
    "root_cause_analysis",
    "scatter_diagram"
-  ]
+  ],
+  "gist": "一緒に動くだけで原因と決めつける誤り",
+  "analogy": "アイスが売れる日は水難事故も多いが、アイスが事故の原因ではない、という話",
+  "diff": {
+   "regression_analysis": "混同＝解釈の誤り／回帰分析＝関係を数式で表す統計手法",
+   "root_cause_analysis": "混同＝陥りやすい誤り／根本原因分析＝真の原因を探る手法",
+   "scatter_diagram": "混同＝解釈の誤り／散布図＝相関を目で見る図"
+  }
  },
  {
   "id": "mood_chart",
@@ -906,7 +1151,13 @@
   "confusable": [
    "information_radiator",
    "team_performance_assessment"
-  ]
+  ],
+  "gist": "チームの気分を日々見える化する",
+  "analogy": "冷蔵庫の表に、家族それぞれが毎日の気分を晴れ・曇り・雨のシールで貼るようなもの",
+  "diff": {
+   "information_radiator": "ムード・チャート＝気分を見せる一例／情報ラジエーター＝掲示物の総称",
+   "team_performance_assessment": "ムード・チャート＝日々の気分の記録／チーム評価＝成果と力の評価"
+  }
  },
  {
   "id": "customer_satisfaction",
@@ -933,7 +1184,14 @@
    "nps",
    "voc",
    "quality"
-  ]
+  ],
+  "gist": "顧客の期待をどれだけ満たしたか",
+  "analogy": "レストランで、注文通りの料理が出て、しかも美味しかったと感じる度合い",
+  "diff": {
+   "nps": "顧客満足＝期待を満たした度合い／NPS＝他人に勧めたいかを測る指標",
+   "voc": "顧客満足＝満たされた結果／VOC＝要望や不満を集めた情報",
+   "quality": "顧客満足＝顧客の受け止め方／品質＝特性が要求を満たす度合い"
+  }
  },
  {
   "id": "burn_rate",
@@ -960,6 +1218,23 @@
    "ac",
    "cpi",
    "funding_requirements"
+  ],
+  "gist": "一定期間にお金を使う速さ",
+  "analogy": "毎月いくら生活費が出ていくかを見て、貯金があと何か月もつかを知るようなもの",
+  "diff": {
+   "ac": "バーンレート＝使う速さ／AC＝実際にかかった費用の累計",
+   "cpi": "バーンレート＝支出の速さ／CPI＝支出に対する出来高の効率",
+   "funding_requirements": "バーンレート＝実際の消費の速さ／資金要求事項＝必要資金の見込み"
+  },
+  "parts": [
+   {
+    "sym": "支出額",
+    "label": "期間中に使った金額"
+   },
+   {
+    "sym": "期間",
+    "label": "月や週などの単位"
+   }
   ]
  },
  {
@@ -985,7 +1260,13 @@
   "confusable": [
    "quality_metrics",
    "variance_analysis"
-  ]
+  ],
+  "gist": "技術性能を計画値と実測値で追う",
+  "analogy": "新車の燃費や最高速度が、カタログに書いた値に届いているかを測るようなもの",
+  "diff": {
+   "quality_metrics": "技術的尺度＝製品の性能値／品質尺度＝欠陥率など品質を測る基準",
+   "variance_analysis": "技術的尺度＝性能を追う尺度／差異分析＝計画と実績の差の原因を調べる"
+  }
  },
  {
   "id": "alternatives_analysis",
@@ -1011,7 +1292,14 @@
    "cost_benefit_analysis",
    "multicriteria_decision",
    "make_or_buy"
-  ]
+  ],
+  "gist": "選択肢を並べて比べ最適を選ぶ",
+  "analogy": "引っ越し業者を3社比べ、料金と口コミで1社に決めるようなもの",
+  "diff": {
+   "cost_benefit_analysis": "代替案分析＝選択肢の比較の総称／費用便益分析＝費用と便益で比べる",
+   "multicriteria_decision": "代替案分析＝比べる活動／多基準分析＝複数基準で点数化する手法",
+   "make_or_buy": "代替案分析＝比較全般／内外製分析＝自社で作るか買うかの比較"
+  }
  },
  {
   "id": "trend_analysis",
@@ -1037,7 +1325,14 @@
    "variance_analysis",
    "forecasting",
    "run_chart"
-  ]
+  ],
+  "gist": "データの流れから良し悪しの方向を見る",
+  "analogy": "毎朝の体重の記録から、増えているか減っているかの流れを読むようなもの",
+  "diff": {
+   "variance_analysis": "傾向分析＝時系列の方向／差異分析＝ある時点の計画と実績の差",
+   "forecasting": "傾向分析＝流れの把握／フォーキャスト＝将来の値の見積り",
+   "run_chart": "傾向分析＝分析の行為／ランチャート＝変化を見るためのグラフ"
+  }
  },
  {
   "id": "variance_analysis",
@@ -1063,7 +1358,14 @@
    "trend_analysis",
    "cv",
    "performance_reviews"
-  ]
+  ],
+  "gist": "計画と実績のずれと原因を調べる",
+  "analogy": "予算5万円の食費が6万円になった理由を、家計簿をたどって突き止めるようなもの",
+  "diff": {
+   "trend_analysis": "差異分析＝ある時点のずれ／傾向分析＝時間を通じた流れ",
+   "cv": "差異分析＝ずれの原因を調べる分析／CV＝コストのずれを示す一つの数値",
+   "performance_reviews": "差異分析＝ずれの分析手法／パフォーマンス・レビュー＝比較する活動全体"
+  }
  },
  {
   "id": "cost_benefit_analysis",
@@ -1090,7 +1392,14 @@
    "bcr",
    "alternatives_analysis",
    "cost_of_quality"
-  ]
+  ],
+  "gist": "費用と便益を比べ、やる価値を判断",
+  "analogy": "食洗機を買うかを、値段と浮く時間や水道代を比べて決めるようなもの",
+  "diff": {
+   "bcr": "費用便益分析＝比較する分析／BCR＝その結果を比率にした数値",
+   "alternatives_analysis": "費用便益分析＝費用と便益の比較／代替案分析＝選択肢を比べる総称",
+   "cost_of_quality": "費用便益分析＝やる価値の判断／品質コスト＝品質にかかる費用の分類"
+  }
  },
  {
   "id": "interviews",
@@ -1117,7 +1426,14 @@
    "questionnaires",
    "focus_group",
    "observation"
-  ]
+  ],
+  "gist": "直接対話して情報を引き出す",
+  "analogy": "家を建てる前に、家族一人ひとりに部屋の希望をじっくり聞くようなもの",
+  "diff": {
+   "questionnaires": "インタビュー＝少人数から深く／アンケート＝多数から広く速く",
+   "focus_group": "インタビュー＝主に個別に聞く／フォーカス・グループ＝数人で話し合う",
+   "observation": "インタビュー＝話を聞く／観察＝実際の作業を見る"
+  }
  },
  {
   "id": "questionnaires",
@@ -1144,7 +1460,14 @@
    "interviews",
    "statistical_sampling",
    "voc"
-  ]
+  ],
+  "gist": "多数から短期間で回答を集める",
+  "analogy": "学校が保護者に配る、行事についての希望調査の用紙のようなもの",
+  "diff": {
+   "interviews": "アンケート＝多数から広く／インタビュー＝対話で深く",
+   "statistical_sampling": "アンケート＝情報を集める手法／サンプリング＝一部を選んで調べる方法",
+   "voc": "アンケート＝集める手段／VOC＝集められる顧客の声そのもの"
+  }
  },
  {
   "id": "document_analysis",
@@ -1170,7 +1493,14 @@
    "interviews",
    "lessons_learned_register",
    "primary_secondary_data"
-  ]
+  ],
+  "gist": "既存の文書から情報を読み取る",
+  "analogy": "中古住宅を買う前に、図面や修繕の履歴を読み込むようなもの",
+  "diff": {
+   "interviews": "文書分析＝書かれた記録を読む／インタビュー＝人から直接聞く",
+   "lessons_learned_register": "文書分析＝調べる手法／教訓登録簿＝調べる対象の文書の一つ",
+   "primary_secondary_data": "文書分析＝既存資料を読む手法／一次・二次＝データの出どころの区別"
+  }
  },
  {
   "id": "observation",
@@ -1197,7 +1527,14 @@
    "interviews",
    "hawthorne_effect",
    "tacit_knowledge"
-  ]
+  ],
+  "gist": "作業の様子をその場で見て把握する",
+  "analogy": "料理上手な祖母の横に立ち、レシピに書いていないコツを見て覚えるようなもの",
+  "diff": {
+   "interviews": "観察＝実際の行動を見る／インタビュー＝本人の言葉を聞く",
+   "hawthorne_effect": "観察＝情報を集める手法／ホーソン効果＝見られて行動が変わる副作用",
+   "tacit_knowledge": "観察＝引き出す手段／暗黙知＝言葉にしにくい知識そのもの"
+  }
  },
  {
   "id": "affinity_diagram",
@@ -1224,7 +1561,14 @@
    "mind_mapping",
    "brainstorming",
    "affinity_estimating"
-  ]
+  ],
+  "gist": "似た意見をまとめて全体像をつかむ",
+  "analogy": "散らばった付箋を、似た内容ごとに束ねて見出しを付けるようなもの",
+  "diff": {
+   "mind_mapping": "親和図＝似たものをまとめる／マインドマップ＝中心から枝分かれで広げる",
+   "brainstorming": "親和図＝出た意見を整理する／ブレスト＝意見をたくさん出す",
+   "affinity_estimating": "親和図＝内容の似たものでまとめる／アフィニティ見積り＝規模でまとめる"
+  }
  },
  {
   "id": "process_analysis",
@@ -1248,7 +1592,14 @@
    "value_stream_mapping",
    "flowchart",
    "sipoc"
-  ]
+  ],
+  "gist": "作業の流れからムダや詰まりを探す",
+  "analogy": "朝の支度が遅れる原因は、洗面所の順番待ちだと突き止めるようなもの",
+  "diff": {
+   "value_stream_mapping": "プロセス分析＝改善点を探す分析全般／VSM＝価値の流れを図にする",
+   "flowchart": "プロセス分析＝分析の行為／フローチャート＝流れを描く図",
+   "sipoc": "プロセス分析＝詳しく調べる／SIPOC＝範囲と関係者を大まかに一覧化"
+  }
  },
  {
   "id": "regression_analysis",
@@ -1274,7 +1625,14 @@
    "correlation_vs_causation",
    "parametric_estimating",
    "scatter_diagram"
-  ]
+  ],
+  "gist": "要因から結果を予測する式を作る",
+  "analogy": "過去の記録から、気温でかき氷が何杯売れるかを予測する式を作るようなもの",
+  "diff": {
+   "correlation_vs_causation": "回帰分析＝関係を式にする手法／混同＝関係を因果と誤解すること",
+   "parametric_estimating": "回帰分析＝統計手法／パラメトリック見積り＝その式などで見積もる方法",
+   "scatter_diagram": "回帰分析＝関係を数式で表す／散布図＝関係を点で目で見る"
+  }
  },
  {
   "id": "forecasting",
@@ -1301,7 +1659,14 @@
    "eac",
    "etc",
    "trend_analysis"
-  ]
+  ],
+  "gist": "実績から完了時の費用や時期を見込む",
+  "analogy": "ここまでの家計のペースから、年末に貯金がいくらになるかを見込むようなもの",
+  "diff": {
+   "eac": "フォーキャスト＝将来を見積もる行為／EAC＝その結果の完成時総コスト",
+   "etc": "フォーキャスト＝見積もる行為／ETC＝残作業にかかるコストの見積り値",
+   "trend_analysis": "フォーキャスト＝将来の値を出す／傾向分析＝流れの方向を見る"
+  }
  },
  {
   "id": "assumption_constraint_analysis",
@@ -1325,7 +1690,14 @@
    "assumption",
    "constraint",
    "assumption_log"
-  ]
+  ],
+  "gist": "前提と制約を疑ってリスクを見つける",
+  "analogy": "「当日は晴れる」「予算は5万円」という旅行の前提が崩れたらどうなるか考えるもの",
+  "diff": {
+   "assumption": "分析＝調べる手法／前提条件＝真と仮定した事柄そのもの",
+   "constraint": "分析＝調べる手法／制約条件＝選択肢を縛る条件そのもの",
+   "assumption_log": "分析＝調べる手法／前提条件ログ＝前提と制約を記録する文書"
+  }
  },
  {
   "id": "performance_reviews",
@@ -1351,7 +1723,14 @@
    "variance_analysis",
    "trend_analysis",
    "work_performance_information"
-  ]
+  ],
+  "gist": "実績を計画と比べて確かめる",
+  "analogy": "月末に家計簿の実績を予算表と並べて見直すようなもの",
+  "diff": {
+   "variance_analysis": "レビュー＝比較し分析する活動全体／差異分析＝ずれの原因を調べる手法",
+   "trend_analysis": "レビュー＝計画との比較／傾向分析＝時系列の流れを見る",
+   "work_performance_information": "レビュー＝分析の活動／作業パフォーマンス情報＝分析の結果"
+  }
  },
  {
   "id": "matrix_diagram",
@@ -1377,7 +1756,14 @@
    "raci",
    "rtm",
    "affinity_diagram"
-  ]
+  ],
+  "gist": "行と列の交点で関係を整理する図",
+  "analogy": "家族と家事を縦横に並べ、誰がどの家事を受け持つか印を付ける表",
+  "diff": {
+   "raci": "マトリックス図＝関係を表す図の総称／RACI＝役割分担を示す一種",
+   "rtm": "マトリックス図＝総称／RTM＝要求事項とその行き先をつなぐ一種",
+   "affinity_diagram": "マトリックス図＝要素どうしの関係／親和図＝似たものをまとめる"
+  }
  },
  {
   "id": "five_whys",
@@ -1403,6 +1789,19 @@
   "confusable": [
    "root_cause_analysis",
    "fishbone"
+  ],
+  "gist": "なぜを繰り返して根本原因に迫る",
+  "analogy": "遅刻の原因を「寝坊、なぜ→夜更かし、なぜ→寝る前のスマホ」とさかのぼるもの",
+  "diff": {
+   "root_cause_analysis": "なぜなぜ＝手法の一つ／根本原因分析＝真因を探る分析の総称",
+   "fishbone": "なぜなぜ＝一本の筋を深掘り／特性要因図＝要因を幅広く分類して描く"
+  },
+  "steps": [
+   "問題を具体的に書く",
+   "「なぜ起きたか」を問う",
+   "答えにまた「なぜ」と問う",
+   "5回程度を目安に繰り返す",
+   "根本原因に対策を打つ"
   ]
  },
  {
@@ -1428,7 +1827,13 @@
   "confusable": [
    "safe_to_fail_experiment",
    "data_driven_decision"
-  ]
+  ],
+  "gist": "2案を無作為に出し分けて効果を比べる",
+  "analogy": "チラシを2種類作って半分ずつ配り、どちらで来店が多いかを比べるようなもの",
+  "diff": {
+   "safe_to_fail_experiment": "A/Bテスト＝2案の効果を比較／安全な実験＝分からないことを小さく試す",
+   "data_driven_decision": "A/Bテスト＝データを得る手法／データに基づく判断＝それで決める姿勢"
+  }
  },
  {
   "id": "voc",
@@ -1454,7 +1859,14 @@
    "customer_satisfaction",
    "nps",
    "requirements"
-  ]
+  ],
+  "gist": "顧客の要望や不満などの生の声",
+  "analogy": "お店の意見箱や口コミに寄せられた、お客さんの声",
+  "diff": {
+   "customer_satisfaction": "VOC＝顧客の生の声／顧客満足＝期待を満たした度合い",
+   "nps": "VOC＝要望や不満の情報／NPS＝推奨度を数値にした指標",
+   "requirements": "VOC＝生の声／要求事項＝それを整理し満たすべき条件にしたもの"
+  }
  },
  {
   "id": "sipoc",
@@ -1480,7 +1892,14 @@
    "process_analysis",
    "flowchart",
    "six_sigma"
-  ]
+  ],
+  "gist": "業務の範囲を5要素で一覧にする図",
+  "analogy": "カレー作りを「八百屋→野菜→調理→カレー→家族」と1行で書き出すようなもの",
+  "diff": {
+   "process_analysis": "SIPOC＝範囲と関係者を大まかに把握／プロセス分析＝ムダを詳しく探す",
+   "flowchart": "SIPOC＝5要素の一覧／フローチャート＝手順と分岐を詳しく描く図",
+   "six_sigma": "SIPOC＝図の一つ／シックス・シグマ＝それも使う品質改善の手法"
+  }
  },
  {
   "id": "checklist",
@@ -1506,7 +1925,14 @@
    "check_sheet",
    "prompt_list",
    "definition_of_done"
-  ]
+  ],
+  "gist": "やるべき項目の漏れを防ぐ一覧",
+  "analogy": "旅行前の持ち物リストのように、一つずつ確かめて印を付けていくもの",
+  "diff": {
+   "check_sheet": "チェックリスト＝やったかの確認／チェックシート＝発生回数を数えて記録",
+   "prompt_list": "チェックリスト＝実施項目の一覧／プロンプト・リスト＝リスクを考える観点",
+   "definition_of_done": "チェックリスト＝漏れ防止の道具／完成の定義＝チームで合意した完了条件"
+  }
  },
  {
   "id": "normal_distribution",
@@ -1533,6 +1959,27 @@
    "pert_sd",
    "control_limits",
    "central_tendency"
+  ],
+  "gist": "平均を中心にした釣り鐘形の分布",
+  "analogy": "大勢の大人の身長を並べると、平均付近が多く両端が少ない山形になるようなもの",
+  "diff": {
+   "pert_sd": "正規分布＝分布の形／PERTの標準偏差＝見積りのばらつきの大きさ",
+   "control_limits": "正規分布＝分布の形／管理限界＝平均±3σなどに引く安定の境界",
+   "central_tendency": "正規分布＝データの広がり方／代表値＝データの中心を表す値"
+  },
+  "parts": [
+   {
+    "sym": "σ",
+    "label": "標準偏差（ばらつき）"
+   },
+   {
+    "sym": "±1σ",
+    "label": "平均から1σ以内の範囲"
+   },
+   {
+    "sym": "%",
+    "label": "その範囲に入る割合"
+   }
   ]
  },
  {
@@ -1559,7 +2006,13 @@
   "confusable": [
    "normal_distribution",
    "histogram"
-  ]
+  ],
+  "gist": "データの真ん中を1つの値で表す",
+  "analogy": "クラスのテスト結果を、平均点や真ん中の人の点数で一言で表すようなもの",
+  "diff": {
+   "normal_distribution": "代表値＝中心の値／正規分布＝データの広がり方の形",
+   "histogram": "代表値＝数値で中心を表す／ヒストグラム＝分布を棒グラフで見せる"
+  }
  },
  {
   "id": "primary_secondary_data",
@@ -1584,7 +2037,13 @@
   "confusable": [
    "document_analysis",
    "questionnaires"
-  ]
+  ],
+  "gist": "自分で集めたデータと既存のデータ",
+  "analogy": "自分で近所の店を回った価格調べと、新聞に載った物価統計の違い",
+  "diff": {
+   "document_analysis": "一次・二次＝データの出どころの区別／文書分析＝既存文書を読む手法",
+   "questionnaires": "一次・二次＝データの分類／アンケート＝一次データを集める手法の一つ"
+  }
  },
  {
   "id": "customer_journey_map",
@@ -1610,7 +2069,14 @@
    "persona",
    "story_mapping",
    "voc"
-  ]
+  ],
+  "gist": "顧客の体験の流れと気持ちを図にする",
+  "analogy": "来店、注文、食事、会計までの、お客さんの気持ちの浮き沈みを描くようなもの",
+  "diff": {
+   "persona": "ジャーニーマップ＝体験の時系列／ペルソナ＝想定する顧客の人物像",
+   "story_mapping": "ジャーニーマップ＝顧客の体験／ストーリー・マッピング＝作る機能の並べ方",
+   "voc": "ジャーニーマップ＝体験を図にしたもの／VOC＝顧客から集めた声"
+  }
  },
  {
   "id": "run_chart",
@@ -1636,6 +2102,13 @@
    "control_chart",
    "trend_analysis",
    "burndown"
-  ]
+  ],
+  "gist": "測定値を時間順に結んだ折れ線",
+  "analogy": "毎朝測った体温を、日付順に点で打って線で結んだグラフ",
+  "diff": {
+   "control_chart": "ランチャート＝管理限界なし／管理図＝管理限界を引いて安定を判断",
+   "trend_analysis": "ランチャート＝グラフ／傾向分析＝流れを読み取る分析",
+   "burndown": "ランチャート＝測定値全般の推移／バーンダウン＝残作業の推移"
+  }
  }
 ]

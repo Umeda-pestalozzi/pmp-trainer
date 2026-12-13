@@ -24,7 +24,14 @@
    "strategic_alignment",
    "portfolio_management",
    "mission_vision"
-  ]
+  ],
+  "gist": "何に資源を注ぐかの中長期の方針",
+  "analogy": "家族で「5年後に家を買う」と決め、日々の出費の優先順位を決めるようなもの",
+  "diff": {
+   "strategic_alignment": "組織戦略＝方針そのもの／戦略との整合＝案件が方針に沿っているか",
+   "portfolio_management": "組織戦略＝進む方向／ポートフォリオ管理＝それに沿って案件を選び配分",
+   "mission_vision": "ミッション・ビジョン＝存在意義と理想像／戦略＝そこへ至る道筋"
+  }
  },
  {
   "id": "strategic_alignment",
@@ -51,7 +58,14 @@
    "organizational_strategy",
    "business_value",
    "project_selection"
-  ]
+  ],
+  "gist": "案件が会社の方針に沿っていること",
+  "analogy": "旅の途中でも、進む道が目的地に向かっているかを地図で確かめ直すようなもの",
+  "diff": {
+   "organizational_strategy": "整合＝案件と方針がかみ合う状態／組織戦略＝方針そのもの",
+   "business_value": "整合＝向かう方向が合っているか／ビジネス価値＝得られる正味の便益",
+   "project_selection": "整合＝実行中も続けて確認／選定手法＝着手前に候補から選ぶ"
+  }
  },
  {
   "id": "business_value",
@@ -77,7 +91,14 @@
    "benefits_realization",
    "tangible_intangible_benefits",
    "value_delivery_system"
-  ]
+  ],
+  "gist": "取り組みで得られる正味の得",
+  "analogy": "リフォームで得た暮らしやすさと、家の資産価値の上がり分を合わせたようなもの",
+  "diff": {
+   "benefits_realization": "ビジネス価値＝得られる便益／ベネフィット実現＝それを生み定着させる管理",
+   "tangible_intangible_benefits": "ビジネス価値＝便益全体／有形・無形＝測りやすさによる分類",
+   "value_delivery_system": "ビジネス価値＝生まれる結果／価値実現システム＝生み出す仕組み"
+  }
  },
  {
   "id": "benefits_realization",
@@ -104,7 +125,14 @@
    "benefits_plan",
    "benefit_owner",
    "business_value"
-  ]
+  ],
+  "gist": "計画した便益を実際に生み定着させる",
+  "analogy": "ジムに入会するだけでなく、通い続けて体力がつくまで見届けるようなもの",
+  "diff": {
+   "benefits_plan": "実現＝便益を実際に生む活動／計画書＝いつ何をどう測るかの文書",
+   "benefit_owner": "実現＝管理の活動／オーナー＝その便益の達成に責任を持つ人",
+   "business_value": "実現＝便益を生む過程の管理／ビジネス価値＝得られる便益そのもの"
+  }
  },
  {
   "id": "benefit_owner",
@@ -131,7 +159,14 @@
    "sponsor",
    "benefits_realization",
    "product_owner"
-  ]
+  ],
+  "gist": "便益が出るまで見届ける責任者",
+  "analogy": "新しい調理家電を買った家で、本当に料理が楽になったかを確かめ続ける係",
+  "diff": {
+   "sponsor": "オーナー＝便益の達成に責任／スポンサー＝案件を後押しし資金を出す",
+   "benefits_realization": "オーナー＝責任を持つ人／ベネフィット実現＝便益を生む管理の活動",
+   "product_owner": "ベネフィット・オーナー＝便益の達成責任／PO＝バックログで価値を最大化"
+  }
  },
  {
   "id": "needs_assessment",
@@ -156,7 +191,13 @@
   "confusable": [
    "business_case",
    "gap_analysis"
-  ]
+  ],
+  "gist": "本当に必要なことを見極める事前分析",
+  "analogy": "引っ越す前に、今の家の何が不満で何が本当に必要かを洗い出すようなもの",
+  "diff": {
+   "business_case": "ニーズ評価＝必要性の分析／ビジネスケース＝それを踏まえた投資の根拠",
+   "gap_analysis": "ニーズ評価＝必要性を見極める活動全体／ギャップ分析＝差を測る手法"
+  }
  },
  {
   "id": "okr",
@@ -182,7 +223,14 @@
    "kpi",
    "balanced_scorecard",
    "smart_criteria"
-  ]
+  ],
+  "gist": "挑戦的な目標と測れる成果の組",
+  "analogy": "「夏までに体を引き締める」に「体脂肪率を3%下げる」などの数値を添えるもの",
+  "diff": {
+   "kpi": "OKR＝挑戦的な目標を立てる手法／KPI＝順調かを監視する指標",
+   "balanced_scorecard": "OKR＝目標と成果を短い周期で回す／BSC＝4つの視点で戦略を管理",
+   "smart_criteria": "OKR＝目標設定の仕組み／SMART＝目標の書き方を点検する基準"
+  }
  },
  {
   "id": "kpi",
@@ -208,7 +256,14 @@
    "okr",
    "leading_indicator",
    "balanced_scorecard"
-  ]
+  ],
+  "gist": "順調かを見張る重要な指標",
+  "analogy": "車のスピードメーターや燃料計のように、走りながら常に確かめる計器",
+  "diff": {
+   "okr": "KPI＝健全さを監視する指標／OKR＝挑戦的な目標と成果を組で設定",
+   "leading_indicator": "KPI＝重要な監視指標／先行指標＝結果に先立って動く種類の指標",
+   "balanced_scorecard": "KPI＝個々の指標／BSC＝4つの視点で指標を組み立てる枠組み"
+  }
  },
  {
   "id": "portfolio_management",
@@ -232,7 +287,14 @@
    "program_management",
    "portfolio",
    "project_selection"
-  ]
+  ],
+  "gist": "案件の集まりを戦略に沿って選び配分",
+  "analogy": "家計で教育・住宅・老後のどこにいくら回すかを、全体を見て決めるようなもの",
+  "diff": {
+   "program_management": "ポートフォリオ＝何をやるか選び配分／プログラム＝関連案件を連携",
+   "portfolio": "マネジメント＝選定と配分の活動／ポートフォリオ＝管理される集合そのもの",
+   "project_selection": "マネジメント＝継続的な全体の配分／選定手法＝候補を評価する個々の手法"
+  }
  },
  {
   "id": "program_management",
@@ -255,7 +317,13 @@
   "confusable": [
    "portfolio_management",
    "program"
-  ]
+  ],
+  "gist": "関連する案件を束ねて相乗効果を出す",
+  "analogy": "家の新築で、建築・外構・引っ越しを別々でなく一体で段取りするようなもの",
+  "diff": {
+   "portfolio_management": "プログラム＝関連案件を連携させる／ポートフォリオ＝選んで優先順位付け",
+   "program": "マネジメント＝調整する活動／プログラム＝束ねられた案件群そのもの"
+  }
  },
  {
   "id": "project_selection",
@@ -281,7 +349,14 @@
    "portfolio_management",
    "multicriteria_decision",
    "npv"
-  ]
+  ],
+  "gist": "候補から実施する案件を選ぶ評価法",
+  "analogy": "旅行先の候補に費用と満足度で点数をつけ、行き先を選ぶようなもの",
+  "diff": {
+   "portfolio_management": "選定手法＝評価の道具／ポートフォリオ管理＝選定を含む全体の配分",
+   "multicriteria_decision": "選定手法＝財務指標も含む総称／多基準分析＝点数化する一手法",
+   "npv": "選定手法＝選び方の総称／NPV＝その中の財務的な尺度の一つ"
+  }
  },
  {
   "id": "value_delivery_system",
@@ -308,7 +383,14 @@
    "business_value",
    "organizational_project_management",
    "portfolio_management"
-  ]
+  ],
+  "gist": "戦略から価値を生み続ける仕組み全体",
+  "analogy": "畑づくりから収穫、調理、食卓までを一続きにした家庭菜園の流れのようなもの",
+  "diff": {
+   "business_value": "システム＝価値を生む仕組み／ビジネス価値＝生まれる結果",
+   "organizational_project_management": "価値実現システム＝運用まで含む全体／OPM＝案件管理と組織能力の枠組み",
+   "portfolio_management": "システム＝運用まで含む全体／ポートフォリオ管理＝その中の一要素"
+  }
  },
  {
   "id": "lean_startup",
@@ -332,7 +414,14 @@
    "mvp",
    "lean",
    "business_model_canvas"
-  ]
+  ],
+  "gist": "小さく試して学び、方向を決める事業づくり",
+  "analogy": "新メニューを少量だけ店に出し、反応を見て改良するか別案に変えるかを決める",
+  "diff": {
+   "mvp": "リーン・スタートアップ＝進め方全体／MVP＝検証に使う最小の製品",
+   "lean": "リーン・スタートアップ＝事業仮説の検証／リーン＝ムダを省く考え方",
+   "business_model_canvas": "リーン・スタートアップ＝検証の進め方／BMC＝事業の仕組みを描く図"
+  }
  },
  {
   "id": "business_model_canvas",
@@ -355,7 +444,13 @@
   "confusable": [
    "value_proposition",
    "lean_startup"
-  ]
+  ],
+  "gist": "事業の仕組みを9マスで1枚に描く",
+  "analogy": "店を開く前に、客・売り物・売り方・儲け方を1枚の紙に書き出すようなもの",
+  "diff": {
+   "value_proposition": "BMC＝事業全体の9要素／価値提案＝その中の1要素",
+   "lean_startup": "BMC＝仕組みを描く図／リーン・スタートアップ＝仮説を試して学ぶ進め方"
+  }
  },
  {
   "id": "mission_vision",
@@ -381,7 +476,13 @@
   "confusable": [
    "organizational_strategy",
    "okr"
-  ]
+  ],
+  "gist": "存在する理由と目指す将来の姿",
+  "analogy": "家族の「何のために一緒に暮らすか」と「10年後どんな家庭でいたいか」",
+  "diff": {
+   "organizational_strategy": "ミッション・ビジョン＝目的と理想／戦略＝そこへ向かう道筋",
+   "okr": "ミッション・ビジョン＝長期の拠り所／OKR＝短い周期の具体的な目標"
+  }
  },
  {
   "id": "balanced_scorecard",
@@ -406,7 +507,13 @@
   "confusable": [
    "kpi",
    "okr"
-  ]
+  ],
+  "gist": "4つの視点で戦略の実行を測る",
+  "analogy": "健康診断で体重だけでなく、血圧・睡眠・筋力も合わせて見るようなもの",
+  "diff": {
+   "kpi": "BSC＝4視点の枠組み／KPI＝その中で使う個々の指標",
+   "okr": "BSC＝財務など4視点で網羅的に管理／OKR＝挑戦的な目標を短期で回す"
+  }
  },
  {
   "id": "value_proposition",
@@ -431,7 +538,13 @@
   "confusable": [
    "business_model_canvas",
    "business_value"
-  ]
+  ],
+  "gist": "顧客にどんな得を約束するか",
+  "analogy": "パン屋の「朝7時から焼きたてを駅前で買える」という売り文句のようなもの",
+  "diff": {
+   "business_model_canvas": "価値提案＝顧客への約束／BMC＝それを含む事業全体の図",
+   "business_value": "価値提案＝顧客が得る便益／ビジネス価値＝組織などが得る正味の便益"
+  }
  },
  {
   "id": "tangible_intangible_benefits",
@@ -457,7 +570,13 @@
   "confusable": [
    "business_value",
    "benefits_realization"
-  ]
+  ],
+  "gist": "測りやすい便益と測りにくい便益",
+  "analogy": "新居の「光熱費が月1万円減る」と「家族の会話が増える」の違い",
+  "diff": {
+   "business_value": "有形・無形＝便益の分類／ビジネス価値＝両方を含む便益全体",
+   "benefits_realization": "有形・無形＝便益の種類／ベネフィット実現＝便益を生み定着させる管理"
+  }
  },
  {
   "id": "gap_analysis",
@@ -480,7 +599,13 @@
   "confusable": [
    "needs_assessment",
    "variance_analysis"
-  ]
+  ],
+  "gist": "今と望ましい姿の差を明らかにする",
+  "analogy": "今の貯金と目標額を比べ、差を埋める毎月の積立額を考えるようなもの",
+  "diff": {
+   "needs_assessment": "ギャップ分析＝差を測る手法／ニーズ評価＝必要性を見極める活動全体",
+   "variance_analysis": "ギャップ分析＝現状と理想の差／差異分析＝計画と実績の差"
+  }
  },
  {
   "id": "product_management",
@@ -504,7 +629,14 @@
    "product_life_cycle",
    "product_owner",
    "program_management"
-  ]
+  ],
+  "gist": "製品の一生を通じて価値に責任を持つ",
+  "analogy": "店の看板メニューを、開発から改良、販売終了までずっと面倒を見るようなもの",
+  "diff": {
+   "product_life_cycle": "マネジメント＝責任を持つ活動／ライフサイクル＝製品が経る段階",
+   "product_owner": "プロダクト・マネジメント＝製品の一生の管理／PO＝スクラムの役割",
+   "program_management": "プロダクト＝製品の一生が対象／プログラム＝関連案件の束が対象"
+  }
  },
  {
   "id": "organizational_readiness",
@@ -531,7 +663,14 @@
    "organizational_change_management",
    "resistance_to_change",
    "handover"
-  ]
+  ],
+  "gist": "新しいやり方を受け入れる整い具合",
+  "analogy": "新しい家電を買っても、家族が使い方を覚えていなければ活かせないという話",
+  "diff": {
+   "organizational_change_management": "準備度＝整い具合の状態／変革マネジメント＝それを高める活動",
+   "resistance_to_change": "準備度＝受け入れる力の度合い／変化への抵抗＝受け入れを妨げる反発",
+   "handover": "準備度＝受け手側の整い具合／引き継ぎ＝成果物を運用に渡す行為"
+  }
  },
  {
   "id": "pestle",
@@ -554,7 +693,13 @@
   "confusable": [
    "swot",
    "eef"
-  ]
+  ],
+  "gist": "外部環境を6つの観点で洗い出す",
+  "analogy": "海外旅行の前に、政情・物価・治安・通信事情・法律・気候を調べるようなもの",
+  "diff": {
+   "swot": "PESTLE＝外部のマクロ環境だけ／SWOT＝内部の強み弱みと外部の機会脅威",
+   "eef": "PESTLE＝外部環境を分析する手法／EEF＝案件に影響する環境要因そのもの"
+  }
  },
  {
   "id": "roi",
@@ -580,6 +725,27 @@
    "irr",
    "npv",
    "bcr"
+  ],
+  "gist": "投資に対する儲けの割合",
+  "analogy": "10万円で仕入れた品が12万円で売れたら、儲けは元手の20%という計算",
+  "diff": {
+   "irr": "ROI＝単純な利益の割合／IRR＝時間的価値を考えた利回り",
+   "npv": "ROI＝比率で示す／NPV＝現在価値に直した金額で示す",
+   "bcr": "ROI＝利益÷投資額／BCR＝便益÷費用で1を超えるかを見る"
+  },
+  "parts": [
+   {
+    "sym": "ROI",
+    "label": "投資収益率"
+   },
+   {
+    "sym": "得られた便益",
+    "label": "投資で得た利益や便益"
+   },
+   {
+    "sym": "投資額",
+    "label": "投じた費用"
+   }
   ]
  },
  {
@@ -606,6 +772,35 @@
    "irr",
    "present_value_fin",
    "roi"
+  ],
+  "gist": "将来の儲けを今の価値で足した正味額",
+  "analogy": "貸家の将来の家賃収入を今の価値に直して足し、購入代を引いて得かを見るようなもの",
+  "diff": {
+   "irr": "NPV＝金額で示す／IRR＝NPVが0になる利回りで示す",
+   "present_value_fin": "NPV＝現在価値の合計から投資を引く／現在価値＝一つの額の換算",
+   "roi": "NPV＝時間的価値を考えた金額／ROI＝時間的価値を考えない比率"
+  },
+  "parts": [
+   {
+    "sym": "Σ",
+    "label": "全期間の合計"
+   },
+   {
+    "sym": "CF",
+    "label": "キャッシュフロー"
+   },
+   {
+    "sym": "r",
+    "label": "割引率"
+   },
+   {
+    "sym": "t",
+    "label": "何期目か"
+   },
+   {
+    "sym": "初期投資額",
+    "label": "最初に投じる額"
+   }
   ]
  },
  {
@@ -630,6 +825,27 @@
    "npv",
    "roi",
    "discount_rate"
+  ],
+  "gist": "投資の実質的な利回り",
+  "analogy": "この投資は定期預金なら年何%に当たるか、という形で儲けぶりを表すもの",
+  "diff": {
+   "npv": "IRR＝利回り（率）で示す／NPV＝正味の金額で示す",
+   "roi": "IRR＝時間的価値を考えた率／ROI＝時間的価値を考えない率",
+   "discount_rate": "IRR＝投資から求まる率／割引率＝計算のため外から決める率"
+  },
+  "parts": [
+   {
+    "sym": "NPV",
+    "label": "正味現在価値"
+   },
+   {
+    "sym": "r",
+    "label": "割引率"
+   },
+   {
+    "sym": "IRR",
+    "label": "内部収益率"
+   }
   ]
  },
  {
@@ -657,6 +873,27 @@
    "roi",
    "npv",
    "break_even_point"
+  ],
+  "gist": "元手を取り戻すまでの期間",
+  "analogy": "12万円の浄水器で水の購入費が年4万円浮くなら、3年で元が取れる計算",
+  "diff": {
+   "roi": "回収期間＝元を取る速さ／ROI＝儲けの大きさの割合",
+   "npv": "回収期間＝回収後の儲けを見ない／NPV＝全期間の価値を見る",
+   "break_even_point": "回収期間＝投資を取り戻す時間／損益分岐点＝利益ゼロの売上"
+  },
+  "parts": [
+   {
+    "sym": "回収期間",
+    "label": "元手を取り戻す期間"
+   },
+   {
+    "sym": "初期投資額",
+    "label": "最初に投じる額"
+   },
+   {
+    "sym": "キャッシュフロー",
+    "label": "1年あたりの入金額"
+   }
   ]
  },
  {
@@ -684,6 +921,27 @@
    "roi",
    "cost_benefit_analysis",
    "npv"
+  ],
+  "gist": "便益が費用の何倍あるか",
+  "analogy": "1万円の年会費で1万5千円分の割引が受けられれば1.5倍、という見方",
+  "diff": {
+   "roi": "BCR＝便益÷費用の倍率／ROI＝利益÷投資額の％",
+   "cost_benefit_analysis": "BCR＝比較結果の比率／費用便益分析＝費用と便益を比べる分析",
+   "npv": "BCR＝比率で示す／NPV＝便益と費用の差を金額で示す"
+  },
+  "parts": [
+   {
+    "sym": "BCR",
+    "label": "費用便益比"
+   },
+   {
+    "sym": "便益",
+    "label": "得られる便益の現在価値"
+   },
+   {
+    "sym": "費用",
+    "label": "かかる費用の現在価値"
+   }
   ]
  },
  {
@@ -710,6 +968,31 @@
    "future_value",
    "npv",
    "pv"
+  ],
+  "gist": "将来のお金を今の価値に直した額",
+  "analogy": "金利10%なら、1年後にもらう110万円は今の100万円と同じ、という換算",
+  "diff": {
+   "future_value": "現在価値＝将来から今へ割り引く／将来価値＝今から将来へ増やす",
+   "npv": "現在価値＝一つの額の換算／NPV＝各期の現在価値の合計から投資を引く",
+   "pv": "現在価値＝財務の割引計算／PV（計画価値）＝EVMの予定作業の予算"
+  },
+  "parts": [
+   {
+    "sym": "PV",
+    "label": "現在価値"
+   },
+   {
+    "sym": "FV",
+    "label": "将来価値"
+   },
+   {
+    "sym": "r",
+    "label": "割引率"
+   },
+   {
+    "sym": "n",
+    "label": "期間の数"
+   }
   ]
  },
  {
@@ -733,6 +1016,30 @@
   "confusable": [
    "present_value_fin",
    "time_value_of_money"
+  ],
+  "gist": "今のお金が将来いくらになるか",
+  "analogy": "100万円を年5%で預けたら、10年後にいくらになっているかの計算",
+  "diff": {
+   "present_value_fin": "将来価値＝今から将来へ増やす／現在価値＝将来から今へ割り引く",
+   "time_value_of_money": "将来価値＝計算した値／時間的価値＝その計算の前提となる考え方"
+  },
+  "parts": [
+   {
+    "sym": "FV",
+    "label": "将来価値"
+   },
+   {
+    "sym": "PV",
+    "label": "現在価値"
+   },
+   {
+    "sym": "r",
+    "label": "利率"
+   },
+   {
+    "sym": "n",
+    "label": "期間の数"
+   }
   ]
  },
  {
@@ -759,7 +1066,14 @@
    "present_value_fin",
    "discount_rate",
    "future_value"
-  ]
+  ],
+  "gist": "今のお金は将来の同額より価値が高い",
+  "analogy": "今もらう1万円は預ければ利息がつくので、1年後にもらう1万円より得という話",
+  "diff": {
+   "present_value_fin": "時間的価値＝考え方／現在価値＝それに基づく計算結果",
+   "discount_rate": "時間的価値＝考え方／割引率＝換算に使う具体的な率",
+   "future_value": "時間的価値＝考え方／将来価値＝今の額を将来へ増やした結果"
+  }
  },
  {
   "id": "discount_rate",
@@ -783,7 +1097,14 @@
    "irr",
    "present_value_fin",
    "time_value_of_money"
-  ]
+  ],
+  "gist": "将来のお金を今に換算するときの率",
+  "analogy": "「1年待つなら5%上乗せしてほしい」と感じる、その上乗せ分の率",
+  "diff": {
+   "irr": "割引率＝あらかじめ決めて使う率／IRR＝NPVが0になるよう求める率",
+   "present_value_fin": "割引率＝換算に使う率／現在価値＝換算した結果の金額",
+   "time_value_of_money": "割引率＝具体的な数値／時間的価値＝その根拠となる考え方"
+  }
  },
  {
   "id": "cash_flow",
@@ -808,7 +1129,13 @@
   "confusable": [
    "funding_requirements",
    "npv"
-  ]
+  ],
+  "gist": "実際に出入りする現金の流れ",
+  "analogy": "通帳の入出金の記録。給料日前に残高が足りるかはこれで分かる",
+  "diff": {
+   "funding_requirements": "CF＝実際の現金の出入り／資金要求事項＝いつ幾ら要るかの見込み",
+   "npv": "CF＝各期の現金の出入り／NPV＝それを割り引いて合計した評価値"
+  }
  },
  {
   "id": "capex_opex",
@@ -834,7 +1161,14 @@
    "depreciation",
    "tco",
    "fixed_cost"
-  ]
+  ],
+  "gist": "資産を買う支出と日々の運営費",
+  "analogy": "車を買う代金がCAPEX、ガソリン代や保険料がOPEXにあたる",
+  "diff": {
+   "depreciation": "CAPEX/OPEX＝支出の区分／減価償却＝CAPEXを年数で費用に割り振る",
+   "tco": "CAPEX/OPEX＝支出の種類分け／TCO＝両方を合わせた生涯の総費用",
+   "fixed_cost": "CAPEX/OPEX＝資産か運営費か／固定費＝量に関係なくかかる費用"
+  }
  },
  {
   "id": "break_even_point",
@@ -858,6 +1192,27 @@
    "payback_period",
    "fixed_cost",
    "variable_cost"
+  ],
+  "gist": "利益も損失も出ない売上の分かれ目",
+  "analogy": "文化祭の屋台で、材料費と出店料をちょうど回収できる販売数",
+  "diff": {
+   "payback_period": "損益分岐点＝売上の量／回収期間＝投資を取り戻す時間",
+   "fixed_cost": "損益分岐点＝利益ゼロの売上／固定費＝その計算に使う費用の一部",
+   "variable_cost": "損益分岐点＝利益ゼロの売上／変動費＝量に比例して増える費用"
+  },
+  "parts": [
+   {
+    "sym": "固定費",
+    "label": "量に関係なくかかる費用"
+   },
+   {
+    "sym": "販売単価",
+    "label": "1個あたりの売値"
+   },
+   {
+    "sym": "変動費",
+    "label": "1個ごとにかかる費用"
+   }
   ]
  },
  {
@@ -883,7 +1238,13 @@
   "confusable": [
    "life_cycle_costing",
    "capex_opex"
-  ]
+  ],
+  "gist": "手に入れてから捨てるまでの総費用",
+  "analogy": "本体が安いプリンターでも、インク代がかさんで結局高くつかないかを見る計算",
+  "diff": {
+   "life_cycle_costing": "TCO＝所有者が負う総額／LCC＝生涯費用で選択肢を比べる手法",
+   "capex_opex": "TCO＝生涯の総額／CAPEX/OPEX＝支出を資産と運営費に分ける区分"
+  }
  },
  {
   "id": "project_governance",
@@ -907,7 +1268,14 @@
    "organizational_governance",
    "ccb",
    "steering_committee"
-  ]
+  ],
+  "gist": "案件の決め方と責任の枠組み",
+  "analogy": "リフォームで、誰が何を決め、予算を超えそうなら誰に相談するかの取り決め",
+  "diff": {
+   "organizational_governance": "プロジェクト・ガバナンス＝案件単位／組織ガバナンス＝組織全体",
+   "ccb": "ガバナンス＝意思決定の枠組み全体／CCB＝変更を審議する会議体",
+   "steering_committee": "ガバナンス＝枠組み／ステアリング・コミッティ＝方向を決める会議体"
+  }
  },
  {
   "id": "pmo",
@@ -933,7 +1301,14 @@
    "pmo_supportive",
    "pmo_controlling",
    "pmo_directive"
-  ]
+  ],
+  "gist": "案件管理の標準や支援を担う部署",
+  "analogy": "学校で、各クラスに共通の教材や運営ルールを用意する教務係のようなもの",
+  "diff": {
+   "pmo_supportive": "PMO＝総称／支援型＝テンプレートなどで手助けする型",
+   "pmo_controlling": "PMO＝総称／コントロール型＝手法への準拠を求める型",
+   "pmo_directive": "PMO＝総称／指揮型＝案件を直接管理する型"
+  }
  },
  {
   "id": "pmo_supportive",
@@ -957,7 +1332,14 @@
    "pmo_controlling",
    "pmo_directive",
    "pmo"
-  ]
+  ],
+  "gist": "助言と道具で手助けするPMO",
+  "analogy": "図書館の司書のように、資料は貸し出すが使い方は各自に任せる",
+  "diff": {
+   "pmo_controlling": "支援型＝提供するだけ／コントロール型＝準拠を求め監査もする",
+   "pmo_directive": "支援型＝統制が低い／指揮型＝案件を直接管理し統制が最も高い",
+   "pmo": "支援型＝PMOの一つの型／PMO＝型の総称"
+  }
  },
  {
   "id": "pmo_controlling",
@@ -983,7 +1365,14 @@
    "pmo_supportive",
    "pmo_directive",
    "pmo"
-  ]
+  ],
+  "gist": "決まりを守らせ確認するPMO",
+  "analogy": "料理教室で、決められたレシピ通りに作ったかを先生が点検するようなもの",
+  "diff": {
+   "pmo_supportive": "コントロール型＝準拠を求め確認／支援型＝道具を提供するだけ",
+   "pmo_directive": "コントロール型＝ルールで統制／指揮型＝案件を直接管理",
+   "pmo": "コントロール型＝統制が中程度の型／PMO＝型の総称"
+  }
  },
  {
   "id": "pmo_directive",
@@ -1007,7 +1396,14 @@
    "pmo_controlling",
    "pmo_supportive",
    "projectized_org"
-  ]
+  ],
+  "gist": "案件を直接管理するPMO",
+  "analogy": "本社が各支店に店長を送り込み、直接運営するようなもの",
+  "diff": {
+   "pmo_controlling": "指揮型＝直接管理する／コントロール型＝ルール遵守を求める",
+   "pmo_supportive": "指揮型＝統制が最も高い／支援型＝手助けだけで統制が低い",
+   "projectized_org": "指揮型PMO＝PMを抱える部署／プロジェクト型組織＝組織全体の構造"
+  }
  },
  {
   "id": "organizational_governance",
@@ -1032,7 +1428,13 @@
   "confusable": [
    "project_governance",
    "compliance"
-  ]
+  ],
+  "gist": "組織全体の方向づけと監督の仕組み",
+  "analogy": "学校全体の校則や職員会議の決め方。学級のルールはその内側で決まる",
+  "diff": {
+   "project_governance": "組織ガバナンス＝組織全体／プロジェクト・ガバナンス＝その中の案件単位",
+   "compliance": "ガバナンス＝決めて監督する仕組み／コンプライアンス＝規則を守ること"
+  }
  },
  {
   "id": "organizational_project_management",
@@ -1056,7 +1458,14 @@
    "portfolio_management",
    "value_delivery_system",
    "pmo"
-  ]
+  ],
+  "gist": "案件管理を戦略達成の組織力にする枠組み",
+  "analogy": "学校が教え方や教材を全学年でそろえ、学校全体の目標達成につなげるようなもの",
+  "diff": {
+   "portfolio_management": "OPM＝3つの管理を組織能力と結ぶ／ポートフォリオ管理＝その一部",
+   "value_delivery_system": "OPM＝3つの管理を束ねる枠組み／価値実現システム＝運用まで含む仕組み",
+   "pmo": "OPM＝枠組み・考え方／PMO＝それを支える組織部門"
+  }
  },
  {
   "id": "accountability",
@@ -1082,7 +1491,13 @@
   "confusable": [
    "raci",
    "delegation"
-  ]
+  ],
+  "gist": "結果に最終責任を負い説明する義務",
+  "analogy": "引っ越し作業は業者がしても、予定通り終わったかを問われるのは依頼した本人",
+  "diff": {
+   "raci": "説明責任＝責任の種類／RACI＝誰がどの責任を持つかの表",
+   "delegation": "説明責任＝最終責任は手放せない／権限委譲＝作業と権限を任せる"
+  }
  },
  {
   "id": "go_no_go_decision",
@@ -1108,7 +1523,13 @@
   "confusable": [
    "phase_gate",
    "project_termination"
-  ]
+  ],
+  "gist": "節目で進むか止めるかを決める",
+  "analogy": "登山で山小屋に着いたとき、天候を見て登り続けるか引き返すかを決めるようなもの",
+  "diff": {
+   "phase_gate": "Go/No-Go＝下す判断／フェーズ・ゲート＝判断を行う節目の場",
+   "project_termination": "Go/No-Go＝判断の行為／中止＝No-Goの結果として終わらせること"
+  }
  },
  {
   "id": "project_termination",
@@ -1135,7 +1556,14 @@
    "project_closure",
    "go_no_go_decision",
    "business_case"
-  ]
+  ],
+  "gist": "存在理由を失った案件を途中で終える",
+  "analogy": "旅行中に台風が来たら、残りの予定をやめて段取りよく帰宅するようなもの",
+  "diff": {
+   "project_closure": "中止＝完了前に打ち切る／終結＝正式に締めくくる手続き",
+   "go_no_go_decision": "中止＝終わらせること／Go/No-Go＝続けるかを決める判断",
+   "business_case": "中止＝結果／ビジネスケース＝存続の根拠で、崩れると中止を検討"
+  }
  },
  {
   "id": "functional_org",
@@ -1162,7 +1590,14 @@
    "weak_matrix",
    "projectized_org",
    "functional_manager"
-  ]
+  ],
+  "gist": "専門部門ごとの組織。PMの権限はほぼない",
+  "analogy": "教科ごとに職員室が分かれ、行事も各教科の主任が仕切る学校のようなもの",
+  "diff": {
+   "weak_matrix": "機能型＝PMの権限ほぼなし／弱いマトリックス＝小さいが調整役がいる",
+   "projectized_org": "機能型＝部門長が資源を握る／プロジェクト型＝PMが資源を握る",
+   "functional_manager": "機能型組織＝組織構造／機能部門マネージャー＝資源を握る人"
+  }
  },
  {
   "id": "weak_matrix",
@@ -1188,7 +1623,14 @@
    "functional_org",
    "balanced_matrix",
    "project_expediter"
-  ]
+  ],
+  "gist": "部門長が強く、PMは調整役の組織",
+  "analogy": "町内のお祭りで、取りまとめ役はいても実権は各組の組長が持っている状態",
+  "diff": {
+   "functional_org": "弱いマトリックス＝調整役がいる／機能型＝PMの権限はほぼない",
+   "balanced_matrix": "弱い＝部門長が主導／バランス＝部門長とPMで権限を分け合う",
+   "project_expediter": "弱いマトリックス＝組織構造／エクスペダイター＝そこに置かれる連絡役"
+  }
  },
  {
   "id": "balanced_matrix",
@@ -1213,7 +1655,13 @@
   "confusable": [
    "weak_matrix",
    "strong_matrix"
-  ]
+  ],
+  "gist": "部門長とPMが権限を分け合う組織",
+  "analogy": "共働きの夫婦が、家計と子育ての決定権を分け合っている家庭のようなもの",
+  "diff": {
+   "weak_matrix": "バランス＝権限を分け合う／弱い＝部門長が主導しPMは調整役",
+   "strong_matrix": "バランス＝権限は対等に近い／強い＝PMが主導し予算も握る"
+  }
  },
  {
   "id": "strong_matrix",
@@ -1238,7 +1686,13 @@
   "confusable": [
    "balanced_matrix",
    "projectized_org"
-  ]
+  ],
+  "gist": "PMが主導権を持つマトリックス組織",
+  "analogy": "クラスに籍はあるが、日々の指示はほぼ部活の監督から受ける強化選手のような状態",
+  "diff": {
+   "balanced_matrix": "強い＝PMが主導／バランス＝部門長とPMが権限を分け合う",
+   "projectized_org": "強いマトリックス＝部門にも所属／プロジェクト型＝専任で案件に属する"
+  }
  },
  {
   "id": "projectized_org",
@@ -1264,7 +1718,14 @@
    "strong_matrix",
    "functional_org",
    "composite_org"
-  ]
+  ],
+  "gist": "案件単位で人と予算が組まれる組織",
+  "analogy": "映画の撮影チームのように、作品ごとに人を集めて監督が全権を持つ",
+  "diff": {
+   "strong_matrix": "プロジェクト型＝メンバーは専任／強いマトリックス＝部門にも所属",
+   "functional_org": "プロジェクト型＝PMが資源を握る／機能型＝部門長が資源を握る",
+   "composite_org": "プロジェクト型＝単一の構造／複合型＝複数の構造の組み合わせ"
+  }
  },
  {
   "id": "composite_org",
@@ -1289,7 +1750,13 @@
   "confusable": [
    "projectized_org",
    "balanced_matrix"
-  ]
+  ],
+  "gist": "複数の組織構造の組み合わせ",
+  "analogy": "普段は教科別の学校でも、文化祭だけは学年をまたぐ実行委員会を作るようなもの",
+  "diff": {
+   "projectized_org": "複合型＝構造を混ぜて使う／プロジェクト型＝全体が案件単位の構造",
+   "balanced_matrix": "複合型＝部門ごとに構造が違う／バランス＝全体で権限を分け合う"
+  }
  },
  {
   "id": "project_coordinator",
@@ -1315,7 +1782,14 @@
    "project_expediter",
    "weak_matrix",
    "project_manager_role"
-  ]
+  ],
+  "gist": "一部の決定権を持つ調整役",
+  "analogy": "クラス委員のように、小さなことは決められるが大事なことは先生に相談する",
+  "diff": {
+   "project_expediter": "コーディネーター＝限られた決定権あり／エクスペダイター＝決定権なし",
+   "weak_matrix": "コーディネーター＝役割／弱いマトリックス＝その役割が置かれる組織",
+   "project_manager_role": "コーディネーター＝限定的な権限／PM＝目標達成に責任を持ち率いる"
+  }
  },
  {
   "id": "project_expediter",
@@ -1340,7 +1814,13 @@
   "confusable": [
    "project_coordinator",
    "weak_matrix"
-  ]
+  ],
+  "gist": "決定権を持たない連絡・推進役",
+  "analogy": "伝言係のように、関係者の間で情報を運び、進み具合を確かめて回る人",
+  "diff": {
+   "project_coordinator": "エクスペダイター＝決定権なし／コーディネーター＝限られた決定権あり",
+   "weak_matrix": "エクスペダイター＝役割／弱いマトリックス＝その役割が置かれる組織"
+  }
  },
  {
   "id": "compliance",
@@ -1367,7 +1847,14 @@
    "regulatory_requirements",
    "quality_audit",
    "ethics_code"
-  ]
+  ],
+  "gist": "法令や規則をきちんと守ること",
+  "analogy": "家を建てるとき、建築基準法や自治体の条例に合わせて設計するようなもの",
+  "diff": {
+   "regulatory_requirements": "コンプライアンス＝守る行為／規制要求事項＝守るべき外部の決まり",
+   "quality_audit": "コンプライアンス＝遵守すること／品質監査＝守られているかの独立した確認",
+   "ethics_code": "コンプライアンス＝法令や規程の遵守／倫理規定＝PMIの行動の価値基準"
+  }
  },
  {
   "id": "data_privacy",
@@ -1394,7 +1881,14 @@
    "information_security",
    "data_governance",
    "compliance"
-  ]
+  ],
+  "gist": "個人の情報を本人のために正しく扱う",
+  "analogy": "学校が生徒の住所録を連絡以外に使わず、鍵のかかる棚にしまっておくようなもの",
+  "diff": {
+   "information_security": "個人情報保護＝本人の権利を守る／情報セキュリティ＝情報全般を守る",
+   "data_governance": "個人情報保護＝個人データの扱い／データ・ガバナンス＝データ全般の管理",
+   "compliance": "個人情報保護＝特定の領域／コンプライアンス＝法令や規程の遵守全般"
+  }
  },
  {
   "id": "intellectual_property",
@@ -1421,7 +1915,14 @@
    "copyright",
    "patent",
    "trade_secret"
-  ]
+  ],
+  "gist": "知恵から生まれた形のない財産",
+  "analogy": "店の屋号や看板メニューの作り方のように、形はないが価値のある財産",
+  "diff": {
+   "copyright": "知的財産＝総称／著作権＝表現を守る権利の一つ",
+   "patent": "知的財産＝総称／特許＝発明を守る権利の一つ",
+   "trade_secret": "知的財産＝総称／営業秘密＝秘密管理で守られる情報の一つ"
+  }
  },
  {
   "id": "regulatory_requirements",
@@ -1448,7 +1949,14 @@
    "compliance",
    "constraint",
    "requirements"
-  ]
+  ],
+  "gist": "外部の権威が課す必ず守る決まり",
+  "analogy": "車を作るなら必ず満たさなければならない保安基準のように、選べない決まり",
+  "diff": {
+   "compliance": "規制要求事項＝守るべき決まり／コンプライアンス＝それを守ること",
+   "constraint": "規制要求事項＝制約の源の一つ／制約条件＝選択肢を縛るもの全般",
+   "requirements": "規制要求事項＝外部が課す必須のもの／要求事項＝満たすべき条件の総称"
+  }
  },
  {
   "id": "copyright",
@@ -1472,7 +1980,14 @@
    "patent",
    "intellectual_property",
    "trade_secret"
-  ]
+  ],
+  "gist": "創作した表現を守る権利",
+  "analogy": "自分で撮った写真や書いた歌詞を、他人が勝手に使えないようにする権利",
+  "diff": {
+   "patent": "著作権＝表現を守り登録不要／特許＝発明を守り出願と審査が必要",
+   "intellectual_property": "著作権＝権利の一種／知的財産＝それを含む総称",
+   "trade_secret": "著作権＝公開した表現も守る／営業秘密＝秘密にした情報を守る"
+  }
  },
  {
   "id": "patent",
@@ -1498,7 +2013,14 @@
    "copyright",
    "trade_secret",
    "intellectual_property"
-  ]
+  ],
+  "gist": "発明を一定期間独占できる権利",
+  "analogy": "新しい調理器具の仕組みを公開する代わりに、一定期間独り占めできる権利",
+  "diff": {
+   "copyright": "特許＝発明を守り出願が必要／著作権＝表現を守り自動で発生",
+   "trade_secret": "特許＝内容を公開して守る／営業秘密＝公開せず秘密にして守る",
+   "intellectual_property": "特許＝権利の一種／知的財産＝それを含む総称"
+  }
  },
  {
   "id": "trade_secret",
@@ -1524,7 +2046,14 @@
    "patent",
    "nda",
    "intellectual_property"
-  ]
+  ],
+  "gist": "秘密として守る事業上の情報",
+  "analogy": "老舗が秘伝のたれのレシピを、店の者だけで固く守っているようなもの",
+  "diff": {
+   "patent": "営業秘密＝公開せず秘密で守る／特許＝公開と引き換えに独占する",
+   "nda": "営業秘密＝守られる情報／NDA＝相手に秘密を守らせる契約",
+   "intellectual_property": "営業秘密＝知的財産の一種／知的財産＝それを含む総称"
+  }
  },
  {
   "id": "nda",
@@ -1550,7 +2079,13 @@
   "confusable": [
    "trade_secret",
    "letter_of_intent"
-  ]
+  ],
+  "gist": "開示した秘密を守らせる契約",
+  "analogy": "友人に家の合鍵を預けるとき「他人には貸さない」と約束してもらうようなもの",
+  "diff": {
+   "trade_secret": "NDA＝秘密を守る約束の契約／営業秘密＝守られる情報そのもの",
+   "letter_of_intent": "NDA＝秘密保持の約束／基本合意書＝取引に向けた大筋の合意"
+  }
  },
  {
   "id": "information_security",
@@ -1576,7 +2111,14 @@
    "data_privacy",
    "data_governance",
    "business_continuity"
-  ]
+  ],
+  "gist": "情報を漏えい・改ざん・停止から守る",
+  "analogy": "玄関の鍵、防犯カメラ、合鍵の管理で家と家財を守るのと同じ発想",
+  "diff": {
+   "data_privacy": "情報セキュリティ＝情報全般を守る／個人情報保護＝本人の権利を守る",
+   "data_governance": "セキュリティ＝脅威からの保護／データ・ガバナンス＝方針と責任の決め方",
+   "business_continuity": "セキュリティ＝情報資産を守る／BCP＝重大事態でも業務を続ける"
+  }
  },
  {
   "id": "business_continuity",
@@ -1601,7 +2143,13 @@
   "confusable": [
    "contingency_plan",
    "information_security"
-  ]
+  ],
+  "gist": "非常時も重要な業務を続ける計画",
+  "analogy": "停電に備えて懐中電灯や水を用意し、家族の連絡方法を決めておくようなもの",
+  "diff": {
+   "contingency_plan": "BCP＝事業全体を続ける計画／コンティンジェンシー計画＝個々のリスクへの備え",
+   "information_security": "BCP＝業務を止めない／情報セキュリティ＝情報を脅威から守る"
+  }
  },
  {
   "id": "ai_in_pm",
@@ -1627,7 +2175,14 @@
    "generative_ai",
    "predictive_analytics",
    "human_in_the_loop"
-  ]
+  ],
+  "gist": "AIで管理業務を助ける。判断は人",
+  "analogy": "家計簿アプリが支出を自動で分類してくれても、使い道を決めるのは自分",
+  "diff": {
+   "generative_ai": "PMでのAI＝管理業務への応用／生成AI＝文章などを作る技術",
+   "predictive_analytics": "PMでのAI＝管理業務全般の支援／予測分析＝将来を予測する手法",
+   "human_in_the_loop": "PMでのAI＝活用全般／HITL＝人が確認・承認する仕組み"
+  }
  },
  {
   "id": "generative_ai",
@@ -1653,7 +2208,14 @@
    "large_language_model",
    "ai_in_pm",
    "machine_learning"
-  ]
+  ],
+  "gist": "文章や画像を新しく作り出すAI",
+  "analogy": "料理本を大量に読んだ料理人が、注文に応じて新しいレシピを考え出すようなもの",
+  "diff": {
+   "large_language_model": "生成AI＝作り出すAIの総称／LLM＝文章を扱う中核のモデル",
+   "ai_in_pm": "生成AI＝技術／PMにおけるAI＝その管理業務への活用",
+   "machine_learning": "生成AI＝新しいものを作る／機械学習＝学んで予測や分類をする土台"
+  }
  },
  {
   "id": "responsible_ai",
@@ -1680,7 +2242,14 @@
    "ai_bias",
    "explainable_ai",
    "data_governance"
-  ]
+  ],
+  "gist": "公平で安全にAIを使う姿勢と体制",
+  "analogy": "車を運転するなら、交通ルールを守り、点検し、事故の責任も負うのと同じ",
+  "diff": {
+   "ai_bias": "責任あるAI＝守るべき姿勢／AIバイアス＝防ぐべき不公平な偏り",
+   "explainable_ai": "責任あるAI＝原則全体／XAI＝その中の説明可能性を支える技術",
+   "data_governance": "責任あるAI＝AIの開発・利用の原則／データ・ガバナンス＝データ管理"
+  }
  },
  {
   "id": "data_driven_decision",
@@ -1706,7 +2275,13 @@
   "confusable": [
    "predictive_analytics",
    "alternatives_analysis"
-  ]
+  ],
+  "gist": "勘ではなくデータを根拠に決める",
+  "analogy": "体重の記録を見て、食事を変えるか運動を増やすかを決めるようなもの",
+  "diff": {
+   "predictive_analytics": "データに基づく判断＝判断の姿勢／予測分析＝判断材料を作る手法",
+   "alternatives_analysis": "データに基づく判断＝根拠の置き方／代替案分析＝選択肢を比べる手法"
+  }
  },
  {
   "id": "digital_transformation",
@@ -1729,7 +2304,13 @@
   "confusable": [
    "organizational_change_management",
    "rpa"
-  ]
+  ],
+  "gist": "デジタルで事業のあり方ごと変える",
+  "analogy": "紙の回覧板をアプリに替えるだけでなく、町内会の運営そのものを見直すようなもの",
+  "diff": {
+   "organizational_change_management": "DX＝変革の中身／変革マネジメント＝人と組織を変化に導く活動",
+   "rpa": "DX＝事業全体の変革／RPA＝定型作業を自動化する道具の一つ"
+  }
  },
  {
   "id": "machine_learning",
@@ -1752,7 +2333,13 @@
   "confusable": [
    "generative_ai",
    "predictive_analytics"
-  ]
+  ],
+  "gist": "データから規則を学ばせるAI技術",
+  "analogy": "子どもがたくさんの例を見るうちに、犬と猫を見分けられるようになるようなもの",
+  "diff": {
+   "generative_ai": "機械学習＝学習の土台技術／生成AI＝その上で新しいものを作るAI",
+   "predictive_analytics": "機械学習＝技術／予測分析＝それなどを使って将来を予測する活動"
+  }
  },
  {
   "id": "large_language_model",
@@ -1775,7 +2362,13 @@
   "confusable": [
    "generative_ai",
    "hallucination"
-  ]
+  ],
+  "gist": "大量の文章で学んだ言葉のAI",
+  "analogy": "膨大な本を読み込んで、文の続きを自然に書ける物知りのようなもの",
+  "diff": {
+   "generative_ai": "LLM＝言葉を扱うモデル／生成AI＝画像なども含む総称",
+   "hallucination": "LLM＝モデル／ハルシネーション＝LLMなどが起こす誤りの現象"
+  }
  },
  {
   "id": "prompt_engineering",
@@ -1800,7 +2393,13 @@
   "confusable": [
    "generative_ai",
    "large_language_model"
-  ]
+  ],
+  "gist": "AIへの指示文を工夫すること",
+  "analogy": "美容院で「短め」ではなく「耳が出る長さで後ろは刈り上げ」と伝えるようなもの",
+  "diff": {
+   "generative_ai": "プロンプト設計＝使い方の技術／生成AI＝使われる道具",
+   "large_language_model": "プロンプト設計＝指示の工夫／LLM＝指示を受けて答えるモデル"
+  }
  },
  {
   "id": "hallucination",
@@ -1825,7 +2424,13 @@
   "confusable": [
    "ai_bias",
    "large_language_model"
-  ]
+  ],
+  "gist": "AIがもっともらしい誤りを出すこと",
+  "analogy": "知ったかぶりの人が、ない店の名前を自信たっぷりに教えるようなもの",
+  "diff": {
+   "ai_bias": "ハルシネーション＝事実でない内容／AIバイアス＝特定集団に不公平な偏り",
+   "large_language_model": "ハルシネーション＝起きる現象／LLM＝それを起こしうるモデル"
+  }
  },
  {
   "id": "ai_bias",
@@ -1851,7 +2456,14 @@
    "hallucination",
    "responsible_ai",
    "cognitive_bias"
-  ]
+  ],
+  "gist": "偏ったデータなどによるAIの不公平",
+  "analogy": "ある地方の料理だけで修業した料理人が、他の地方の味付けを低く評価するようなもの",
+  "diff": {
+   "hallucination": "AIバイアス＝不公平な偏り／ハルシネーション＝事実でない内容の出力",
+   "responsible_ai": "AIバイアス＝防ぐべき問題／責任あるAI＝防ぐための姿勢と体制",
+   "cognitive_bias": "AIバイアス＝AIの出力の偏り／認知バイアス＝人の思考の偏り"
+  }
  },
  {
   "id": "human_in_the_loop",
@@ -1877,7 +2489,14 @@
    "responsible_ai",
    "explainable_ai",
    "ai_in_pm"
-  ]
+  ],
+  "gist": "AIの処理に人が確認・承認で関わる",
+  "analogy": "自動運転の車でも、危ない場面では運転手がハンドルを握るような仕組み",
+  "diff": {
+   "responsible_ai": "HITL＝具体的な仕組み／責任あるAI＝それを含む原則全体",
+   "explainable_ai": "HITL＝人が関与して確かめる／XAI＝AIが理由を示せるようにする",
+   "ai_in_pm": "HITL＝人の関与の仕組み／PMにおけるAI＝AI活用全般"
+  }
  },
  {
   "id": "explainable_ai",
@@ -1900,7 +2519,13 @@
   "confusable": [
    "responsible_ai",
    "human_in_the_loop"
-  ]
+  ],
+  "gist": "AIが判断の理由を示せること",
+  "analogy": "「この服が似合う」と言う店員が、色や形などの理由まで説明してくれるようなもの",
+  "diff": {
+   "responsible_ai": "XAI＝説明可能性の技術／責任あるAI＝公平性なども含む原則全体",
+   "human_in_the_loop": "XAI＝AI側が理由を示す／HITL＝人が過程に関わり確認する"
+  }
  },
  {
   "id": "predictive_analytics",
@@ -1926,7 +2551,14 @@
    "forecasting",
    "machine_learning",
    "data_driven_decision"
-  ]
+  ],
+  "gist": "データから将来を予測する分析",
+  "analogy": "過去の売れ行きと天気予報から、明日のお弁当の仕込み量を決めるようなもの",
+  "diff": {
+   "forecasting": "予測分析＝統計やAIで将来を予測／フォーキャスト＝案件の完了時の見積り",
+   "machine_learning": "予測分析＝目的・活動／機械学習＝そのために使う技術の一つ",
+   "data_driven_decision": "予測分析＝判断材料を作る／データに基づく判断＝それで決める姿勢"
+  }
  },
  {
   "id": "rpa",
@@ -1951,7 +2583,13 @@
   "confusable": [
    "digital_transformation",
    "machine_learning"
-  ]
+  ],
+  "gist": "パソコンの定型操作を自動化する",
+  "analogy": "毎朝同じ手順で行う入力作業を、ロボットに覚えさせて代わりにやらせるようなもの",
+  "diff": {
+   "digital_transformation": "RPA＝作業の自動化の道具／DX＝事業全体の変革",
+   "machine_learning": "RPA＝決められた手順を再現／機械学習＝データから学んで判断"
+  }
  },
  {
   "id": "ai_agent",
@@ -1977,7 +2615,14 @@
    "generative_ai",
    "rpa",
    "human_in_the_loop"
-  ]
+  ],
+  "gist": "目標に向け自ら手順を考えて動くAI",
+  "analogy": "「旅行を手配して」と頼むと、調べて比べて予約まで進めてくれる秘書のようなもの",
+  "diff": {
+   "generative_ai": "エージェント＝計画して行動まで行う／生成AI＝指示に応じて出力を作る",
+   "rpa": "エージェント＝自ら手順を組み立てる／RPA＝決められた手順をなぞる",
+   "human_in_the_loop": "エージェント＝自律的に動くAI／HITL＝その過程に人が関わる仕組み"
+  }
  },
  {
   "id": "data_governance",
@@ -2001,7 +2646,14 @@
    "data_privacy",
    "information_security",
    "responsible_ai"
-  ]
+  ],
+  "gist": "データの扱いの方針と責任を決める仕組み",
+  "analogy": "家族共有の写真フォルダを、誰が整理し誰が見られるかを決めておくようなもの",
+  "diff": {
+   "data_privacy": "データ・ガバナンス＝データ全般の管理／個人情報保護＝個人データの扱い",
+   "information_security": "ガバナンス＝方針と責任の決め方／セキュリティ＝脅威から守る対策",
+   "responsible_ai": "データ・ガバナンス＝データの管理／責任あるAI＝AIの開発・利用の原則"
+  }
  },
  {
   "id": "sustainability",
@@ -2027,7 +2679,14 @@
    "esg",
    "triple_bottom_line",
    "sdgs"
-  ]
+  ],
+  "gist": "将来を損なわずに今の必要を満たす",
+  "analogy": "山の木を、育つ分だけ切って森を残し続けるような考え方",
+  "diff": {
+   "esg": "サステナビリティ＝目指す考え方／ESG＝企業の取り組みを評価する観点",
+   "triple_bottom_line": "サステナビリティ＝理念／TBL＝成果を3つの側面で測る見方",
+   "sdgs": "サステナビリティ＝考え方／SDGs＝国連が定めた17の具体的な目標"
+  }
  },
  {
   "id": "esg",
@@ -2051,7 +2710,14 @@
    "triple_bottom_line",
    "sustainability",
    "csr"
-  ]
+  ],
+  "gist": "環境・社会・ガバナンスで企業を見る",
+  "analogy": "就職先を給料だけでなく、環境対策や働きやすさ、経営の健全さでも選ぶようなもの",
+  "diff": {
+   "triple_bottom_line": "ESG＝投資家などが評価する観点／TBL＝成果を利益・人・地球で測る",
+   "sustainability": "ESG＝評価の枠組み／サステナビリティ＝目指す考え方",
+   "csr": "ESG＝外部から評価する観点／CSR＝企業が自ら果たす責任"
+  }
  },
  {
   "id": "triple_bottom_line",
@@ -2076,7 +2742,13 @@
   "confusable": [
    "esg",
    "sustainability"
-  ]
+  ],
+  "gist": "利益・人・地球の3つで成果を測る",
+  "analogy": "通知表を教科の成績だけでなく、生活態度や係活動も合わせて見るようなもの",
+  "diff": {
+   "esg": "TBL＝成果を経済・社会・環境で評価／ESG＝環境・社会・ガバナンスで評価",
+   "sustainability": "TBL＝成果の測り方／サステナビリティ＝目指す考え方"
+  }
  },
  {
   "id": "sdgs",
@@ -2099,7 +2771,13 @@
   "confusable": [
    "sustainability",
    "esg"
-  ]
+  ],
+  "gist": "2030年までの国連の17の目標",
+  "analogy": "世界共通の「2030年までに片付けたい宿題リスト」のようなもの",
+  "diff": {
+   "sustainability": "SDGs＝具体的な17の目標／サステナビリティ＝その元となる考え方",
+   "esg": "SDGs＝国際社会の目標／ESG＝企業を評価する観点"
+  }
  },
  {
   "id": "carbon_footprint",
@@ -2124,7 +2802,13 @@
   "confusable": [
    "ghg_scopes",
    "life_cycle_assessment"
-  ]
+  ],
+  "gist": "一生で出す温室効果ガスのCO2換算量",
+  "analogy": "1杯のコーヒーが、豆の栽培から捨てるまでに出すCO2を全部足した量",
+  "diff": {
+   "ghg_scopes": "フットプリント＝製品などの総排出量／スコープ＝排出を発生源で分ける区分",
+   "life_cycle_assessment": "フットプリント＝温室効果ガスの量／LCA＝環境影響全般を評価する手法"
+  }
  },
  {
   "id": "ghg_scopes",
@@ -2149,7 +2833,13 @@
   "confusable": [
    "carbon_footprint",
    "esg"
-  ]
+  ],
+  "gist": "排出を自社・電力等・その他に分ける",
+  "analogy": "家庭なら、ガスコンロの排出が1、使った電気の分が2、買った物の製造分が3",
+  "diff": {
+   "carbon_footprint": "スコープ＝発生源による区分／フットプリント＝製品などの総排出量",
+   "esg": "スコープ＝排出量の区分／ESG＝環境を含む3つの観点の評価枠組み"
+  }
  },
  {
   "id": "circular_economy",
@@ -2175,7 +2865,13 @@
   "confusable": [
    "sustainability",
    "life_cycle_assessment"
-  ]
+  ],
+  "gist": "資源を捨てずに循環させる経済",
+  "analogy": "服を直して着続け、着なくなれば譲り、最後は布の素材に戻すようなもの",
+  "diff": {
+   "sustainability": "循環経済＝資源の使い方の仕組み／サステナビリティ＝目指す考え方全体",
+   "life_cycle_assessment": "循環経済＝経済の仕組み／LCA＝環境影響を測る評価手法"
+  }
  },
  {
   "id": "csr",
@@ -2199,7 +2895,14 @@
    "esg",
    "sustainability",
    "ethics_code"
-  ]
+  ],
+  "gist": "企業が自ら社会に配慮する責任",
+  "analogy": "町の商店が、儲けだけでなく地域の清掃やお祭りにも協力するようなもの",
+  "diff": {
+   "esg": "CSR＝企業が自主的に果たす責任／ESG＝投資家などが評価する観点",
+   "sustainability": "CSR＝企業の責任と行動／サステナビリティ＝目指す考え方",
+   "ethics_code": "CSR＝企業の社会への責任／倫理規定＝PMI会員個人の行動基準"
+  }
  },
  {
   "id": "greenwashing",
@@ -2222,7 +2925,13 @@
   "confusable": [
    "csr",
    "esg"
-  ]
+  ],
+  "gist": "環境配慮を実態以上に見せること",
+  "analogy": "容器の一部を紙に替えただけで「地球に優しい店」と大きく宣伝するようなもの",
+  "diff": {
+   "csr": "グリーンウォッシング＝見せかけの配慮／CSR＝実際に果たす社会的責任",
+   "esg": "グリーンウォッシング＝評価をゆがめる誇張／ESG＝実際の取り組みを評価する枠組み"
+  }
  },
  {
   "id": "life_cycle_assessment",
@@ -2246,7 +2955,14 @@
    "life_cycle_costing",
    "carbon_footprint",
    "circular_economy"
-  ]
+  ],
+  "gist": "製品の一生の環境影響を数値で評価",
+  "analogy": "紙コップとマグカップ、作って洗って捨てるまででどちらが環境に優しいか比べるもの",
+  "diff": {
+   "life_cycle_costing": "LCA＝環境への影響を評価／LCC＝一生にかかる費用を評価",
+   "carbon_footprint": "LCA＝環境影響全般を評価する手法／フットプリント＝温室効果ガスの量",
+   "circular_economy": "LCA＝評価の手法／循環経済＝資源を循環させる経済の仕組み"
+  }
  },
  {
   "id": "sustainable_procurement",
@@ -2272,6 +2988,12 @@
   "confusable": [
    "source_selection_criteria",
    "csr"
-  ]
+  ],
+  "gist": "環境や人権も考えて買う先を選ぶ",
+  "analogy": "値段だけでなく、産地の環境や作り手の待遇も見てコーヒー豆を選ぶようなもの",
+  "diff": {
+   "source_selection_criteria": "持続可能な調達＝選ぶときの考え方／選定基準＝評価に使う具体的な基準",
+   "csr": "持続可能な調達＝調達での実践／CSR＝企業の社会的責任全般"
+  }
  }
 ]
