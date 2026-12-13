@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright');const fs=require('fs');const path=require('path');
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);};
 (async()=>{const b=await chromium.launch();
-for(const dir of fs.readdirSync(path.join(__dirname,'fixtures'))){
+for(const dir of fs.readdirSync(path.join(__dirname,'fixtures')).filter(d=>fs.statSync(path.join(__dirname,'fixtures',d)).isDirectory())){   // 版ごとのフォルダだけ（aids_sample.json などのファイルは除く）
   const F=path.join(__dirname,'fixtures',dir);const ls=JSON.parse(fs.readFileSync(path.join(F,'localStorage.json'),'utf8'));
   const before=JSON.parse(ls['pmpv1:cards']);const nBefore=Object.keys(before).length;
   const last=Object.keys(ls).filter(k=>k.startsWith('pmpv1:log:')).sort().pop().slice(10);

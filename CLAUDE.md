@@ -9,7 +9,7 @@
 - `source/tools/build.py` — 検証・統合してビルド。`dist/`（claude.ai版）と `dist-web/`（単独版：fsrs.js同梱、manifest、sw.js、アイコン）を作る。`--publish` で `dist-web/` をリポジトリ直下に写す。
 - `source/vendor/ts-fsrs-5.4.2.umd.js` — 復習間隔の計算ライブラリ。
 - `source/tools/release.py` — リリース前チェック。合格したときだけ `--publish` で公開場所へ写す。
-- `source/tests/` — Playwright のテスト。`web.js`（保存・オフライン・書き出し/読み込み）、`overflow.js`（iPhone SE 幅のはみ出し）、`habit.js`（数日間の使い方）、`compat.js`（過去の版の記録の互換）、`design.js`（画面の作り：今日の1行・スタンプ4週・はみ出し・44px・動き）。ポートは環境変数 `PMP_PORT`（既定 8766）。
+- `source/tests/` — Playwright のテスト。`web.js`（保存・オフライン・書き出し/読み込み）、`overflow.js`（iPhone SE 幅のはみ出し）、`habit.js`（数日間の使い方）、`compat.js`（過去の版の記録の互換）、`design.js`（画面の作り：今日の1行・スタンプ4週・はみ出し・44px・動き）、`aids.js`（解説の見せ方：一言・図・たとえ・違い・くわしく。`fixtures/aids_sample.json` の8語分を読み込み後に足して確かめる）。ポートは環境変数 `PMP_PORT`（既定 8766）。
 - `source/tests/fixtures/v日付/` — その日に公開していた版で作った学習記録（localStorage と書き出しファイル）。保存形式に関わる変更を出したら、その版で新しく作って足す。
 
 ## 手順
