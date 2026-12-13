@@ -2099,8 +2099,7 @@
   "en": "Life Cycle Costing",
   "abbr": "LCC",
   "aliases": [
-   "ライフサイクル・コスト",
-   "総所有コスト"
+   "ライフサイクル・コスト"
   ],
   "domain": "process",
   "area": "コスト",
@@ -2115,14 +2114,16 @@
   "situation": "A社の設備は導入費が安いが電力と保守の費用が高く、B社は導入費が高いが維持費が安い。10年間の運用と最終的な廃棄費用まで合算して比べ、B社を選んだ。",
   "confusable": [
    "value_engineering",
-   "cost_of_quality"
+   "cost_of_quality",
+   "tco"
   ],
   "tier": 2,
   "gist": "買ってから捨てるまでの総額で判断",
   "analogy": "本体が安いプリンターより、インク代込みの総額が安い機種を選ぶ",
   "diff": {
    "value_engineering": "LCCは生涯の総額で比べる、VEは機能を保ち費用を下げる",
-   "cost_of_quality": "LCCは生涯の総コスト、品質コストは品質に関わる費用"
+   "cost_of_quality": "LCCは生涯の総コスト、品質コストは品質に関わる費用",
+   "tco": "LCCは総額で案を比べる判断、TCOは総額そのもの"
   }
  },
  {
