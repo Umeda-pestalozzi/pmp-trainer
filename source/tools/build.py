@@ -37,6 +37,30 @@ for t in out:
 for t in out:   # 混同は相互に
     for c in list(t['confusable']):
         if t['id'] not in by[c]['confusable']: by[c]['confusable'].append(t['id'])
+# 理解を助ける解説（一言・たとえ・違い・手順・式の記号）。STRICT_AIDS=1 で全語そろっていることを必須にする
+import os
+STRICT = os.environ.get('STRICT_AIDS') == '1'
+missing_aids = 0
+for t in out:
+    g, an, df, st, pa = t.get('gist'), t.get('analogy'), t.get('diff'), t.get('steps'), t.get('parts')
+    if g is None or an is None: missing_aids += 1
+    if g is not None and not (isinstance(g, str) and 4 <= len(g) <= 24): errs.append(f"{t['id']}: gist は4〜24字（{len(g) if isinstance(g,str) else g}）")
+    if an is not None and not (isinstance(an, str) and 8 <= len(an) <= 50): errs.append(f"{t['id']}: analogy は8〜50字（{len(an) if isinstance(an,str) else an}）")
+    if df is not None:
+        if not isinstance(df, dict): errs.append(f"{t['id']}: diff は {{用語ID: 文}} の形")
+        else:
+            for k, v in df.items():
+                if k not in t['confusable']: errs.append(f"{t['id']}: diff の相手 {k} が confusable にない")
+                if not (isinstance(v, str) and 6 <= len(v) <= 40): errs.append(f"{t['id']}: diff[{k}] は6〜40字")
+    if st is not None and not (isinstance(st, list) and 3 <= len(st) <= 7 and all(isinstance(x, str) and 1 <= len(x) <= 16 for x in st)): errs.append(f"{t['id']}: steps は3〜7個、各16字以内")
+    if pa is not None and not (isinstance(pa, list) and 1 <= len(pa) <= 6 and all(isinstance(x, dict) and set(x) == {'sym','label'} and 1 <= len(x['label']) <= 16 for x in pa)): errs.append(f"{t['id']}: parts は [{{sym,label}}] 1〜6個、label 16字以内")
+    if STRICT:
+        if g is None or an is None: errs.append(f"{t['id']}: gist/analogy がない")
+        own = [c for c in t['confusable']]
+        if own and not (isinstance(df, dict) and df): errs.append(f"{t['id']}: diff がない")
+        if t['type'] == '順序型' and not st: errs.append(f"{t['id']}: 順序型なのに steps がない")
+        if t['type'] == '数式型' and t['formula'] and not pa: errs.append(f"{t['id']}: 数式型なのに parts がない")
+if missing_aids: warns.append(f"解説（一言・たとえ）がまだない語: {missing_aids}")
 print('\n'.join('WARN ' + w for w in warns))
 if errs: print('\n'.join('ERR ' + e for e in errs)); sys.exit(1)
 (root/'dist').mkdir(exist_ok=True)
