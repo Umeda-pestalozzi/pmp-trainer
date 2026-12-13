@@ -21,7 +21,14 @@
    "risk_report",
    "quality_management_plan"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "リスク対応の進め方を決めた文書",
+  "analogy": "防災マニュアルのようなもの。誰がいつ点検し、何を基準に判断するかを先に決めておく",
+  "diff": {
+   "risk_register": "計画書は進め方のルール、登録簿は個々のリスクの一覧",
+   "risk_report": "計画書は事前に決めるルール、報告書は現状の全体像の要約",
+   "quality_management_plan": "対象がリスクか品質かの違い。どちらも進め方の文書"
+  }
  },
  {
   "id": "risk_breakdown_structure",
@@ -47,7 +54,14 @@
    "prompt_list",
    "risk_management_plan"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "リスクの発生源を分類した階層図",
+  "analogy": "家の点検を「屋根・水回り・電気」と場所別に分け、見落としを防ぐ表のようなもの",
+  "diff": {
+   "wbs": "RBSはリスクの発生源を分解、WBSは作業を分解",
+   "prompt_list": "RBSは階層のある分類図、プロンプト・リストは観点の一覧",
+   "risk_management_plan": "RBSは分類の図、計画書はそれも含む進め方の文書"
+  }
  },
  {
   "id": "risk_owner",
@@ -73,7 +87,14 @@
    "risk_trigger",
    "sponsor"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "個々のリスクを見張り対応する担当者",
+  "analogy": "町内会で「消火器の点検はこの人」と決めておく係のようなもの",
+  "diff": {
+   "risk_register": "オーナーは担当する人、登録簿はその名前も記す一覧",
+   "risk_trigger": "オーナーは見張る人、トリガーは見張る対象の兆候",
+   "sponsor": "オーナーは個別リスクの担当、スポンサーは全体の支援者"
+  }
  },
  {
   "id": "risk_trigger",
@@ -100,7 +121,14 @@
    "risk_owner",
    "risk_threshold"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "対応策を発動する合図となる兆候",
+  "analogy": "「雨雲が出たら洗濯物を取り込む」と決めたときの、雨雲にあたるもの",
+  "diff": {
+   "contingency_plan": "トリガーは合図、コンティンジェンシー計画は合図で動く策",
+   "risk_owner": "トリガーは兆候そのもの、オーナーはそれを見張る人",
+   "risk_threshold": "トリガーは発生の兆し、閾値は許容できる変動の境目"
+  }
  },
  {
   "id": "probability_impact_matrix",
@@ -127,7 +155,14 @@
    "emv",
    "risk_urgency"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "確率と影響度で優先度を決める表",
+  "analogy": "降水確率と予想雨量を組み合わせて、傘を持つかどうかを決める早見表のようなもの",
+  "diff": {
+   "qualitative_risk": "マトリックスは道具、定性的リスク分析はそれを使う作業",
+   "emv": "マトリックスは高中低の区分、EMVは確率×金額の数値",
+   "risk_urgency": "マトリックスは確率と影響度、緊急度は対応の締め切り"
+  }
  },
  {
   "id": "risk_urgency",
@@ -151,7 +186,14 @@
    "qualitative_risk",
    "risk_threshold"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "いつまでに手を打つべきかの切迫度",
+  "analogy": "同じ重さの宿題なら、提出期限の近いほうから片付けるときの「期限の近さ」",
+  "diff": {
+   "probability_impact_matrix": "緊急度は時間の軸、マトリックスは確率と影響度の軸",
+   "qualitative_risk": "緊急度は評価の観点の一つ、定性分析は評価する作業全体",
+   "risk_threshold": "緊急度は対応の期限、閾値は許容できる変動の境目"
+  }
  },
  {
   "id": "risk_report",
@@ -175,7 +217,14 @@
    "overall_project_risk",
    "status_report"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "リスク状況の全体像を伝える報告",
+  "analogy": "週間天気のまとめのように、細かい予報より全体の傾向と注意点を伝えるもの",
+  "diff": {
+   "risk_register": "報告書は全体の要約と傾向、登録簿は個別リスクの明細",
+   "overall_project_risk": "報告書は伝える文書、全体リスクはそこで伝える中身",
+   "status_report": "リスク報告書はリスクに特化、状況報告書は進捗全般"
+  }
  },
  {
   "id": "risk_audit",
@@ -199,7 +248,14 @@
    "quality_audit",
    "procurement_audit"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "リスク管理の仕組みが効いているかの評価",
+  "analogy": "防災訓練のあとで、訓練の手順そのものが役に立ったかを点検するようなもの",
+  "diff": {
+   "risk_reassessment": "監査は仕組みの有効性、再査定は個々のリスクの見直し",
+   "quality_audit": "対象がリスク管理か品質のプロセスかの違い",
+   "procurement_audit": "リスク監査はリスク管理、調達監査は調達プロセスが対象"
+  }
  },
  {
   "id": "risk_reassessment",
@@ -225,7 +281,14 @@
    "risk_register",
    "qualitative_risk"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "個々のリスクの定期的な見直し",
+  "analogy": "季節ごとに防災用品を点検し、足りない物を足して要らない物を片付けるようなもの",
+  "diff": {
+   "risk_audit": "再査定は個々のリスクの見直し、監査は仕組みの評価",
+   "risk_register": "再査定は見直す作業、登録簿はその結果を書く台帳",
+   "qualitative_risk": "再査定は定期的な見直し全般、定性分析は優先度付け"
+  }
  },
  {
   "id": "overall_project_risk",
@@ -249,7 +312,14 @@
    "risk_report",
    "risk"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "不確実性がプロジェクト全体に及ぼす影響",
+  "analogy": "旅行全体が予定どおりにいくかの見通し。個々のトラブルの単純な足し算ではない",
+  "diff": {
+   "quantitative_risk": "全体リスクは測る対象、定量的分析はそれを数値で測る手段",
+   "risk_report": "全体リスクは中身、報告書はそれを伝える文書",
+   "risk": "リスクは個々の不確実な事象、全体リスクはその総合的な影響"
+  }
  },
  {
   "id": "known_unknown",
@@ -275,7 +345,14 @@
    "contingency_reserve",
    "emergent_risk"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "特定済みだが起きるか不確かなリスク",
+  "analogy": "台風が来るかもしれないと分かっていて、雨具や食料を用意しておく状態",
+  "diff": {
+   "unknown_unknown": "既知の未知は特定済み、未知の未知は想定外",
+   "contingency_reserve": "既知の未知はリスク、コンティンジェンシー予備はその備え",
+   "emergent_risk": "既知の未知は事前に特定済み、創発的リスクは後から現れる"
+  }
  },
  {
   "id": "unknown_unknown",
@@ -301,7 +378,14 @@
    "management_reserve",
    "emergent_risk"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "事前には特定できない想定外のリスク",
+  "analogy": "旅行で何が起きるか分からないので、財布に使い道を決めない予備のお金を入れておく感覚",
+  "diff": {
+   "known_unknown": "未知の未知は想定外、既知の未知は特定済み",
+   "management_reserve": "未知の未知はリスク、マネジメント予備はその備え",
+   "emergent_risk": "未知の未知は予備で備える、創発的リスクは回復力でも備える"
+  }
  },
  {
   "id": "emergent_risk",
@@ -327,7 +411,14 @@
    "known_unknown",
    "overall_project_risk"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "起きてから初めて分かるリスク",
+  "analogy": "住み始めて初めて気づく家の不具合に、修繕の蓄えと柔軟さで備えるようなもの",
+  "diff": {
+   "unknown_unknown": "創発的リスクは回復力でも備える、未知の未知は主に予備で",
+   "known_unknown": "創発的リスクは事前に特定不能、既知の未知は特定済み",
+   "overall_project_risk": "創発的リスクはリスクの種類、全体リスクは総合的な影響"
+  }
  },
  {
   "id": "risk_escalate",
@@ -351,7 +442,14 @@
    "risk_transfer",
    "escalation"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "権限外のリスクを上位の責任者に渡す",
+  "analogy": "学級では手に負えない問題を学年主任に引き継ぎ、以後は主任が対応するようなもの",
+  "diff": {
+   "risk_accept": "エスカレーションは上に渡す、受容は自分たちで受け止める",
+   "risk_transfer": "エスカレーションは組織の上位へ、転嫁は外部の第三者へ",
+   "escalation": "こちらは管理ごと引き渡す戦略、一般の語は判断を仰ぐこと"
+  }
  },
  {
   "id": "contingency_plan",
@@ -378,7 +476,14 @@
    "risk_trigger",
    "workaround"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "兆候が出たら実行する事前の策",
+  "analogy": "「雨なら体育館で運動会」と前もって決めておく雨天プランのようなもの",
+  "diff": {
+   "fallback_plan": "コンティンジェンシーは最初の策、フォールバックはその次の策",
+   "risk_trigger": "計画は実行する策、トリガーは発動の合図",
+   "workaround": "計画は事前に用意、ワークアラウンドはその場の対処"
+  }
  },
  {
   "id": "fallback_plan",
@@ -404,7 +509,14 @@
    "workaround",
    "secondary_risk"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "最初の対応策が効かないときの次の策",
+  "analogy": "雨天時の体育館も使えなかった場合に備えて決めておく、延期の段取りのようなもの",
+  "diff": {
+   "contingency_plan": "フォールバックは次の手、コンティンジェンシーは最初の手",
+   "workaround": "フォールバックは事前に計画、ワークアラウンドは場当たり",
+   "secondary_risk": "フォールバックは代替の策、二次リスクは策から生じる新リスク"
+  }
  },
  {
   "id": "decision_tree",
@@ -430,7 +542,32 @@
    "sensitivity_analysis",
    "monte_carlo"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "枝分かれ図で期待値を比べて選ぶ",
+  "analogy": "屋外と屋内のどちらで催すかを、天気の確率と売上見込みを枝に書いて比べるようなもの",
+  "diff": {
+   "emv": "ツリーは選択肢を比べる図、EMVは各枝で計算する値",
+   "sensitivity_analysis": "ツリーは選択肢の比較、感度分析は影響の大きい要因探し",
+   "monte_carlo": "ツリーは期待値の比較、モンテカルロは結果の分布を模擬"
+  },
+  "parts": [
+   {
+    "sym": "Σ",
+    "label": "すべての分岐の合計"
+   },
+   {
+    "sym": "確率",
+    "label": "その結果が起きる確率"
+   },
+   {
+    "sym": "金額",
+    "label": "その結果の損益の額"
+   },
+   {
+    "sym": "初期投資",
+    "label": "その選択肢にかかる費用"
+   }
+  ]
  },
  {
   "id": "sensitivity_analysis",
@@ -457,7 +594,14 @@
    "decision_tree",
    "quantitative_risk"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "結果を最も左右する要因を探す",
+  "analogy": "家計で食費・家賃・光熱費のどれが変わると一番響くかを比べるようなもの",
+  "diff": {
+   "monte_carlo": "感度分析は要因の順位付け、モンテカルロは結果の確率分布",
+   "decision_tree": "感度分析は要因の影響度、ツリーは選択肢の期待値比較",
+   "quantitative_risk": "感度分析は手法の一つ、定量的分析はそれを使う作業"
+  }
  },
  {
   "id": "swot",
@@ -481,7 +625,14 @@
    "prompt_list",
    "root_cause_analysis"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "強み・弱み・機会・脅威の4視点",
+  "analogy": "転職先を選ぶとき、自分の得意・不得意と、外の好機・不安材料を4つの枠に書き出すこと",
+  "diff": {
+   "pestle": "SWOTは内部と外部の4象限、PESTLEは外部環境の6区分",
+   "prompt_list": "SWOTは4象限で分析、プロンプト・リストは観点の一覧",
+   "root_cause_analysis": "SWOTは状況の洗い出し、根本原因分析は問題の原因究明"
+  }
  },
  {
   "id": "root_cause_analysis",
@@ -505,7 +656,14 @@
    "pareto",
    "corrective_action"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "問題の根っこにある原因を突き止める",
+  "analogy": "雨漏りのたびにバケツを置くのでなく、屋根のどこが割れているかを探すこと",
+  "diff": {
+   "fishbone": "根本原因分析は目的、特性要因図はそのための道具",
+   "pareto": "原因を突き止めるのが目的、パレート図は原因の頻度比べ",
+   "corrective_action": "分析は原因を見つける、是正処置はそれを正す行動"
+  }
  },
  {
   "id": "delphi",
@@ -529,7 +687,14 @@
    "nominal_group",
    "expert_judgment"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "匿名の専門家意見を繰り返し集約",
+  "analogy": "声の大きい人に流されないよう、無記名アンケートを何度か回して意見をまとめること",
+  "diff": {
+   "brainstorming": "デルファイは匿名で書面、ブレストは対面で自由に発言",
+   "nominal_group": "デルファイは匿名で複数回、ノミナルは対面で出し合い投票",
+   "expert_judgment": "デルファイは合意を作る手順、専門家の判断は知見そのもの"
+  }
  },
  {
   "id": "risk_tolerance",
@@ -553,7 +718,14 @@
    "risk_threshold",
    "risk_accept"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "受け入れられるばらつきの幅",
+  "analogy": "旅費は予算の上下1割までなら許せる、という「許せる幅」",
+  "diff": {
+   "risk_appetite": "許容度は受け入れる幅、選好はリスクを取る姿勢",
+   "risk_threshold": "許容度は幅、閾値は対応が必要になる具体的な境目",
+   "risk_accept": "許容度は判断の基準、受容はリスクを受け止める対応戦略"
+  }
  },
  {
   "id": "prompt_list",
@@ -577,7 +749,14 @@
    "pestle",
    "swot"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "リスクを考える観点の一覧",
+  "analogy": "旅行の準備で「天気・交通・お金・健康」と観点だけを書いたメモ",
+  "diff": {
+   "risk_breakdown_structure": "プロンプト・リストは観点の一覧、RBSは階層の分類図",
+   "pestle": "PESTLEはプロンプト・リストに使う枠組みの一例",
+   "swot": "プロンプト・リストは観点を示す、SWOTは4象限で分析"
+  }
  },
  {
   "id": "qualitative_risk",
@@ -603,7 +782,14 @@
    "probability_impact_matrix",
    "risk_reassessment"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "個別リスクの手早い優先順位付け",
+  "analogy": "家の気になる箇所を「急ぎ・そのうち・様子見」に手早く仕分けるようなもの",
+  "diff": {
+   "quantitative_risk": "定性は個別の優先順位付け、定量は全体影響の数値化",
+   "probability_impact_matrix": "定性分析は作業、マトリックスはそこで使う道具",
+   "risk_reassessment": "定性分析は優先度付け、再査定は定期的な見直し全般"
+  }
  },
  {
   "id": "quantitative_risk",
@@ -629,7 +815,14 @@
    "monte_carlo",
    "overall_project_risk"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "全体への影響を数値で分析",
+  "analogy": "引っ越し全体が予算内に収まる確率を、データを集めて計算するようなもの",
+  "diff": {
+   "qualitative_risk": "定量は全体を数値化、定性は個別を優先順位付け",
+   "monte_carlo": "定量分析は作業、モンテカルロはその代表的な手法",
+   "overall_project_risk": "定量分析は測る手段、全体リスクは測る対象"
+  }
  },
  {
   "id": "watch_list",
@@ -655,7 +848,14 @@
    "qualitative_risk",
    "risk_accept"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "監視だけ続ける低優先度リスク",
+  "analogy": "今は問題ない壁の小さなひびを、メモしておいて時々見に行くようなもの",
+  "diff": {
+   "risk_register": "ウォッチ・リストは登録簿の中の低優先度分、登録簿は全体",
+   "qualitative_risk": "ウォッチ・リストは結果の一覧、定性分析はそれを決める作業",
+   "risk_accept": "ウォッチ・リストは監視の対象、受容は対応戦略の一つ"
+  }
  },
  {
   "id": "risk_data_quality_assessment",
@@ -678,7 +878,13 @@
    "qualitative_risk",
    "risk_reassessment"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "リスク情報が信頼できるかの確認",
+  "analogy": "天気予報を当てにして計画する前に、その情報源が確かかを確かめるようなもの",
+  "diff": {
+   "qualitative_risk": "データ品質評価は材料の確認、定性分析は優先度付け",
+   "risk_reassessment": "データ品質評価は情報の質、再査定はリスク自体の見直し"
+  }
  },
  {
   "id": "quality_management_plan",
@@ -702,7 +908,14 @@
    "risk_management_plan",
    "manage_quality"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "品質の目標と進め方を決めた文書",
+  "analogy": "料理店で「味見は誰がいつ、何を基準に行うか」を決めておく取り決め",
+  "diff": {
+   "quality_metrics": "計画書は進め方全般、品質尺度は具体的な測り方",
+   "risk_management_plan": "対象が品質かリスクかの違い。どちらも進め方の文書",
+   "manage_quality": "計画書は決めた文書、品質のマネジメントは実行する活動"
+  }
  },
  {
   "id": "quality_metrics",
@@ -728,7 +941,14 @@
    "acceptance_criteria",
    "control_quality"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "何をどう測り合否を決めるかの定義",
+  "analogy": "「中心温度75度以上で1分加熱」のように、合格の測り方と基準を決めたもの",
+  "diff": {
+   "quality_management_plan": "尺度は具体的な測り方、計画書は品質の進め方全般",
+   "acceptance_criteria": "尺度は品質の測り方、受け入れ基準は受け入れる条件",
+   "control_quality": "尺度は物差し、品質のコントロールはそれで測る活動"
+  }
  },
  {
   "id": "quality",
@@ -752,7 +972,14 @@
    "accuracy",
    "validation"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "要求を満たしている度合い",
+  "analogy": "安いビジネスホテルでも、清潔で約束どおりのサービスなら品質は高い",
+  "diff": {
+   "grade": "品質は要求を満たす度合い、グレードは機能や等級の違い",
+   "accuracy": "品質は要求への適合度、正確さは真の値への近さ",
+   "validation": "品質は度合い、妥当性確認はニーズを満たすか確かめる行為"
+  }
  },
  {
   "id": "precision",
@@ -776,7 +1003,14 @@
    "control_limits",
    "quality"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "測った値どうしのまとまり具合",
+  "analogy": "ダーツの矢が一か所に固まって刺さる様子。的の中心から外れていてもよい",
+  "diff": {
+   "accuracy": "精度は値のまとまり、正確さは真の値への近さ",
+   "control_limits": "精度はばらつきの小ささ、管理限界は自然なばらつきの上下線",
+   "quality": "精度は測定値の性質、品質は要求を満たす度合い"
+  }
  },
  {
   "id": "accuracy",
@@ -802,7 +1036,14 @@
    "quality",
    "grade"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "真の値や目標への近さ",
+  "analogy": "ダーツの矢が的の中心の近くに刺さっている様子",
+  "diff": {
+   "precision": "正確さは真の値への近さ、精度は値どうしのまとまり",
+   "quality": "正確さは測定の近さ、品質は要求を満たす度合い",
+   "grade": "正確さは真の値への近さ、グレードは機能や等級の区分"
+  }
  },
  {
   "id": "verification",
@@ -828,7 +1069,14 @@
    "control_quality",
    "validate_scope"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "仕様どおりかを内部で確認",
+  "analogy": "レシピどおりの分量と手順で作れたかを、作った側が確かめること",
+  "diff": {
+   "validation": "検証は仕様に合うか、妥当性確認はニーズに合うか",
+   "control_quality": "検証は確認の考え方、品質のコントロールはそれを行う工程",
+   "validate_scope": "検証は内部の確認、スコープの妥当性確認は顧客の受入れ"
+  }
  },
  {
   "id": "validation",
@@ -854,7 +1102,14 @@
    "validate_scope",
    "acceptance_criteria"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "本当のニーズを満たすかの確認",
+  "analogy": "料理を食べる人に出して、求めていた味になっているかを確かめること",
+  "diff": {
+   "verification": "妥当性確認はニーズに合うか、検証は仕様に合うか",
+   "validate_scope": "妥当性確認は考え方、スコープの妥当性確認は正式受入れの工程",
+   "acceptance_criteria": "妥当性確認は確かめる行為、受け入れ基準は判断の物差し"
+  }
  },
  {
   "id": "conformance_cost",
@@ -880,7 +1135,14 @@
    "cost_of_quality",
    "prevention_over_inspection"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "不良を防ぐために前もって使う費用",
+  "analogy": "車の定期点検や運転講習にかける費用。事故を防ぐための出費",
+  "diff": {
+   "nonconformance_cost": "適合は予防と評価の費用、不適合は失敗した後の費用",
+   "cost_of_quality": "適合コストは品質コストの一部。残りが不適合コスト",
+   "prevention_over_inspection": "適合コストは費用の区分、検査より予防は考え方"
+  }
  },
  {
   "id": "nonconformance_cost",
@@ -907,7 +1169,14 @@
    "cost_of_quality",
    "defect_repair"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "不良が出た後にかかる費用",
+  "analogy": "事故を起こした後の修理代や賠償金。外で起きるほど高くつく",
+  "diff": {
+   "conformance_cost": "不適合は失敗した後の費用、適合は予防と評価の費用",
+   "cost_of_quality": "不適合コストは品質コストの一部。残りが適合コスト",
+   "defect_repair": "不適合コストは費用の区分、欠陥修正は直す行為"
+  }
  },
  {
   "id": "prevention_over_inspection",
@@ -931,7 +1200,14 @@
    "conformance_cost",
    "quality_built_in"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "品質は検査でなく予防で作る",
+  "analogy": "虫歯を治療するより、毎日の歯磨きで防ぐほうが安くて楽という考え方",
+  "diff": {
+   "inspection": "予防は欠陥を作らない、検査はできた欠陥を見つける",
+   "conformance_cost": "予防は考え方、適合コストはそこにかける費用",
+   "quality_built_in": "ほぼ同じ考え。作り込みは手順に組み込む実践を強調"
+  }
  },
  {
   "id": "kaizen",
@@ -958,7 +1234,14 @@
    "tqm",
    "retrospective"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "小さな改善の絶え間ない積み重ね",
+  "analogy": "台所の物の置き場所を、毎日少しずつ使いやすく変えていくようなもの",
+  "diff": {
+   "pdca": "カイゼンは改善を続ける考え方、PDCAはそれを回す手順",
+   "tqm": "カイゼンは小さな改善の積み重ね、TQMは全員参加の品質経営",
+   "retrospective": "カイゼンは考え方、レトロスペクティブはそれを行う場"
+  }
  },
  {
   "id": "pdca",
@@ -985,7 +1268,21 @@
    "tqm",
    "six_sigma"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "計画・実行・評価・改善の繰り返し",
+  "analogy": "料理を作って味見し、次は塩を減らそうと決めてまた作る、という繰り返し",
+  "diff": {
+   "kaizen": "PDCAは改善を回す手順、カイゼンは改善を続ける考え方",
+   "tqm": "PDCAは改善の手順、TQMは組織全体の品質経営",
+   "six_sigma": "PDCAは4段階の汎用手順、シックス・シグマは統計重視のDMAIC"
+  },
+  "steps": [
+   "計画（Plan）",
+   "実行（Do）",
+   "評価（Check）",
+   "改善（Act）",
+   "次の計画へつなげる"
+  ]
  },
  {
   "id": "tqm",
@@ -1012,7 +1309,14 @@
    "kaizen",
    "pdca"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "全員参加・顧客重視の品質経営",
+  "analogy": "料理長だけでなく、仕入れから接客まで店の全員でおいしさを守るようなもの",
+  "diff": {
+   "six_sigma": "TQMは全員参加の経営思想、シックス・シグマは統計的手法",
+   "kaizen": "TQMは経営全体の考え方、カイゼンは小さな改善の継続",
+   "pdca": "TQMは経営の考え方、PDCAは改善を回す手順"
+  }
  },
  {
   "id": "six_sigma",
@@ -1036,7 +1340,14 @@
    "pdca",
    "control_chart"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "統計でばらつきを減らし欠陥を極小に",
+  "analogy": "パンの焼きむらをデータで分析し、ほとんど失敗しない工程に仕上げるようなもの",
+  "diff": {
+   "tqm": "シックス・シグマは統計的手法、TQMは全員参加の経営思想",
+   "pdca": "シックス・シグマはDMAICの5段階、PDCAは4段階の繰り返し",
+   "control_chart": "シックス・シグマは改善手法、管理図はそこで使う道具"
+  }
  },
  {
   "id": "control_chart",
@@ -1062,7 +1373,14 @@
    "rule_of_seven",
    "histogram"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "工程が安定しているかを見る時系列図",
+  "analogy": "毎朝の体温をグラフにして、いつもの範囲から外れた日を見つけるようなもの",
+  "diff": {
+   "control_limits": "管理図は図全体、管理限界はその上下の線",
+   "rule_of_seven": "管理図は図、7の法則はそれを読むための判断ルール",
+   "histogram": "管理図は時間の推移、ヒストグラムは分布の形"
+  }
  },
  {
   "id": "control_limits",
@@ -1089,7 +1407,14 @@
    "control_chart",
    "rule_of_seven"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "工程の自然なばらつきの上限と下限",
+  "analogy": "毎朝の体温の「いつもの範囲」。自分の過去の記録から決まる",
+  "diff": {
+   "specification_limits": "管理限界は工程データが決める、仕様限界は顧客が決める",
+   "control_chart": "管理限界は線、管理図はそれを含む図",
+   "rule_of_seven": "管理限界は外れの境界、7の法則は限界内での異常の目安"
+  }
  },
  {
   "id": "specification_limits",
@@ -1117,7 +1442,14 @@
    "quality_metrics",
    "acceptance_criteria"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "顧客が決めた合格範囲",
+  "analogy": "「着丈70cm、誤差は前後1cmまで」と注文主が決めた許容範囲",
+  "diff": {
+   "control_limits": "仕様限界は顧客が決める、管理限界は工程データが決める",
+   "quality_metrics": "仕様限界は合格の上下限、品質尺度は測り方全体の定義",
+   "acceptance_criteria": "仕様限界は特性値の範囲、受け入れ基準は受入れ条件全般"
+  }
  },
  {
   "id": "rule_of_seven",
@@ -1143,7 +1475,14 @@
    "control_limits",
    "trend_analysis"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "片側に7点続けば要調査",
+  "analogy": "体温が平熱の範囲内でも、7日続けて高めなら念のため原因を調べるようなもの",
+  "diff": {
+   "control_chart": "7の法則は判断ルール、管理図はそれを当てはめる図",
+   "control_limits": "7の法則は限界内の異常、管理限界は外れの境界",
+   "trend_analysis": "7の法則は管理図上の目安、傾向分析は推移から先を予測"
+  }
  },
  {
   "id": "pareto",
@@ -1169,7 +1508,14 @@
    "fishbone",
    "check_sheet"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "多い原因から並べて重点を絞る図",
+  "analogy": "家計の出費を多い順に並べ、上位の2〜3項目から節約に取りかかるようなもの",
+  "diff": {
+   "histogram": "パレート図は原因別に降順と累積線、ヒストグラムは分布",
+   "fishbone": "パレート図は頻度の比較、特性要因図は原因候補の洗い出し",
+   "check_sheet": "パレート図は分析の図、チェックシートはデータを集める用紙"
+  }
  },
  {
   "id": "fishbone",
@@ -1196,7 +1542,14 @@
    "pareto",
    "scatter_diagram"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "原因の候補を区分ごとに枝分けする図",
+  "analogy": "料理の失敗の理由を「材料・手順・道具・作り手」に分けて書き出すようなもの",
+  "diff": {
+   "root_cause_analysis": "特性要因図は道具、根本原因分析はそれを使う目的",
+   "pareto": "特性要因図は原因候補の整理、パレート図は頻度の比較",
+   "scatter_diagram": "特性要因図は原因の洗い出し、散布図は2変数の相関確認"
+  }
  },
  {
   "id": "histogram",
@@ -1222,7 +1575,14 @@
    "control_chart",
    "check_sheet"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "データの分布を示す棒グラフ",
+  "analogy": "テストの点数を10点刻みで人数を数え、山の形を見るようなもの",
+  "diff": {
+   "pareto": "ヒストグラムは分布の形、パレート図は原因別の降順",
+   "control_chart": "ヒストグラムは分布、管理図は時間の推移",
+   "check_sheet": "ヒストグラムは分析の図、チェックシートは記録用紙"
+  }
  },
  {
   "id": "scatter_diagram",
@@ -1248,7 +1608,14 @@
    "histogram",
    "regression_analysis"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "2つの変数の関係を点で見る図",
+  "analogy": "気温とアイスの売上を点で打ち、一緒に増えるかどうかを見るようなもの",
+  "diff": {
+   "fishbone": "散布図は2変数の相関、特性要因図は原因候補の整理",
+   "histogram": "散布図は2変数の関係、ヒストグラムは1変数の分布",
+   "regression_analysis": "散布図は関係を目で見る、回帰分析は関係を式で表す"
+  }
  },
  {
   "id": "check_sheet",
@@ -1275,7 +1642,14 @@
    "histogram",
    "statistical_sampling"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "現場でデータを集める記録用紙",
+  "analogy": "来店客の年代を「正」の字で数えていく集計用紙",
+  "diff": {
+   "pareto": "チェックシートは集める用紙、パレート図はその分析",
+   "histogram": "チェックシートは記録用、ヒストグラムは分布を見る図",
+   "statistical_sampling": "チェックシートは記録の道具、サンプリングは抜き取り方"
+  }
  },
  {
   "id": "flowchart",
@@ -1302,7 +1676,14 @@
    "process_analysis",
    "value_stream_mapping"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "工程の流れと分岐を示す図",
+  "analogy": "「朝起きて、雨ならバス、晴れなら自転車」のような行動の流れを描いた図",
+  "diff": {
+   "fishbone": "フローチャートは手順の流れ、特性要因図は原因の整理",
+   "process_analysis": "フローチャートは図、プロセス分析は工程を調べる作業",
+   "value_stream_mapping": "フローチャートは手順と分岐、VSMは価値と待ちの流れ"
+  }
  },
  {
   "id": "statistical_sampling",
@@ -1328,7 +1709,14 @@
    "variable_sampling",
    "inspection"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "一部を調べて全体を推定",
+  "analogy": "鍋のスープを一口味見して、全体の味を判断するようなもの",
+  "diff": {
+   "attribute_sampling": "統計的サンプリングは総称、属性は合否で判定する方式",
+   "variable_sampling": "統計的サンプリングは総称、変数は数値で測る方式",
+   "inspection": "サンプリングは一部を選ぶ方法、検査は調べる行為"
+  }
  },
  {
   "id": "attribute_sampling",
@@ -1354,7 +1742,14 @@
    "statistical_sampling",
    "inspection"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "合格か不合格かで判定する抜取検査",
+  "analogy": "卵を何個か取り出し、ひびがあるかないかだけを見るようなもの",
+  "diff": {
+   "variable_sampling": "属性は合否の二択、変数は連続した数値で測る",
+   "statistical_sampling": "属性はサンプリングの一方式、統計的サンプリングは総称",
+   "inspection": "属性は抜取検査の方式、検査は調べる行為全般"
+  }
  },
  {
   "id": "variable_sampling",
@@ -1380,7 +1775,14 @@
    "statistical_sampling",
    "control_chart"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "数値を測って評価する抜取検査",
+  "analogy": "卵を何個か取り出し、1個ずつ重さを量って評価するようなもの",
+  "diff": {
+   "attribute_sampling": "変数は数値で測る、属性は合否の二択",
+   "statistical_sampling": "変数はサンプリングの一方式、統計的サンプリングは総称",
+   "control_chart": "変数サンプリングは測り方、管理図は値を時系列で見る図"
+  }
  },
  {
   "id": "benchmarking",
@@ -1404,7 +1806,14 @@
    "quality_metrics",
    "lessons_learned_register"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "優れた他の事例と比べて学ぶ",
+  "analogy": "繁盛している店の接客を見て、自分の店の改善点を見つけるようなもの",
+  "diff": {
+   "design_of_experiments": "ベンチマーキングは他と比べる、実験計画法は要因を試す",
+   "quality_metrics": "ベンチマーキングは比較の手法、品質尺度は測る基準",
+   "lessons_learned_register": "ベンチマーキングは他者から学ぶ、教訓登録簿は自らの記録"
+  }
  },
  {
   "id": "design_of_experiments",
@@ -1428,7 +1837,14 @@
    "statistical_sampling",
    "sensitivity_analysis"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "要因の組合せを効率よく試す手法",
+  "analogy": "ケーキの砂糖・温度・時間を組み合わせ、少ない試作で最適な配合を探すようなもの",
+  "diff": {
+   "benchmarking": "実験計画法は要因を試す、ベンチマーキングは他と比べる",
+   "statistical_sampling": "実験計画法は試験の設計、サンプリングは抜き取り方",
+   "sensitivity_analysis": "実験計画法は試して最適化、感度分析は影響の大きい要因探し"
+  }
  },
  {
   "id": "quality_audit",
@@ -1452,7 +1868,14 @@
    "risk_audit",
    "manage_quality"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "品質の決まりが守られているかの独立評価",
+  "analogy": "給食センターに外部の担当者が来て、衛生の手順が守られているかを点検するようなもの",
+  "diff": {
+   "inspection": "監査はプロセスを見る、検査は成果物を見る",
+   "risk_audit": "対象が品質のプロセスかリスク管理かの違い",
+   "manage_quality": "監査は手法の一つ、品質のマネジメントはそれを含むプロセス"
+  }
  },
  {
   "id": "inspection",
@@ -1479,7 +1902,14 @@
    "control_quality",
    "verification"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "成果物を直接調べて基準と照合",
+  "analogy": "新築の家の引き渡し前に、壁や床を一つずつ見て回るようなもの",
+  "diff": {
+   "quality_audit": "検査は成果物を見る、品質監査はプロセスを見る",
+   "control_quality": "検査は手法、品質のコントロールはそれを使うプロセス",
+   "verification": "検査は調べる行為、検証は仕様への適合を確かめる目的"
+  }
  },
  {
   "id": "procurement_management_plan",
@@ -1503,7 +1933,14 @@
    "make_or_buy",
    "source_selection_criteria"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "調達の進め方を決めた文書",
+  "analogy": "家を建てるとき、どの工事を誰にどう頼み、どう管理するかの方針を決めたもの",
+  "diff": {
+   "procurement_sow": "計画書は調達全体の進め方、SOWは個々の発注内容",
+   "make_or_buy": "計画書は進め方の文書、内外製分析は作るか買うかの判断",
+   "source_selection_criteria": "計画書は全体の方針、選定基準は売り手を選ぶ物差し"
+  }
  },
  {
   "id": "make_or_buy",
@@ -1530,7 +1967,14 @@
    "procurement_sow",
    "independent_estimate"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "自分で作るか外から買うかの判断",
+  "analogy": "夕食を手作りするか惣菜を買うかを、手間・費用・腕前を比べて決めるようなもの",
+  "diff": {
+   "procurement_management_plan": "内外製分析は判断、計画書はその後の調達の進め方",
+   "procurement_sow": "内外製分析は買うかどうか、SOWは買うものの内容",
+   "independent_estimate": "内外製分析は作るか買うか、独自見積りは価格の妥当性"
+  }
  },
  {
   "id": "procurement_sow",
@@ -1557,7 +2001,14 @@
    "rfp",
    "project_scope"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "調達するものの内容を詳しく記した文書",
+  "analogy": "リフォーム業者に渡す、どこをどう直してほしいかを詳しく書いた依頼書",
+  "diff": {
+   "tor": "SOWは物や成果物の調達、TORはサービスの委託",
+   "rfp": "SOWは調達する中身、RFPは提案を求める依頼文書",
+   "project_scope": "SOWは調達する部分の範囲、スコープは全体の作業範囲"
+  }
  },
  {
   "id": "tor",
@@ -1582,7 +2033,13 @@
    "procurement_sow",
    "rfp"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "委託するサービスの内容を示す文書",
+  "analogy": "家事代行に「週2回、掃除と洗濯、終わったら報告」と伝える依頼内容",
+  "diff": {
+   "procurement_sow": "TORはサービスの委託、SOWは物や成果物の調達",
+   "rfp": "TORは委託業務の内容、RFPは提案を求める依頼文書"
+  }
  },
  {
   "id": "rfi",
@@ -1606,7 +2063,14 @@
    "rfq",
    "bidder_conference"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "売り手や市場の情報を集める依頼",
+  "analogy": "引っ越し業者を選ぶ前に、各社に資料を請求してサービス内容を知るようなもの",
+  "diff": {
+   "rfp": "RFIは情報集め、RFPは解決策と価格の提案依頼",
+   "rfq": "RFIは情報集め、RFQは標準品の価格見積り依頼",
+   "bidder_conference": "RFIは書面で情報を集める、説明会は買い手が説明する場"
+  }
  },
  {
   "id": "rfp",
@@ -1630,7 +2094,14 @@
    "rfi",
    "procurement_sow"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "解決策と価格の提案を求める文書",
+  "analogy": "「この予算で庭をどう作るか提案して」と複数の造園業者に頼むようなもの",
+  "diff": {
+   "rfq": "RFPは解決策の提案、RFQは価格の見積り",
+   "rfi": "RFPは正式な提案依頼、RFIはその前の情報集め",
+   "procurement_sow": "RFPは依頼の文書、SOWはそこに添える調達の中身"
+  }
  },
  {
   "id": "rfq",
@@ -1654,7 +2125,14 @@
    "rfi",
    "ffp"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "標準品の価格見積りを求める文書",
+  "analogy": "型番の決まったエアコンを、複数の店に「いくらで売るか」と聞くようなもの",
+  "diff": {
+   "rfp": "RFQは価格の見積り、RFPは解決策の提案",
+   "rfi": "RFQは価格を求める、RFIは情報を集める",
+   "ffp": "RFQは見積りの依頼、FFPは価格を固定する契約形態"
+  }
  },
  {
   "id": "bidder_conference",
@@ -1682,7 +2160,14 @@
    "source_selection_criteria",
    "rfi"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "候補全員に同じ説明をする会合",
+  "analogy": "入試説明会で、すべての受験生に同じ資料と同じ回答を示すようなもの",
+  "diff": {
+   "rfp": "説明会は質疑の場、RFPは提案を求める文書",
+   "source_selection_criteria": "説明会は提出前の説明、選定基準は提出後の評価",
+   "rfi": "説明会は買い手が説明、RFIは売り手から情報を集める"
+  }
  },
  {
   "id": "source_selection_criteria",
@@ -1708,7 +2193,14 @@
    "bidder_conference",
    "multicriteria_decision"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "売り手を選ぶ評価項目と重み",
+  "analogy": "塾選びで「授業の質4割、費用3割、通いやすさ3割」と決めた採点表",
+  "diff": {
+   "independent_estimate": "選定基準は評価の物差し、独自見積りは価格の比較材料",
+   "bidder_conference": "選定基準は評価の物差し、説明会は質疑の場",
+   "multicriteria_decision": "選定基準は評価項目、多基準分析はそれで採点する手法"
+  }
  },
  {
   "id": "independent_estimate",
@@ -1735,7 +2227,14 @@
    "make_or_buy",
    "bottom_up_estimating"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "買い手側が作る価格の目安",
+  "analogy": "修理の見積りを受け取る前に、相場を自分で調べておくようなもの",
+  "diff": {
+   "source_selection_criteria": "独自見積りは価格の目安、選定基準は評価の物差し",
+   "make_or_buy": "独自見積りは価格の妥当性確認、内外製分析は作るか買うか",
+   "bottom_up_estimating": "独自見積りは目的、ボトムアップ見積りは見積り方の一つ"
+  }
  },
  {
   "id": "ffp",
@@ -1760,7 +2259,13 @@
    "fpif",
    "cpff"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "最初に価格が確定する契約",
+  "analogy": "範囲が変わらない限り「この内容で一式100万円」で頼む請負工事",
+  "diff": {
+   "fpif": "FFPは価格が完全に固定、FPIFは目標差を分担し上限あり",
+   "cpff": "FFPはコスト超過を売り手が負う、CPFFは買い手が負う"
+  }
  },
  {
   "id": "fpif",
@@ -1784,7 +2289,36 @@
    "cpif",
    "ffp"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "定額に成果連動の増減を加えた契約",
+  "analogy": "予算より安く仕上がれば浮いた分を職人と分け合い、上限を超えた分は職人持ちとする工事",
+  "diff": {
+   "pta": "FPIFは契約形態、PTAはその中で売り手全額負担が始まる点",
+   "cpif": "FPIFは上限価格あり、CPIFは実費を払い上限なし",
+   "ffp": "FPIFは目標との差を分担、FFPは価格が完全に固定"
+  },
+  "parts": [
+   {
+    "sym": "実コスト",
+    "label": "売り手に実際にかかった費用"
+   },
+   {
+    "sym": "目標利益",
+    "label": "合意した売り手の利益"
+   },
+   {
+    "sym": "目標コスト",
+    "label": "合意した見込みの費用"
+   },
+   {
+    "sym": "売り手分担比率",
+    "label": "差額のうち売り手の取り分"
+   },
+   {
+    "sym": "上限価格",
+    "label": "買い手が払う最大の額"
+   }
+  ]
  },
  {
   "id": "fpepa",
@@ -1807,7 +2341,13 @@
    "ffp",
    "fpif"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "物価の変動で価格を調整する定額契約",
+  "analogy": "長期の燃料購入で、公的な物価指数に合わせて単価を見直すと約束した契約",
+  "diff": {
+   "ffp": "FPEPAは指標で価格を調整、FFPは価格が固定",
+   "fpif": "FPEPAは物価変動で調整、FPIFは成果で報酬を増減"
+  }
  },
  {
   "id": "cpff",
@@ -1832,7 +2372,13 @@
    "cpif",
    "cpaf"
   ],
-  "tier": 1
+  "tier": 1,
+  "gist": "実費と固定額のフィーを払う契約",
+  "analogy": "材料費は実費で払い、手間賃は最初に決めた額のまま変えない工事",
+  "diff": {
+   "cpif": "CPFFはフィーが固定、CPIFは目標との差でフィーが増減",
+   "cpaf": "CPFFはフィーが固定、CPAFは買い手の評価で報奨が決まる"
+  }
  },
  {
   "id": "cpif",
@@ -1858,7 +2404,14 @@
    "cpaf",
    "fpif"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "実費に成果連動のフィーを足す契約",
+  "analogy": "材料費は実費で払い、予算より安く済めば手間賃を上乗せ、超えれば減らす工事",
+  "diff": {
+   "cpff": "CPIFはフィーが増減、CPFFはフィーが固定",
+   "cpaf": "CPIFは決めた比率で増減、CPAFは買い手の主観的評価",
+   "fpif": "CPIFは実費を払い上限なし、FPIFは上限価格あり"
+  }
  },
  {
   "id": "cpaf",
@@ -1883,7 +2436,13 @@
    "cpif",
    "cpff"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "実費に買い手評価の報奨を足す契約",
+  "analogy": "材料費は実費で払い、仕上がりへの施主の満足度でお礼の額を決める工事",
+  "diff": {
+   "cpif": "CPAFは買い手の主観的評価、CPIFは決めた分担比率",
+   "cpff": "CPAFは報奨が評価で変わる、CPFFはフィーが固定"
+  }
  },
  {
   "id": "pta",
@@ -1909,7 +2468,36 @@
    "fixed_price",
    "cpif"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "超過分が全額売り手負担になる境目",
+  "analogy": "「費用がここを超えたら、超えた分は全部こちらが持つ」と業者が覚悟する金額のライン",
+  "diff": {
+   "fpif": "PTAは境目の点、FPIFはそれが現れる契約形態",
+   "fixed_price": "PTAはFPIFでの境目、定額契約は契約の大きな分類",
+   "cpif": "PTAはFPIFの概念。CPIFは上限価格がなくPTAもない"
+  },
+  "parts": [
+   {
+    "sym": "PTA",
+    "label": "総負担点のコスト水準"
+   },
+   {
+    "sym": "上限価格",
+    "label": "買い手が払う最大の額"
+   },
+   {
+    "sym": "目標価格",
+    "label": "目標コスト＋目標利益"
+   },
+   {
+    "sym": "買い手の分担比率",
+    "label": "差額のうち買い手の負担割合"
+   },
+   {
+    "sym": "目標コスト",
+    "label": "合意した見込みの費用"
+   }
+  ]
  },
  {
   "id": "claims_administration",
@@ -1936,7 +2524,14 @@
    "change_request",
    "procurement_audit"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "争いのある変更の記録と解決",
+  "analogy": "工事の追加料金で施主と業者がもめたとき、記録を残して話し合いで決着させること",
+  "diff": {
+   "adr": "クレーム管理は処理全体、ADRは交渉で解けないときの手段",
+   "change_request": "クレームは争いのある変更、変更要求は正式な申し入れ",
+   "procurement_audit": "クレーム管理は紛争の処理、調達監査はプロセスの評価"
+  }
  },
  {
   "id": "adr",
@@ -1962,7 +2557,14 @@
    "negotiation",
    "force_majeure"
   ],
-  "tier": 2
+  "tier": 2,
+  "gist": "裁判によらない紛争の解決",
+  "analogy": "もめごとを裁判にせず、中立の第三者に間に入ってもらって解決するようなもの",
+  "diff": {
+   "claims_administration": "ADRは解決の手段、クレーム管理は処理全体",
+   "negotiation": "ADRは第三者が入る、交渉は当事者どうし",
+   "force_majeure": "ADRは紛争の解決法、不可抗力は免責となりうる事象"
+  }
  },
  {
   "id": "procurement_audit",
@@ -1986,7 +2588,14 @@
    "risk_audit",
    "claims_administration"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "調達の進め方を振り返る評価",
+  "analogy": "引っ越しの後で、業者選びから支払いまでの進め方を振り返り次に活かすようなもの",
+  "diff": {
+   "quality_audit": "調達監査は調達プロセス、品質監査は品質のプロセス",
+   "risk_audit": "調達監査は調達、リスク監査はリスク管理が対象",
+   "claims_administration": "調達監査は振り返りの評価、クレーム管理は紛争の処理"
+  }
  },
  {
   "id": "force_majeure",
@@ -2011,7 +2620,13 @@
    "adr",
    "risk_transfer"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "予見も制御もできない事象",
+  "analogy": "台風で式場が使えなくなったような、誰のせいでもない事態",
+  "diff": {
+   "adr": "不可抗力は免責となりうる事象、ADRは紛争の解決法",
+   "risk_transfer": "不可抗力は契約上の免責、転嫁はリスクを第三者に移す策"
+  }
  },
  {
   "id": "letter_of_intent",
@@ -2037,6 +2652,12 @@
    "procurement_sow",
    "fixed_price"
   ],
-  "tier": 3
+  "tier": 3,
+  "gist": "契約前に示す発注の意向",
+  "analogy": "家の購入前に出す「この物件を買うつもりです」という申込みのようなもの",
+  "diff": {
+   "procurement_sow": "基本合意書は意向の表明、SOWは調達内容の記述",
+   "fixed_price": "基本合意書は契約ではない、定額契約は拘束力のある契約"
+  }
  }
 ]

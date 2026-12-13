@@ -20,7 +20,13 @@
   "confusable": [
    "operations",
    "program"
-  ]
+  ],
+  "gist": "独自の成果を生む期限付きの取り組み",
+  "analogy": "家を一軒建てること。始まりと終わりがあり、まったく同じ家は二つとない",
+  "diff": {
+   "operations": "プロジェクトは終わりがある、定常業務は続けて繰り返す",
+   "program": "プロジェクトは単体、プログラムは関連する複数の束"
+  }
  },
  {
   "id": "operations",
@@ -46,7 +52,13 @@
   "confusable": [
    "project",
    "handover"
-  ]
+  ],
+  "gist": "終わりなく繰り返す日々の業務",
+  "analogy": "建て終わった家での毎日の家事。終わりがなく、同じことを繰り返す",
+  "diff": {
+   "project": "定常業務は繰り返し続く、プロジェクトは期限付き",
+   "handover": "定常業務は受け取って続ける側、引き継ぎは渡す行為"
+  }
  },
  {
   "id": "program",
@@ -70,7 +82,14 @@
    "portfolio",
    "project",
    "program_management"
-  ]
+  ],
+  "gist": "関連するプロジェクトをまとめた束",
+  "analogy": "引っ越し・家具選び・住所変更を「新生活の準備」としてまとめて管理するようなもの",
+  "diff": {
+   "portfolio": "プログラムは関連する束、ポートフォリオは関連がなくてもよい",
+   "project": "プログラムは複数の束、プロジェクトはその構成要素",
+   "program_management": "プログラムは束そのもの、その管理は調整して便益を得る活動"
+  }
  },
  {
   "id": "portfolio",
@@ -93,7 +112,13 @@
   "confusable": [
    "program",
    "portfolio_management"
-  ]
+  ],
+  "gist": "戦略のために束ねた取り組みの集合",
+  "analogy": "家計で、貯金・保険・リフォームなどに目標に合わせてお金を振り分ける全体像",
+  "diff": {
+   "program": "ポートフォリオは関連不要、プログラムは関連する束",
+   "portfolio_management": "ポートフォリオは対象、そのマネジメントは選択と配分"
+  }
  },
  {
   "id": "project_life_cycle",
@@ -119,7 +144,14 @@
    "product_life_cycle",
    "phase_gate",
    "predictive_approach"
-  ]
+  ],
+  "gist": "開始から完了までのフェーズの流れ",
+  "analogy": "家づくりの、設計・基礎・建て方・内装・引き渡しという段階の流れ",
+  "diff": {
+   "product_life_cycle": "プロジェクトは開始から完了、プロダクトは誕生から撤退",
+   "phase_gate": "ライフサイクルは流れ全体、ゲートはフェーズ間の節目",
+   "predictive_approach": "ライフサイクルは流れ、予測型はその形の一つ"
+  }
  },
  {
   "id": "phase_gate",
@@ -146,7 +178,13 @@
   "confusable": [
    "project_life_cycle",
    "milestone"
-  ]
+  ],
+  "gist": "次へ進むかを決める節目の審査",
+  "analogy": "基礎工事が終わった時点で検査を受け、次の工程に進んでよいかを決めるようなもの",
+  "diff": {
+   "project_life_cycle": "ゲートは節目、ライフサイクルは流れ全体",
+   "milestone": "ゲートは続行を判断する審査、マイルストーンは重要な時点"
+  }
  },
  {
   "id": "product_life_cycle",
@@ -170,7 +208,12 @@
   "situation": "ある家電製品について、企画・開発から市場投入、改良版の追加、売上の伸び悩み、販売終了とサポート打ち切りまで、製品の誕生から退場までの流れ全体を整理している。",
   "confusable": [
    "project_life_cycle"
-  ]
+  ],
+  "gist": "製品の誕生から撤退までの一生",
+  "analogy": "ある車種の発売からモデルチェンジを経て、生産終了までの一生",
+  "diff": {
+   "project_life_cycle": "プロダクトは製品の一生、プロジェクトはその中の一区切り"
+  }
  },
  {
   "id": "deliverable",
@@ -194,7 +237,14 @@
    "outcome",
    "verified_deliverables",
    "work_package"
-  ]
+  ],
+  "gist": "作り出す検証可能なモノや能力",
+  "analogy": "引っ越しで新居に運び込んだ家具。運び込んだ「モノ」そのもの",
+  "diff": {
+   "outcome": "成果物は作ったモノ、アウトカムはそれで生じた変化",
+   "verified_deliverables": "成果物は総称、検証済みは品質確認を通った段階",
+   "work_package": "成果物はできあがる物、ワーク・パッケージは作業の単位"
+  }
  },
  {
   "id": "outcome",
@@ -220,7 +270,14 @@
    "deliverable",
    "business_value",
    "benefits_realization"
-  ]
+  ],
+  "gist": "作った物がもたらす変化や便益",
+  "analogy": "家具を運び込んだ結果、新居で快適に暮らせるようになったこと",
+  "diff": {
+   "deliverable": "アウトカムは生じた変化、成果物は作ったモノ",
+   "business_value": "アウトカムは結果全般、ビジネス価値は事業にとっての便益",
+   "benefits_realization": "アウトカムは結果、ベネフィット実現は便益を定着させる管理"
+  }
  },
  {
   "id": "requirements",
@@ -247,7 +304,14 @@
    "acceptance_criteria",
    "project_scope",
    "requirements_documentation"
-  ]
+  ],
+  "gist": "成果が満たすべき条件や能力",
+  "analogy": "家を建てる前に挙げる「3LDK、日当たり重視、予算内」といった条件",
+  "diff": {
+   "acceptance_criteria": "要求事項は必要な条件、受け入れ基準は合格の判定条件",
+   "project_scope": "要求事項は求めるもの、スコープはそのために行う範囲",
+   "requirements_documentation": "要求事項は中身、要求事項文書はそれを記した文書"
+  }
  },
  {
   "id": "requirements_management_plan",
@@ -273,7 +337,14 @@
    "scope_management_plan",
    "requirements_documentation",
    "rtm"
-  ]
+  ],
+  "gist": "要求事項の扱い方を決めた計画",
+  "analogy": "家族の要望をどう集め、どう優先し、どう記録して追うかを決めたルール",
+  "diff": {
+   "scope_management_plan": "要求事項の扱い方か、スコープ全体の扱い方かの違い",
+   "requirements_documentation": "計画書は管理の方法、文書は要求の中身",
+   "rtm": "計画書は管理の方法、RTMは追跡のための表"
+  }
  },
  {
   "id": "scope_management_plan",
@@ -299,7 +370,14 @@
    "requirements_management_plan",
    "scope_statement",
    "change_management_plan"
-  ]
+  ],
+  "gist": "スコープの決め方と管理の方法",
+  "analogy": "家づくりで、間取りの決め方や完成検査の進め方を定めた手順書",
+  "diff": {
+   "requirements_management_plan": "スコープ全体の扱い方か、要求事項の扱い方かの違い",
+   "scope_statement": "計画書は方法、記述書は範囲の中身",
+   "change_management_plan": "スコープの管理方法か、変更全般の手続きかの違い"
+  }
  },
  {
   "id": "rtm",
@@ -325,7 +403,14 @@
    "requirements_documentation",
    "wbs_dictionary",
    "requirements_management_plan"
-  ]
+  ],
+  "gist": "要求を出所から成果物まで追う表",
+  "analogy": "宅配の追跡番号のように、ある要望がどこで形になったかを追える一覧",
+  "diff": {
+   "requirements_documentation": "RTMは追跡の表、要求事項文書は要求の中身",
+   "wbs_dictionary": "RTMは要求の追跡、WBS辞書は作業要素の詳細",
+   "requirements_management_plan": "RTMは追跡の表、計画書は管理の方法"
+  }
  },
  {
   "id": "scope_statement",
@@ -351,7 +436,14 @@
    "project_charter",
    "scope_management_plan",
    "wbs_dictionary"
-  ]
+  ],
+  "gist": "何を作り何を作らないかの記述",
+  "analogy": "リフォームの契約で「台所は直す、浴室は対象外」と範囲をはっきり書いた説明書",
+  "diff": {
+   "project_charter": "記述書は範囲の詳細、憲章はプロジェクトの正式な承認",
+   "scope_management_plan": "記述書は範囲の中身、計画書は管理の方法",
+   "wbs_dictionary": "記述書は全体の範囲、WBS辞書は各要素の詳細"
+  }
  },
  {
   "id": "wbs_dictionary",
@@ -377,7 +469,14 @@
    "wbs",
    "scope_statement",
    "work_package"
-  ]
+  ],
+  "gist": "WBSの各要素の詳しい説明書",
+  "analogy": "家具の組立図の各部品に付いている、品番や取り付け方の説明",
+  "diff": {
+   "wbs": "辞書は各要素の詳細、WBSは分解した構造そのもの",
+   "scope_statement": "辞書は要素ごとの詳細、記述書は全体の範囲",
+   "work_package": "辞書は説明の文書、ワーク・パッケージは説明される作業単位"
+  }
  },
  {
   "id": "decomposition",
@@ -403,7 +502,14 @@
    "wbs",
    "work_package",
    "product_analysis"
-  ]
+  ],
+  "gist": "大きなものを小さく分ける技法",
+  "analogy": "「大掃除」を部屋ごと、場所ごとの作業に分けていくようなもの",
+  "diff": {
+   "wbs": "要素分解は技法、WBSはその結果できる構造",
+   "work_package": "要素分解は分ける行為、ワーク・パッケージは最下層の単位",
+   "product_analysis": "要素分解は作業や成果物を分ける、プロダクト分析は製品を理解"
+  }
  },
  {
   "id": "hundred_percent_rule",
@@ -428,7 +534,13 @@
   "confusable": [
    "decomposition",
    "wbs"
-  ]
+  ],
+  "gist": "下位の合計が上位と過不足なく一致",
+  "analogy": "弁当のおかずを小分けにしても、全部合わせれば元の弁当と同じで余りも不足もないこと",
+  "diff": {
+   "decomposition": "100%ルールは守るべき原則、要素分解は分ける技法",
+   "wbs": "100%ルールは原則、WBSはそれを満たすべき構造"
+  }
  },
  {
   "id": "accepted_deliverables",
@@ -453,7 +565,13 @@
   "confusable": [
    "verified_deliverables",
    "validate_scope"
-  ]
+  ],
+  "gist": "顧客が正式に受け入れた成果物",
+  "analogy": "新築の家を施主が確認し、引き渡し書に署名した状態",
+  "diff": {
+   "verified_deliverables": "受入れ済みは顧客が承認、検証済みは内部確認まで",
+   "validate_scope": "受入れ済みは結果、スコープの妥当性確認はそれを得る工程"
+  }
  },
  {
   "id": "verified_deliverables",
@@ -477,7 +595,14 @@
    "accepted_deliverables",
    "control_quality",
    "verification"
-  ]
+  ],
+  "gist": "内部の品質確認を通った成果物",
+  "analogy": "工務店の社内検査に合格し、施主の確認を待っている家",
+  "diff": {
+   "accepted_deliverables": "検証済みは内部確認まで、受入れ済みは顧客が承認",
+   "control_quality": "検証済み成果物は結果、品質のコントロールはそれを生む工程",
+   "verification": "検証済み成果物は物、検証は確かめる行為"
+  }
  },
  {
   "id": "context_diagram",
@@ -503,7 +628,13 @@
   "confusable": [
    "prototype",
    "product_analysis"
-  ]
+  ],
+  "gist": "システムと外部のやり取りを示す図",
+  "analogy": "家を真ん中に置き、郵便・電気・ガス・来客の出入りを矢印で描いた図",
+  "diff": {
+   "prototype": "コンテキスト図は境界を図で示す、プロトタイプは試作で示す",
+   "product_analysis": "コンテキスト図は図で表す、プロダクト分析は特性を問う手法"
+  }
  },
  {
   "id": "prototype",
@@ -529,7 +660,13 @@
   "confusable": [
    "mvp",
    "context_diagram"
-  ]
+  ],
+  "gist": "試作品で早く反応を得る手法",
+  "analogy": "家を建てる前に模型を見せて、施主の意見を聞くようなもの",
+  "diff": {
+   "mvp": "プロトタイプは要求確認の試作、MVPは実際に使える最小の製品",
+   "context_diagram": "プロトタイプは試作で示す、コンテキスト図は境界を図で示す"
+  }
  },
  {
   "id": "focus_group",
@@ -552,7 +689,13 @@
   "confusable": [
    "facilitated_workshop",
    "interviews"
-  ]
+  ],
+  "gist": "選んだ人から進行役が意見を引き出す場",
+  "analogy": "新商品の試食会で、司会者が参加者の感想を引き出すようなもの",
+  "diff": {
+   "facilitated_workshop": "フォーカス・グループは意見集め、ワークショップは合意形成",
+   "interviews": "フォーカス・グループは集団で対話、インタビューは個別に質問"
+  }
  },
  {
   "id": "facilitated_workshop",
@@ -577,7 +720,13 @@
   "confusable": [
    "focus_group",
    "brainstorming"
-  ]
+  ],
+  "gist": "部門横断で要求を決める集中討議",
+  "analogy": "家族全員が集まり、司会役のもとで新居の条件を話し合って決めるようなもの",
+  "diff": {
+   "focus_group": "ワークショップは合意形成、フォーカス・グループは意見集め",
+   "brainstorming": "ワークショップは要求の定義と調整、ブレストはアイデア出し"
+  }
  },
  {
   "id": "moscow",
@@ -602,7 +751,13 @@
   "confusable": [
    "kano_model",
    "value_based_prioritization"
-  ]
+  ],
+  "gist": "必須から見送りまで4段階で優先付け",
+  "analogy": "旅行の荷物を「必ず・持つべき・余裕があれば・今回は置いていく」に分けること",
+  "diff": {
+   "kano_model": "MoSCoWは提供の優先順位、狩野は満足への効き方の分類",
+   "value_based_prioritization": "MoSCoWは4区分、価値に基づく方は価値の大きい順"
+  }
  },
  {
   "id": "kano_model",
@@ -626,7 +781,12 @@
   "situation": "機能の優先度を決めるため、利用者調査で「あると嬉しいが無くても不満はない機能」と「無いと強い不満が出るがあっても当然視される機能」を区別して整理した。",
   "confusable": [
    "moscow"
-  ]
+  ],
+  "gist": "満足への効き方で特性を分類",
+  "analogy": "ホテルで、清潔さは当たり前、広さは広いほど満足、手書きのカードは嬉しい驚き",
+  "diff": {
+   "moscow": "狩野は満足への効き方、MoSCoWは提供の優先順位"
+  }
  },
  {
   "id": "integrated_change_control",
@@ -652,7 +812,14 @@
    "change_request",
    "ccb",
    "configuration_management"
-  ]
+  ],
+  "gist": "変更要求を審査し採否を決める",
+  "analogy": "工事中の間取り変更を、費用や工期への影響を調べてから施主と決めて図面を直すこと",
+  "diff": {
+   "change_request": "統合変更管理は審査の仕組み、変更要求は審査される申請",
+   "ccb": "統合変更管理はプロセス、CCBはそこで判断する会議体",
+   "configuration_management": "変更管理は採否の判断、構成管理は版と仕様の管理"
+  }
  },
  {
   "id": "change_log",
@@ -678,7 +845,14 @@
    "issue_log",
    "change_request",
    "approved_change_requests"
-  ]
+  ],
+  "gist": "変更要求とその結果の記録",
+  "analogy": "工事中の変更の申し入れと、認めたか断ったかを書き留めた記録帳",
+  "diff": {
+   "issue_log": "変更ログは変更要求の記録、課題ログは起きた問題の記録",
+   "change_request": "変更ログは記録簿、変更要求は記録される個々の申請",
+   "approved_change_requests": "変更ログは却下も含む全記録、承認済みは通った分"
+  }
  },
  {
   "id": "configuration_management",
@@ -701,7 +875,13 @@
   "confusable": [
    "integrated_change_control",
    "change_log"
-  ]
+  ],
+  "gist": "成果物と文書の版と仕様の管理",
+  "analogy": "図面を「第3版が最新で承認済み」とすぐ分かるように管理すること",
+  "diff": {
+   "integrated_change_control": "構成管理は版と仕様、変更管理は採否の判断",
+   "change_log": "構成管理は版の管理、変更ログは変更要求の記録"
+  }
  },
  {
   "id": "issue_log",
@@ -728,7 +908,14 @@
    "risk_register",
    "issue",
    "change_log"
-  ]
+  ],
+  "gist": "起きている問題の対応記録",
+  "analogy": "家の不具合を「誰がいつまでに直すか」と書いて進み具合を追う修理表",
+  "diff": {
+   "risk_register": "課題ログは起きた問題、登録簿はまだ起きていない事象",
+   "issue": "課題ログは記録簿、課題は記録される個々の問題",
+   "change_log": "課題ログは問題の記録、変更ログは変更要求の記録"
+  }
  },
  {
   "id": "assumption_log",
@@ -752,7 +939,14 @@
    "assumption",
    "constraint",
    "issue_log"
-  ]
+  ],
+  "gist": "前提と制約の記録",
+  "analogy": "旅行計画の「晴れる前提」「予算5万円まで」を書き留め、ときどき確かめるメモ",
+  "diff": {
+   "assumption": "ログは記録簿、前提条件は記録される個々の仮定",
+   "constraint": "ログは記録簿、制約条件は記録される個々の制限",
+   "issue_log": "前提条件ログは仮定と制限、課題ログは起きた問題"
+  }
  },
  {
   "id": "pmis",
@@ -775,7 +969,13 @@
   "confusable": [
    "eef",
    "dashboard"
-  ]
+  ],
+  "gist": "プロジェクト情報を扱うITツール群",
+  "analogy": "家族の予定を共有するカレンダーアプリや家計簿アプリのような道具",
+  "diff": {
+   "eef": "PMISは環境要因の一種。環境要因はより広い条件全般",
+   "dashboard": "PMISはツール群、ダッシュボードはその表示の一つ"
+  }
  },
  {
   "id": "work_performance_data",
@@ -798,6 +998,18 @@
   "confusable": [
    "work_performance_information",
    "work_performance_reports"
+  ],
+  "gist": "計画と比べる前の生の実績値",
+  "analogy": "体重計に表示された、そのままの数字",
+  "diff": {
+   "work_performance_information": "データは生の値、情報は計画と比べた結果",
+   "work_performance_reports": "データは生の値、報告書は伝える形にまとめたもの"
+  },
+  "steps": [
+   "作業の実績を生のまま集める",
+   "計画と比べて分析する",
+   "報告の形にまとめる",
+   "関係者が判断に使う"
   ]
  },
  {
@@ -822,6 +1034,19 @@
    "work_performance_data",
    "work_performance_reports",
    "variance_analysis"
+  ],
+  "gist": "計画と比べて意味づけした実績",
+  "analogy": "体重の数字を目標と比べて「2kgオーバー」と判断したもの",
+  "diff": {
+   "work_performance_data": "情報は計画と比べた結果、データは生の値",
+   "work_performance_reports": "情報は分析した中身、報告書は伝える形にしたもの",
+   "variance_analysis": "情報は分析の結果、差異分析はそれを作る手法"
+  },
+  "steps": [
+   "作業の実績を生のまま集める",
+   "計画と比べて分析する",
+   "報告の形にまとめる",
+   "関係者が判断に使う"
   ]
  },
  {
@@ -845,6 +1070,18 @@
   "confusable": [
    "work_performance_information",
    "status_report"
+  ],
+  "gist": "実績を伝える形にまとめたもの",
+  "analogy": "体重の推移と目標との差をグラフにして、家族に見せるレポート",
+  "diff": {
+   "work_performance_information": "報告書は伝える形、情報は分析した中身",
+   "status_report": "作業パフォーマンス報告書は総称、状況報告書はその代表例"
+  },
+  "steps": [
+   "作業の実績を生のまま集める",
+   "計画と比べて分析する",
+   "報告の形にまとめる",
+   "関係者が判断に使う"
   ]
  },
  {
@@ -870,7 +1107,13 @@
   "confusable": [
    "team_charter",
    "meeting_management"
-  ]
+  ],
+  "gist": "実行の開始時に目標と役割を共有",
+  "analogy": "運動会の前に全員を集め、目標と係の分担を確認する決起集会",
+  "diff": {
+   "team_charter": "キックオフは会合、チーム憲章はチームの約束の文書",
+   "meeting_management": "キックオフは特定の会合、会議の運営は会議全般の進め方"
+  }
  },
  {
   "id": "project_closure",
@@ -897,7 +1140,14 @@
    "final_report",
    "handover",
    "lessons_learned_register"
-  ]
+  ],
+  "gist": "すべての活動を締めくくる手続き",
+  "analogy": "引っ越しが済んだら、旧居の鍵を返し、精算し、業者への支払いを終えること",
+  "diff": {
+   "final_report": "終結は手続き全体、最終報告書はそこで作る文書",
+   "handover": "終結は全体の締め、引き継ぎはその中の成果の受け渡し",
+   "lessons_learned_register": "終結は手続き、教訓登録簿はそこで整える記録"
+  }
  },
  {
   "id": "final_report",
@@ -920,7 +1170,13 @@
   "confusable": [
    "work_performance_reports",
    "project_closure"
-  ]
+  ],
+  "gist": "終結時のプロジェクトの総括",
+  "analogy": "旅行から帰って、予算・日程・満足度を振り返ってまとめた報告",
+  "diff": {
+   "work_performance_reports": "最終報告書は終結時の総括、作業報告書は途中の報告",
+   "project_closure": "最終報告書は文書、終結はそれを含む手続き全体"
+  }
  },
  {
   "id": "handover",
@@ -947,7 +1203,13 @@
   "confusable": [
    "operations",
    "project_closure"
-  ]
+  ],
+  "gist": "成果を使う側に渡し運用できる状態に",
+  "analogy": "新築の家を、設備の使い方の説明と保証書を添えて施主に渡すこと",
+  "diff": {
+   "operations": "引き継ぎは渡す行為、定常業務は受け取って続ける側",
+   "project_closure": "引き継ぎは成果の受け渡し、終結は全体の締め"
+  }
  },
  {
   "id": "knowledge_management",
@@ -974,7 +1236,14 @@
    "explicit_knowledge",
    "tacit_knowledge",
    "lessons_learned_register"
-  ]
+  ],
+  "gist": "知識を生かし、生み出し、共有する活動",
+  "analogy": "家のレシピを書き残しつつ、一緒に台所に立って火加減のコツも伝えること",
+  "diff": {
+   "explicit_knowledge": "知識マネジメントは活動、形式知は扱う知識の一種",
+   "tacit_knowledge": "知識マネジメントは活動、暗黙知は扱う知識の一種",
+   "lessons_learned_register": "知識マネジメントは活動全体、教訓登録簿は記録の一つ"
+  }
  },
  {
   "id": "explicit_knowledge",
@@ -997,7 +1266,13 @@
   "confusable": [
    "tacit_knowledge",
    "knowledge_management"
-  ]
+  ],
+  "gist": "言葉や図で書き表せる知識",
+  "analogy": "レシピ本に書かれた分量と手順",
+  "diff": {
+   "tacit_knowledge": "形式知は書き表せる、暗黙知は経験や勘で書きにくい",
+   "knowledge_management": "形式知は知識の種類、知識マネジメントは扱う活動"
+  }
  },
  {
   "id": "tacit_knowledge",
@@ -1021,7 +1296,14 @@
    "explicit_knowledge",
    "knowledge_management",
    "mentoring"
-  ]
+  ],
+  "gist": "経験や勘に基づく書きにくい知識",
+  "analogy": "祖母の「火加減はこのくらい」という、レシピには書けないコツ",
+  "diff": {
+   "explicit_knowledge": "暗黙知は書きにくい、形式知は書き表せる",
+   "knowledge_management": "暗黙知は知識の種類、知識マネジメントは扱う活動",
+   "mentoring": "暗黙知は伝える中身、メンタリングは伝える手段の一つ"
+  }
  },
  {
   "id": "resource_management_plan",
@@ -1047,7 +1329,14 @@
    "team_charter",
    "resource_breakdown_structure",
    "communication_management_plan"
-  ]
+  ],
+  "gist": "人と物の資源の扱い方を決めた計画",
+  "analogy": "引っ越しで、手伝いの集め方・役割・車の手配・解散の時刻まで決めた段取り",
+  "diff": {
+   "team_charter": "資源計画は人と物の扱い方、チーム憲章はチームの約束事",
+   "resource_breakdown_structure": "計画書は扱い方、資源ブレークダウンは資源の分類",
+   "communication_management_plan": "資源計画は人と物、コミュニケーション計画は情報"
+  }
  },
  {
   "id": "team_charter",
@@ -1073,7 +1362,14 @@
    "ground_rules",
    "working_agreements",
    "project_charter"
-  ]
+  ],
+  "gist": "チームの価値観と約束事",
+  "analogy": "シェアハウスの住人どうしで決めた、掃除当番や話し合いのルール",
+  "diff": {
+   "ground_rules": "チーム憲章は約束全体の文書、グラウンド・ルールは行動の決まり",
+   "working_agreements": "憲章は文書化した約束、ワーキング・アグリーメントは随時見直す合意",
+   "project_charter": "チーム憲章はチームの約束、プロジェクト憲章は正式な承認"
+  }
  },
  {
   "id": "resource_breakdown_structure",
@@ -1099,7 +1395,14 @@
    "obs",
    "wbs",
    "risk_breakdown_structure"
-  ]
+  ],
+  "gist": "資源を種類別に分類した階層図",
+  "analogy": "引っ越しの手配を「人手・車・梱包材」と種類ごとに整理した一覧",
+  "diff": {
+   "obs": "こちらは資源の種類別、OBSは部署ごとの担当",
+   "wbs": "こちらは資源を分類、WBSは作業を分解",
+   "risk_breakdown_structure": "こちらは資源の分類、リスクのRBSは発生源の分類"
+  }
  },
  {
   "id": "obs",
@@ -1123,7 +1426,14 @@
    "resource_breakdown_structure",
    "ram",
    "wbs"
-  ]
+  ],
+  "gist": "部署ごとの担当作業を示す階層図",
+  "analogy": "学校行事で「1組は飾り付け、2組は受付」と組ごとの担当を示した図",
+  "diff": {
+   "resource_breakdown_structure": "OBSは部署ごとの担当、資源の分解は資源の種類別",
+   "ram": "OBSは部署の階層、RAMは作業と人の対応表",
+   "wbs": "OBSは組織の階層、WBSは作業の分解"
+  }
  },
  {
   "id": "ram",
@@ -1146,7 +1456,13 @@
   "confusable": [
    "raci",
    "obs"
-  ]
+  ],
+  "gist": "作業と担当者の対応表",
+  "analogy": "家事の分担表。縦に家事、横に家族を並べ、交わる所に担当の印を付ける",
+  "diff": {
+   "raci": "RAMは総称、RACIはその代表的な形式",
+   "obs": "RAMは作業と人の対応表、OBSは部署の階層図"
+  }
  },
  {
   "id": "pre_assignment",
@@ -1172,7 +1488,13 @@
   "confusable": [
    "acquire_resources",
    "virtual_team"
-  ]
+  ],
+  "gist": "メンバーを前もって決めておくこと",
+  "analogy": "合唱コンクールで、ピアノ伴奏者だけは最初から決まっている状態",
+  "diff": {
+   "acquire_resources": "事前割当ては最初から決定、資源の獲得は確保する過程全体",
+   "virtual_team": "事前割当ては人の決め方、バーチャル・チームは働き方の形態"
+  }
  },
  {
   "id": "virtual_team",
@@ -1197,7 +1519,13 @@
   "confusable": [
    "colocation",
    "distributed_team"
-  ]
+  ],
+  "gist": "離れた場所からオンラインで協働",
+  "analogy": "別々の町に住む家族が、ビデオ通話で旅行の計画を立てるようなもの",
+  "diff": {
+   "colocation": "バーチャルは離れて働く、コロケーションは一か所に集まる",
+   "distributed_team": "ほぼ同じ考え。分散チームは拠点や時差の分かれ方に注目"
+  }
  },
  {
   "id": "colocation",
@@ -1222,7 +1550,13 @@
   "confusable": [
    "virtual_team",
    "osmotic_communication"
-  ]
+  ],
+  "gist": "メンバーを同じ場所に集めること",
+  "analogy": "文化祭の準備で、全員が同じ教室に集まって作業するようなもの",
+  "diff": {
+   "virtual_team": "コロケーションは集まる、バーチャルは離れて働く",
+   "osmotic_communication": "コロケーションは配置、浸透的コミュニケーションはその効果"
+  }
  },
  {
   "id": "recognition_rewards",
@@ -1247,7 +1581,13 @@
   "confusable": [
    "herzberg",
    "extrinsic_motivation"
-  ]
+  ],
+  "gist": "良い行動や成果を認めて報いる",
+  "analogy": "子どものお手伝いを褒めたり、本人の好きなおやつでお礼をしたりすること",
+  "diff": {
+   "herzberg": "表彰と報酬は仕組み、ハーズバーグは動機づけの理論",
+   "extrinsic_motivation": "表彰と報酬は施策、外発的動機づけは外から生まれる意欲"
+  }
  },
  {
   "id": "communication_management_plan",
@@ -1272,7 +1612,13 @@
   "confusable": [
    "stakeholder_engagement_plan",
    "communication_requirements_analysis"
-  ]
+  ],
+  "gist": "誰に何をいつどう伝えるかの計画",
+  "analogy": "町内会の回覧板で、何を誰にどの順で回すかを決めた取り決め",
+  "diff": {
+   "stakeholder_engagement_plan": "こちらは情報の伝え方、エンゲージメント計画は関与の促し方",
+   "communication_requirements_analysis": "計画書は結果の文書、要求事項分析は材料を調べる手法"
+  }
  },
  {
   "id": "push_communication",
@@ -1295,7 +1641,13 @@
   "confusable": [
    "pull_communication",
    "interactive_communication"
-  ]
+  ],
+  "gist": "送り手から相手へ送り届ける伝達",
+  "analogy": "学校から家庭に配られるお便り。読まれたかどうかまでは分からない",
+  "diff": {
+   "pull_communication": "プッシュは送り届ける、プルは受け手が取りに行く",
+   "interactive_communication": "プッシュは一方向の送付、相互型はその場でやり取り"
+  }
  },
  {
   "id": "pull_communication",
@@ -1319,7 +1671,14 @@
    "push_communication",
    "interactive_communication",
    "information_radiator"
-  ]
+  ],
+  "gist": "受け手が必要なときに取りに行く伝達",
+  "analogy": "図書館に本を置いておき、読みたい人が借りに来る形",
+  "diff": {
+   "push_communication": "プルは取りに行く、プッシュは送り届ける",
+   "interactive_communication": "プルは受け手任せ、相互型はリアルタイムでやり取り",
+   "information_radiator": "プルは伝達の方法、情報ラジエーターは掲示して見せる道具"
+  }
  },
  {
   "id": "interactive_communication",
@@ -1345,7 +1704,13 @@
   "confusable": [
    "push_communication",
    "pull_communication"
-  ]
+  ],
+  "gist": "その場で双方向にやり取りする伝達",
+  "analogy": "家族会議で顔を合わせて話し、その場で理解を確かめ合うこと",
+  "diff": {
+   "push_communication": "相互型は双方向、プッシュは一方向の送付",
+   "pull_communication": "相互型はリアルタイム、プルは受け手が後で取りに行く"
+  }
  },
  {
   "id": "communication_model",
@@ -1370,7 +1735,13 @@
   "confusable": [
    "noise",
    "active_listening"
-  ]
+  ],
+  "gist": "送り手から受け手へ伝わる流れ",
+  "analogy": "手紙を書いて送り、相手が読んで意味を受け取り、返事を出すまでの流れ",
+  "diff": {
+   "noise": "モデルは伝達の流れ、ノイズはそれを妨げる要因",
+   "active_listening": "モデルは流れの図式、アクティブ・リスニングは受け手の聴き方"
+  }
  },
  {
   "id": "noise",
@@ -1395,7 +1766,13 @@
   "confusable": [
    "communication_model",
    "cultural_awareness"
-  ]
+  ],
+  "gist": "伝達や理解を妨げるもの",
+  "analogy": "電話中の工事の音や、方言の違い、思い込みなど、話が伝わりにくくなる原因",
+  "diff": {
+   "communication_model": "ノイズは妨げる要因、モデルは伝達の流れ全体",
+   "cultural_awareness": "ノイズは妨げ、文化的認識は文化差による誤解を防ぐ意識"
+  }
  },
  {
   "id": "active_listening",
@@ -1421,7 +1798,13 @@
   "confusable": [
    "nonverbal_communication",
    "emotional_intelligence"
-  ]
+  ],
+  "gist": "確かめながら注意深く聴く姿勢",
+  "analogy": "友人の相談に、うなずき「つまりこういうこと」と言い換えながら聴くこと",
+  "diff": {
+   "nonverbal_communication": "傾聴は聴く姿勢、非言語は言葉以外で伝わる情報",
+   "emotional_intelligence": "傾聴は技法、EIは自他の感情を理解し扱う能力"
+  }
  },
  {
   "id": "nonverbal_communication",
@@ -1446,7 +1829,13 @@
   "confusable": [
    "active_listening",
    "emotional_intelligence"
-  ]
+  ],
+  "gist": "表情や声の調子で伝わる情報",
+  "analogy": "「大丈夫」と言いながら目をそらす様子から、本音を察すること",
+  "diff": {
+   "active_listening": "非言語は伝わる手段、アクティブ・リスニングは聴く姿勢",
+   "emotional_intelligence": "非言語は伝わる情報、EIはそれも読み取る能力"
+  }
  },
  {
   "id": "status_report",
@@ -1472,7 +1861,13 @@
   "confusable": [
    "work_performance_reports",
    "dashboard"
-  ]
+  ],
+  "gist": "現在の進捗を定期的に伝える報告",
+  "analogy": "家の建築中に工務店から届く「今月はここまで進みました」という報告",
+  "diff": {
+   "work_performance_reports": "状況報告書は代表例、作業パフォーマンス報告書は総称",
+   "dashboard": "状況報告書は定期の文書、ダッシュボードは随時の一画面"
+  }
  },
  {
   "id": "dashboard",
@@ -1495,7 +1890,13 @@
   "confusable": [
    "information_radiator",
    "status_report"
-  ]
+  ],
+  "gist": "重要指標を一画面にまとめた表示",
+  "analogy": "車の計器盤のように、速度や燃料の残りをひと目で見られる表示",
+  "diff": {
+   "information_radiator": "ダッシュボードは指標の要約画面、ラジエーターは誰でも見える掲示",
+   "status_report": "ダッシュボードは随時の一画面、状況報告書は定期の文書"
+  }
  },
  {
   "id": "meeting_management",
@@ -1520,7 +1921,13 @@
   "confusable": [
    "kickoff_meeting",
    "team_charter"
-  ]
+  ],
+  "gist": "会議を目的どおり効率よく進める工夫",
+  "analogy": "家族会議で議題を先に伝え、時間を決め、決めたことと担当をメモしておくこと",
+  "diff": {
+   "kickoff_meeting": "会議の運営は全般の進め方、キックオフは特定の会合",
+   "team_charter": "会議の運営は進め方、チーム憲章は会議の決まりも含む約束"
+  }
  },
  {
   "id": "sponsor",
@@ -1546,7 +1953,14 @@
    "functional_manager",
    "product_owner",
    "benefit_owner"
-  ]
+  ],
+  "gist": "資金と支援を出し成功に責任を持つ人",
+  "analogy": "家づくりで、お金を出して大きな判断を下す施主のような立場",
+  "diff": {
+   "functional_manager": "スポンサーは資金と後ろ盾、機能部門マネージャーは部門の管理",
+   "product_owner": "スポンサーは資金と支援、POはプロダクトの価値と優先順位",
+   "benefit_owner": "スポンサーは全体を支援、ベネフィット・オーナーは便益の実現"
+  }
  },
  {
   "id": "functional_manager",
@@ -1573,7 +1987,14 @@
    "sponsor",
    "project_manager_role",
    "weak_matrix"
-  ]
+  ],
+  "gist": "部門の人や資源を管理する責任者",
+  "analogy": "大工を抱える工務店の親方。現場に職人を貸し出し、腕前も評価する立場",
+  "diff": {
+   "sponsor": "部門の人の管理役、スポンサーは資金と後ろ盾",
+   "project_manager_role": "部門の業務を管理、PMはプロジェクトの目標を管理",
+   "weak_matrix": "こちらは役割、弱いマトリックスはこの人の権限が強い組織形態"
+  }
  },
  {
   "id": "project_manager_role",
@@ -1599,7 +2020,14 @@
    "sponsor",
    "functional_manager",
    "scrum_master"
-  ]
+  ],
+  "gist": "チームを率い目標達成に責任を持つ役",
+  "analogy": "引っ越しの段取り役。業者・家族・手続きを調整して全体をまとめる",
+  "diff": {
+   "sponsor": "PMは実行を率いる、スポンサーは資金と後ろ盾",
+   "functional_manager": "PMはプロジェクトを率いる、機能部門マネージャーは部門を管理",
+   "scrum_master": "PMは全体の責任者、スクラムマスターはスクラムを支える役"
+  }
  },
  {
   "id": "requirements_documentation",
@@ -1623,7 +2051,14 @@
    "requirements_management_plan",
    "rtm",
    "scope_statement"
-  ]
+  ],
+  "gist": "要求事項の中身を記した文書",
+  "analogy": "家を建てる前に、家族の要望を一つずつ書き出した要望書",
+  "diff": {
+   "requirements_management_plan": "文書は要求の中身、計画書は管理の方法",
+   "rtm": "文書は要求の中身、RTMは追跡の表",
+   "scope_statement": "要求事項文書は求める条件、記述書はプロジェクトの範囲"
+  }
  },
  {
   "id": "functional_requirements",
@@ -1648,7 +2083,13 @@
   "confusable": [
    "nonfunctional_requirements",
    "requirements"
-  ]
+  ],
+  "gist": "製品が何をするか",
+  "analogy": "洗濯機の「洗う・すすぐ・脱水する」という働き",
+  "diff": {
+   "nonfunctional_requirements": "機能は何をするか、非機能はどれだけうまく動くか",
+   "requirements": "機能要求事項は要求事項の種類の一つ"
+  }
  },
  {
   "id": "nonfunctional_requirements",
@@ -1673,7 +2114,13 @@
   "confusable": [
    "functional_requirements",
    "requirements"
-  ]
+  ],
+  "gist": "どれだけうまく動くかの条件",
+  "analogy": "洗濯機の「静かさ・壊れにくさ・節電」のような性能や品質の条件",
+  "diff": {
+   "functional_requirements": "非機能はどれだけうまく動くか、機能は何をするか",
+   "requirements": "非機能要求事項は要求事項の種類の一つ"
+  }
  },
  {
   "id": "product_analysis",
@@ -1698,7 +2145,13 @@
   "confusable": [
    "decomposition",
    "context_diagram"
-  ]
+  ],
+  "gist": "製品の特性を問い、何を作るかを定義",
+  "analogy": "欲しい車を、用途や乗る人数から掘り下げて仕様を固めていくようなもの",
+  "diff": {
+   "decomposition": "プロダクト分析は製品を理解、要素分解は作業や成果物を分ける",
+   "context_diagram": "プロダクト分析は特性を問う、コンテキスト図は境界を図示"
+  }
  },
  {
   "id": "collect_requirements",
@@ -1723,7 +2176,13 @@
   "confusable": [
    "requirements_documentation",
    "facilitated_workshop"
-  ]
+  ],
+  "gist": "ニーズを引き出し文書化するプロセス",
+  "analogy": "家を建てる前に、家族一人ひとりから暮らしの希望を聞き取って書き留めること",
+  "diff": {
+   "requirements_documentation": "収集はプロセス、要求事項文書はその成果",
+   "facilitated_workshop": "収集はプロセス全体、ワークショップはその手法の一つ"
+  }
  },
  {
   "id": "control_scope",
@@ -1749,7 +2208,14 @@
    "validate_scope",
    "scope_creep",
    "integrated_change_control"
-  ]
+  ],
+  "gist": "範囲の逸脱を監視し変更を管理",
+  "analogy": "リフォーム中に「ついでにここも」が勝手に増えないよう見張ること",
+  "diff": {
+   "validate_scope": "コントロールは逸脱の監視、妥当性確認は顧客の受入れ",
+   "scope_creep": "コントロールは防ぐ活動、スコープ・クリープは防ぐ対象",
+   "integrated_change_control": "こちらはスコープの監視、統合変更管理は変更の採否判断"
+  }
  },
  {
   "id": "approved_change_requests",
@@ -1773,7 +2239,14 @@
    "change_request",
    "integrated_change_control",
    "change_log"
-  ]
+  ],
+  "gist": "審査を通り実行が認められた変更",
+  "analogy": "施主と合意して図面に反映した、正式に決まった間取りの変更",
+  "diff": {
+   "change_request": "承認済みは審査を通った後、変更要求は審査前の申請",
+   "integrated_change_control": "承認済みは結果、統合変更管理はそれを判断する工程",
+   "change_log": "承認済みは個々の変更、変更ログは全変更要求の記録"
+  }
  },
  {
   "id": "change_management_plan",
@@ -1799,7 +2272,14 @@
    "integrated_change_control",
    "ccb",
    "scope_management_plan"
-  ]
+  ],
+  "gist": "変更を承認する手続きを決めた計画",
+  "analogy": "「工事中の変更は、この金額までは現場監督、超えたら施主が決める」と先に定めた取り決め",
+  "diff": {
+   "integrated_change_control": "計画書は手続きの取り決め、統合変更管理はその実行",
+   "ccb": "計画書は手続きを定める、CCBはそこで定めた判断の会議体",
+   "scope_management_plan": "こちらは変更全般の手続き、スコープ計画は範囲の扱い方"
+  }
  },
  {
   "id": "resource_histogram",
@@ -1822,7 +2302,13 @@
   "confusable": [
    "resource_leveling",
    "resource_calendar"
-  ]
+  ],
+  "gist": "期間ごとの資源量を示す棒グラフ",
+  "analogy": "引っ越し当日の時間帯ごとに必要な人数を棒で描き、手が足りない時間を見つける図",
+  "diff": {
+   "resource_leveling": "ヒストグラムは問題を見つける図、平準化は直す手法",
+   "resource_calendar": "ヒストグラムは必要量や割当量、カレンダーは使える時期"
+  }
  },
  {
   "id": "resource_requirements",
@@ -1845,7 +2331,13 @@
   "confusable": [
    "resource_calendar",
    "resource_breakdown_structure"
-  ]
+  ],
+  "gist": "作業ごとに必要な資源の種類と量",
+  "analogy": "料理ごとに必要な材料と人手を書き出したリスト",
+  "diff": {
+   "resource_calendar": "要求事項は何がどれだけ必要か、カレンダーはいつ使えるか",
+   "resource_breakdown_structure": "要求事項は必要量の見積り、分解構造は種類別の分類"
+  }
  },
  {
   "id": "acquire_resources",
@@ -1870,6 +2362,12 @@
   "confusable": [
    "pre_assignment",
    "functional_manager"
-  ]
+  ],
+  "gist": "必要な人や物を確保するプロセス",
+  "analogy": "引っ越しの手伝いを友人に頼み、トラックを借りて段取りをそろえること",
+  "diff": {
+   "pre_assignment": "獲得は確保の過程全体、事前割当ては最初から決まっている場合",
+   "functional_manager": "獲得はプロセス、機能部門マネージャーはその交渉相手"
+  }
  }
 ]
