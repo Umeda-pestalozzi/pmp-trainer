@@ -252,8 +252,15 @@ body.in-session .toast{bottom:calc(var(--barh, 0px) + 12px)}
 .qhead .btn{min-height:44px!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ===== 意味の選択式 ===== */
-.opt.dopt{display:flex;align-items:flex-start;gap:10px;width:100%;font-size:15.5px;line-height:1.6;padding:10px 12px 10px 10px;min-height:52px;white-space:normal;text-align:left}
-.dopt .mk{flex:none;width:28px;height:28px;margin-top:-1px;border:1.5px solid currentColor;border-radius:3px;display:grid;place-items:center;font-family:var(--num);font-style:italic;font-weight:800;font-size:19px;line-height:1}
+.opt.dopt{display:flex;align-items:flex-start;gap:10px;width:100%;font-size:15px;line-height:1.5;padding:8px 10px;min-height:48px;white-space:normal;text-align:left}
+.dopt .mk{flex:none;width:24px;height:24px;margin-top:0;border:1.5px solid currentColor;border-radius:3px;display:grid;place-items:center;font-family:var(--num);font-style:italic;font-weight:800;font-size:16px;line-height:1}
+.dopt .tx{text-wrap:pretty}
+.flash.choice{padding:12px 14px 14px}
+.flash.choice .term{margin-top:8px;font-size:24px}
+.flash.choice .hint{margin-top:6px}
+.flash.choice .opts{margin-top:8px;gap:6px}
+.vline{margin-top:6px}
+.vline .verdict{line-height:1.4}
 .opts.veiled{visibility:hidden;opacity:0}
 @media (prefers-reduced-motion:no-preference){.opts{transition:opacity .25s}}
 .grades.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -303,7 +310,7 @@ const KIND_JA = {def:'定義を思い出す', rev:'用語を思い出す', sit:'
 const CONF_JA = {1:'わからない', 2:'たぶん', 3:'自信あり'};
 const ROLLOVER_H = 4;          // 1日の区切りは午前4時
 const SEC_PER_CARD = 20;       // 1枚あたりの目安秒数
-const VIEWS_PER_NEW = 4;       // 新規1語が初日に生む表示回数の目安（初見・1分後・10分後＋余裕1。選択式で間違えたときの出し直しもこの中）。選択式は読む時間が長いが、1枚の秒数は secPerCard（実際のペース）が合わせる。翌日以降の復習は dueReviews で別に数える
+const VIEWS_PER_NEW = 4;       // 新規1語が初日に生む表示回数の目安（初見で覚える・1分後に確かめる・10分後＋余裕1。4択で間違えたときの出し直しもこの中）。4択は読む時間が長いが、1枚の秒数は secPerCard（実際のペース）が合わせる。翌日以降の復習は dueReviews で別に数える
 const LEECH_LAPSES = 5;
 const COMEBACK_NEW = 3;        // 休み明けの日に入れる新しい用語の数
 const MIN_STAMP = 5;           // この数だけ答えた日にスタンプを押す（「まず5問だけ」と同じ数）        // この回数忘れたら作り直し候補
@@ -766,7 +773,7 @@ function applyGrade(rec, rating, meta){
   if (rating >= 2 && !out.okDays.includes(dayKey())) out.okDays = [...out.okDays, dayKey()].slice(-20);
   if (rating === 1 && res.card.lapses >= LEECH_LAPSES && rec.kind !== 'sit'){ out.suspended = true; out.leech = true; }
   saveCard(out);
-  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, ...(meta.pick ? {pick: meta.pick} : {}), ...(meta.via ? {via: meta.via} : {}),
+  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, ...(meta.pick ? {pick: meta.pick} : {}), ...(meta.via ? {via: meta.via} : {}), ...(meta.study ? {study: true} : {}),
              st: before.st, s: before.s, d: before.d, R: before.R, iv: res.card.scheduled_days, ...(meta.early ? {kind:'early'} : {})});
   return out;
 }
@@ -940,8 +947,10 @@ function renderDone(capped = false){
     !stamped(k) && nextItem(false) ? h('button', {class:'btn primary wide', style:'margin-bottom:8px', onclick:() => startSession(false, MIN_STAMP - ans)}, `あと${MIN_STAMP - ans}問やる`) : null,
     h('button', {class: stamped(k) ? 'btn primary wide' : 'btn wide', onclick: renderHome}, '今日の画面に戻る')));
 }
+const MASK = '（この用語）';
+const termNames = t => (t._names ||= [t.ja, t.abbr, t.en, ...(t.aliases||[])].filter(x => x && x.length >= 2).sort((a,b) => b.length - a.length));
 function maskTerm(text, t){
-  let s = text; for (const w of [t.ja, t.abbr, t.en, ...(t.aliases||[])].filter(x => x && x.length >= 2).sort((a,b) => b.length - a.length)) s = s.split(w).join('＿＿');
+  let s = text; for (const w of termNames(t)) s = s.split(w).join(MASK);
   return s;
 }
 function distractors(t){
@@ -953,34 +962,58 @@ function distractors(t){
   return shuffle([t.id, ...pool.slice(0,3)]);
 }
 const normDef = s => String(s || '').replace(/[\s、。，．,.・「」『』（）()：:；;]/g, '');
+const BIGRAMS = new Map();   // 説明文ごとに一度だけ作る
+function bigrams(s){ let o = BIGRAMS.get(s); if (o) return o; const x = normDef(s); o = new Set(); for (let i = 0; i < x.length - 1; i++) o.add(x.slice(i, i + 2)); o.norm = x; if (BIGRAMS.size > 5000) BIGRAMS.clear(); BIGRAMS.set(s, o); return o; }
 function sameDef(a, b){   // 説明が同じ・片方がもう片方を含む・文字の並びがほぼ同じ（2文字ずつの重なり8割以上）
-  const x = normDef(a), y = normDef(b); if (!x || !y) return false;
+  const A = bigrams(a), B = bigrams(b); const x = A.norm, y = B.norm; if (!x || !y) return false;
   if (x === y || x.includes(y) || y.includes(x)) return true;
-  const bg = s => { const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
-  const A = bg(x), B = bg(y); let n = 0; for (const g of A) if (B.has(g)) n++;
+  let n = 0; for (const g of A) if (B.has(g)) n++;
   return n / (A.size + B.size - n) >= 0.8;
 }
 const DEF_MODES = ['auto', 'choice', 'recall'];
 const defMode = () => DEF_MODES.includes(S.settings.defMode) ? S.settings.defMode : 'auto';   // 意味の問題の形式。未設定は「おまかせ」
 const SCAFFOLD_DAYS = 7;   // おまかせ：記憶の安定度がこの日数に届くまでは4択（手がかりあり）、届いたら思い出す式（手がかりなし）
+const quizzedToday = rec => S.log.day === dayKey() && S.log.entries.some(e => e.c === rec.id && !e.study);   // 今日すでに問題として答えたか（覚える画面は数えない）
+const isStudy = rec => rec.kind === 'def' && defMode() !== 'recall' && (!rec.fsrs || rec.fsrs.state === 0);   // 一度も評価していない語は、まず覚える画面
 function useChoice(rec){
   const m = defMode(); if (m !== 'auto') return m === 'choice';
-  const f = rec.fsrs || {}; return f.state !== 2 || !(f.stability >= SCAFFOLD_DAYS);   // 新規・覚えている途中・忘れて覚え直し中・まだ不安定な語は4択
+  const f = rec.fsrs || {};
+  if (f.state === 2) return !(f.stability >= SCAFFOLD_DAYS);   // 復習：まだ不安定な語は4択、定着した語は思い出す式
+  return !quizzedToday(rec);   // 覚えている途中・覚え直し中：その日の最初の1回だけ4択、同じ日の2回目からは思い出す式（読む時間を節約し、思い出す練習にする）
 }
 const shuffle = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
-const defOptText = (id, t) => maskTerm(maskTerm(BY_ID[id].definition, BY_ID[id]), t);   // 選択肢の説明から、その用語名と問われている用語名を伏せる
+const ownMasked = o => (o._own ??= maskTerm(o.definition, o));   // その用語の説明から、その用語名を伏せたもの（用語ごとに一度だけ作る）
+const defOptText = (id, t) => maskTerm(ownMasked(BY_ID[id]), t);   // 選択肢の説明から、その用語名と問われている用語名を伏せる
 const lenOk = (o, t) => Math.abs(o.definition.length - t.definition.length) <= t.definition.length * 0.4;   // 正解だけ長い・短いで当たらないように
-function defChoices(t){   // 意味の4択：似た用語を優先しつつ毎回すこし入れ替える。説明の長さが近いものを選び、ほぼ同じ説明は外す
-  const mine = defOptText(t.id, t);
-  const valid = o => o && o.id !== t.id && !sameDef(o.definition, t.definition) && !sameDef(defOptText(o.id, t), mine);
-  const conf = shuffle((t.confusable || []).map(id => BY_ID[id]).filter(valid));
-  const area = shuffle(TERMS.filter(o => o.area === t.area && valid(o)));
-  const dom = shuffle(TERMS.filter(o => o.domain === t.domain && o.area !== t.area && valid(o)));
-  const rest = shuffle(TERMS.filter(o => o.domain !== t.domain && valid(o)));
-  const order = [...conf.filter(o => lenOk(o, t)).slice(0, 2), ...area.filter(o => lenOk(o, t)), ...dom.filter(o => lenOk(o, t)), ...rest.filter(o => lenOk(o, t)), ...conf, ...area, ...dom, ...rest];
+function keyTokens(t){   // 用語名の中の手がかりになる語：カタカナ2文字以上・漢字2文字以上の並び（漢字4文字以上は2文字ずつも）
+  if (t._tok) return t._tok; const out = new Set();
+  for (const m of t.ja.matchAll(/[ァ-ヴー]{2,}|[一-龥々]{2,}/g)){ const w = m[0]; out.add(w); if (/^[一-龥々]{4,}$/.test(w)) for (let i = 0; i < w.length - 1; i++) out.add(w.slice(i, i + 2)); }
+  return (t._tok = [...out]);
+}
+function defChoices(t){   // 意味の4択 → [{id, text}]。似た用語を優先しつつ毎回すこし入れ替える
+  // ・説明の長さが近いもの（±4割）を選び、ほぼ同じ説明は外す
+  // ・用語名の語（例：スコープ・クリープの「スコープ」）を含む説明をひっかけに優先し、語の一致だけで当たらないようにする
+  const mine = defOptText(t.id, t); const tok = keyTokens(t);
+  const conf = shuffle((t.confusable || []).map(id => BY_ID[id]).filter(Boolean));
+  const area = [], dom = [], rest = [];
+  for (const o of TERMS) (o.area === t.area ? area : o.domain === t.domain ? dom : rest).push(o);
+  const inR = a => a.filter(o => lenOk(o, t));
+  const [ar, dr, rr] = [shuffle(inR(area)), shuffle(inR(dom)), shuffle(inR(rest))];
+  // 用語名の語や文字を正解と同じくらい含むひっかけを2つまで（語の一致・文字の一致だけで選べないように）
+  const chars = [...new Set(t.ja.replace(/[・ー（）()\s]/g, ''))]; const cs = x => chars.filter(ch => x.includes(ch)).length; const goal = Math.max(1, cs(mine));
+  const shared = [...ar, ...dr, ...rr].map(o => { const x = defOptText(o.id, t); return [o, (tok.some(w => x.includes(w)) ? 100 : 0) + Math.min(cs(x), goal)]; })
+    .filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const order = [...inR(conf).slice(0, 2), ...shared.slice(0, 2), ...ar, ...dr, ...rr, ...conf, ...shuffle(area), ...shuffle(dom), ...shuffle(rest)];
   const pick = [];
-  for (const o of order){ if (pick.length >= 3) break; if (!pick.includes(o) && pick.every(c => !sameDef(c.definition, o.definition))) pick.push(o); }
-  return shuffle([t.id, ...pick.map(o => o.id)]);
+  for (const o of order){   // 前から順に、使えるものを3つ（ここで初めて比べるので軽い）
+    if (pick.length >= 3) break;
+    if (!o || o.id === t.id || pick.includes(o) || sameDef(o.definition, t.definition) || sameDef(defOptText(o.id, t), mine) || pick.some(c => sameDef(c.definition, o.definition))) continue;
+    pick.push(o);
+  }
+  const texts = pick.map(o => defOptText(o.id, t));
+  let right = mine;   // ひっかけのどれにも出てこない、用語名の3文字以上の語は正解の説明でも伏せる
+  for (const w of tok.filter(w => w.length >= 3).sort((a,b) => b.length - a.length)) if (right.includes(w) && !texts.some(x => x.includes(w))) right = right.split(w).join(MASK);
+  return shuffle([{id: t.id, text: right}, ...pick.map((o, i) => ({id: o.id, text: texts[i]}))]);
 }
 function answerBlock(t, opts = {}){   // opts.noDef: 定義は赤シートの下に出しているので省く
   const confs = (t.confusable || []).filter(id => BY_ID[id]);
@@ -1000,31 +1033,38 @@ function answerBlock(t, opts = {}){   // opts.noDef: 定義は赤シートの下
 }
 function renderCard(rec, ctx){
   const t = BY_ID[rec.note]; const shownAt = performance.now();
-  const choice = rec.kind === 'def' && useChoice(rec);
+  const study = isStudy(rec);   // 初めて出す語：まず説明を読んで覚える（当て推量の4択にしない）
+  const choice = !study && rec.kind === 'def' && useChoice(rec);
   const remain = Math.max(0, sess.startTotal - sess.done);
-  const kindChip = h('span', {class:'chip'}, choice ? '意味を選ぶ' : KIND_JA[rec.kind]);
+  const kindChip = h('span', {class:'chip'}, study ? '意味を覚える' : choice ? '意味を選ぶ' : KIND_JA[rec.kind]);
+  const aux = [h('span', {class:'chip g'}, `${DOMAIN_JA[t.domain]}・${t.area}`), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null];
   const head = h('div', {},
     h('div', {class:'progress', style:'margin-bottom:12px'}, h('i', {style:`width:${Math.min(100, sess.done / (sess.done + Math.max(1, remain)) * 100)}%`})),
     h('div', {class:'qhead'},
-      h('div', {class:'left'}, kindChip, h('span', {class:'chip g'}, `${DOMAIN_JA[t.domain]}・${t.area}`), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null),
+      h('div', {class:'left'}, kindChip, choice ? null : aux),   // 4択では選択肢を広く見せるため、分野などの札は出さない
       h('button', {class:'btn', style:'min-height:34px;padding:4px 12px;font-size:13px', onclick:() => { renderHome(); }}, 'ここまで')));
-  const box = h('div', {class:'flash', 'data-kind': choice ? 'def-choice' : rec.kind, 'data-note': rec.note}, head);
+  const box = h('div', {class:'flash' + (choice ? ' choice' : ''), 'data-kind': study ? 'def-study' : choice ? 'def-choice' : rec.kind, 'data-note': rec.note}, head);
   render(box);
   let conf = null, ms = null, via = null; const pickRef = {v:null};
 
   let gradeAt = null;
   const GRADE_JA = {1:['もう一度','again'], 2:['ギリギリ',''], 3:['思い出せた',''], 4:['かんたん','']};
-  const gradeRow = (suggest, allowed, hint) => {   // allowed: 出す評価。キー1〜は左から順
+  const gradeRow = (suggest, allowed, hint) => {   // allowed: 出す評価。キーは評価の番号（1=もう一度 … 4=かんたん）。出していない評価のキーは無視
     gradeAt = new Date(); const pv = previews(rec, gradeAt);
-    keyHandler = e => { const g = allowed[Number(e.key) - 1]; if (g) finish(g); };
+    keyHandler = e => { const n = Number(e.key); if (allowed.includes(n)) finish(n); };
     return h('div', {},
       h('p', {class:'hint'}, hint),
       h('div', {class:'grades' + (allowed.length === 3 ? ' three' : allowed.length === 2 ? ' two' : '')}, allowed.map(g => { const [label, cls] = GRADE_JA[g];
         return h('button', {class:`btn ${cls} ${g === suggest ? 'sug' : ''}`, 'aria-label': `${label}（次は${pv[g]}後）`, onclick:() => finish(g)}, label, h('small', {'aria-hidden':'true'}, pv[g])); })));
   };
+  const oneButton = (rating, hint, label) => {   // 評価が1つに決まるとき：その評価で次へ
+    gradeAt = gradeAt || new Date();
+    keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(rating); } };
+    return [hint ? h('p', {class:'hint'}, hint) : null, h('button', {class:'btn primary wide', onclick:() => finish(rating)}, label)];
+  };
   const finish = (rating, pick = pickRef.v) => {
     keyHandler = null;
-    applyGrade(rec, rating, {conf, ms, pick, via, early: ctx.early, at: gradeAt});
+    applyGrade(rec, rating, {conf, ms, pick, via, study, early: ctx.early, at: gradeAt});
     sess.done++; nextCard();
   };
   const suggestFromConf = c => c === 1 ? 1 : 3;   // 「わからない」なら「もう一度」をすすめる
@@ -1032,17 +1072,17 @@ function renderCard(rec, ctx){
 
   // 意味の4択。fromRecall: 思い出す式で「思い出せない」を押して来たとき（正解でも「ギリギリ」まで）
   const runChoice = fromRecall => {
-    const ids = defChoices(t);
-    const hint = h('p', {class:'hint'}, fromRecall ? 'この用語の説明はどれですか。' : 'まず頭の中で意味を思い浮かべてから、選んでください。');
+    const items = defChoices(t); const ids = items.map(x => x.id);
+    const hint = h('p', {class:'hint'}, fromRecall ? 'この用語の説明はどれですか。' : 'まず意味を思い浮かべましょう。');
     let pick = null, optsAt = null, pickAt = null;
-    const btns = ids.map((id, i) => h('button', {class:'btn opt dopt', 'data-id': id, onclick:() => choose(id)},
-      h('span', {class:'mk', 'aria-hidden':'true'}, String(i + 1)), h('span', {class:'tx'}, defOptText(id, t))));
+    const btns = items.map((x, i) => h('button', {class:'btn opt dopt', 'data-id': x.id, onclick:() => choose(x.id)},
+      h('span', {class:'mk', 'aria-hidden':'true'}, String(i + 1)), h('span', {class:'tx'}, x.text)));
     const opts = h('div', {class:'opts veiled'}, btns);   // 先に場所を取っておき、見せるときは薄く出す（画面がずれない）
     const confArea = h('div', {});
     box.append(hint, opts, confArea);
     const show = () => {
       if (optsAt != null || !opts.isConnected) return;
-      optsAt = performance.now(); opts.classList.remove('veiled'); hint.style.minHeight = hint.offsetHeight + 'px'; hint.textContent = 'この用語の説明はどれですか。';   // 文が短くなっても高さを保ち、選択肢の位置を動かさない
+      optsAt = performance.now(); opts.classList.remove('veiled'); hint.style.minHeight = hint.offsetHeight + 'px'; hint.textContent = 'この用語の説明はどれですか。';
       setBar(); keyHandler = e => { const n = Number(e.key); if (n >= 1 && n <= ids.length) choose(ids[n-1]); };
     };
     const choose = id => {
@@ -1054,44 +1094,52 @@ function renderCard(rec, ctx){
     const reveal = c => {
       conf = c; ms = Math.round(performance.now() - shownAt);
       const ok = pick === t.id; const quick = pickAt - optsAt < 6000;
+      const no = id => ids.indexOf(id) + 1;
       btns.forEach((b, i) => { b.disabled = true; b.style.opacity = 1; b.classList.remove('sel'); b.removeAttribute('aria-pressed');
         if (ids[i] === t.id) b.classList.add('right'); else if (ids[i] === pick) b.classList.add('wrong');
         b.lastChild.append(h('span', {class:'who'}, ids[i] === t.id ? '正解' : `${termLabel(BY_ID[ids[i]])}の説明`)); });
+      // 正誤は選択肢のすぐ上に。自分の答えと正解を、戻らずに見比べられる
+      const head = h('div', {class:'vline'},
+        h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:0', tabindex:'-1'}, ok ? `正解：${no(t.id)}番` : '不正解'),
+        ok ? null : h('p', {class:'small', style:'margin:2px 0 0;font-weight:700'}, `あなた：${no(pick)}番（${termLabel(BY_ID[pick])}の説明）／`, h('span', {style:'display:inline-block'}, `正解：${no(t.id)}番`)));
+      hint.replaceWith(head);
       // 取り違えの見比べ：選んだ誤答を先に、選択肢の中の似ている用語を合わせて2つまで
       const near = id => (t.confusable || []).includes(id) || (BY_ID[id].confusable || []).includes(t.id);
       const cmp = [...(ok ? [] : [pick]), ...ids.filter(id => id !== t.id && id !== pick && near(id))].slice(0, 2);
       const wrongT = !ok ? BY_ID[pick] : null;
       confArea.replaceChildren(...[
-        h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:14px 0 0', tabindex:'-1'}, ok ? '正解' : '不正解'),
-        !ok && c === 3 ? h('p', {class:'small', style:'margin:4px 0 0'}, '自信を持って間違えた問題は、訂正後に特に定着しやすい種類です。もう一度出します。') : null,
+        !ok && c === 3 ? h('p', {class:'small', style:'margin:12px 0 0'}, '自信があったのに違った問題は、ここで覚え直すと特に残りやすいです。もう一度出します。') : null,
         cmp.length ? h('div', {class:'other contrast', style:'margin-top:12px'},
-          wrongT ? h('p', {style:'margin:0;font-weight:700'}, `選んだ説明は「${termLabel(wrongT)}」のものです。`) : null,
-          cmp.map(id => { const o = BY_ID[id]; return h('p', {class:'small', style:'margin:4px 0 0'}, h('span', {style:labStyle}, id === pick ? '選んだ用語：' : '似ている用語：'), h('b', {}, termLabel(o)), ' ― ', o.point || o.definition); })) : null,
+          cmp.map(id => { const o = BY_ID[id];
+            return id === pick ? h('div', {}, h('p', {style:'margin:0;font-weight:700'}, `選んだ説明は「${termLabel(o)}」のものです。`), o.point ? h('p', {class:'small', style:'margin:2px 0 0'}, o.point) : null)
+              : h('p', {class:'small', style:'margin:6px 0 0'}, h('span', {style:labStyle}, '似ている用語：'), h('b', {}, termLabel(o)), ' ― ', o.point || o.definition); })) : null,
         h('div', {style:'margin-top:12px'}, h('div', {style:labStyle}, `「${termLabel(t)}」の説明`), h('p', {class:'ink', style:'margin:2px 0 0'}, t.definition)),
         answerBlock(t, {noDef: true})].filter(Boolean));   // null をそのまま渡すと「null」と表示される
       gradeAt = new Date();
-      if (!ok){
-        setBar(h('button', {class:'btn primary wide', onclick:() => finish(1, pick)}, `次へ（${previews(rec, gradeAt)[1]}後にもう一度出ます）`));
-        keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(1, pick); } };
-      } else if (fromRecall){   // 思い出せずに4択で当てた：見て分かっただけなので「ギリギリ」まで
-        setBar(h('p', {class:'hint'}, '4択で正解。思い出せなかったので「ギリギリ」として記録します。'),
-          h('button', {class:'btn primary wide', onclick:() => finish(2, pick)}, `次へ（次は${previews(rec, gradeAt)[2]}後）`));
-        keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(2, pick); } };
-      } else {   // 4択は当て推量でも当たるので、自信なしの正解は「ギリギリ」。「かんたん」は自信ありで素早く選べたときだけ
-        setBar(gradeRow(c === 1 ? 2 : 3, c === 3 && quick ? [2,3,4] : [2,3], '正解でした。思い出すのにかかった手間を選んでください。'));
-      }
-      const vd = confArea.querySelector('.verdict'); if (vd) vd.focus({preventScroll: true});
-      window.scrollTo({top: Math.max(0, confArea.getBoundingClientRect().top + window.scrollY - 16), behavior: smooth()});
+      if (!ok) setBar(oneButton(1, null, `次へ（${previews(rec, gradeAt)[1]}後にもう一度出ます）`));
+      else if (fromRecall || c === 1)   // 思い出せずに4択で当てた／自信なしで当てた：当て推量かもしれないので「ギリギリ」だけ
+        setBar(oneButton(2, fromRecall ? '4択で正解。思い出せなかったので「ギリギリ」として記録します。' : '正解。自信がなかったので「ギリギリ」として記録します。', `次へ（ギリギリ・次は${previews(rec, gradeAt)[2]}後）`));
+      else setBar(gradeRow(3, c === 3 && quick ? [2,3,4] : [2,3], '正解でした。思い出すのにかかった手間を選んでください。'));   // 「かんたん」は自信ありで素早く選べたときだけ
+      head.querySelector('.verdict').focus({preventScroll: true});
+      window.scrollTo({top: Math.max(0, head.getBoundingClientRect().top + window.scrollY - 12), behavior: smooth()});
     };
     if (fromRecall) show();
     else {
-      setBar(h('button', {class:'btn primary wide', onclick: show}, '選択肢を見る'));
+      setBar(h('p', {class:'hint'}, '思い浮かばなければ、そのまま押してOK'), h('button', {class:'btn primary wide', onclick: show}, '選択肢を見る'));
       keyHandler = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } };
-      setTimeout(show, 3000);   // 押さなくても3秒で出る
+      setTimeout(show, 6000);   // 押さなくても6秒で出る
     }
   };
 
-  if (choice){
+  if (study){
+    // 初めての語：用語と説明（式・要点・例）を読んで覚える。1分後に確かめる
+    box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en),
+      h('p', {class:'hint'}, '初めての用語です。説明を読んで、意味をつかんでください。'),
+      h('div', {style:'margin-top:12px'}, h('div', {style:labStyle}, '説明'), h('p', {class:'ink', style:'margin:2px 0 0'}, t.definition)),
+      answerBlock(t, {noDef: true}));
+    gradeAt = new Date();
+    setBar(oneButton(1, null, `次へ（${previews(rec, gradeAt)[1]}後に${defMode() === 'recall' ? '確かめます' : '4択で確かめます'}）`));
+  } else if (choice){
     // 意味の選択式：まず用語を見て意味を思い浮かべる → 4つの説明から選ぶ → 自信 → 正誤
     box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en));
     runChoice(false);
@@ -1234,10 +1282,14 @@ async function renderStats(){
   // 確信度のずれ
   const calib = [3,2,1].map(c => { const xs = logs.filter(l => l.cf === c); const ok = xs.filter(l => l.ok).length; return [c, xs.length, xs.length ? ok/xs.length : null]; });
   // 段階別、日を空けた後の正答率（復習状態のカードだけ）
-  const stage = ['def','rev','sit'].map(k => { const xs = sched.filter(l => l.k === k && l.st === 2); const ok = xs.filter(l => l.ok).length; return [k, xs.length, xs.length ? ok/xs.length : null]; });
+  // 意味の問題は、思い出す式と4択（pick つき）を分ける。4択は当て推量でも当たるので正答率が高めに出る
+  const STAGE = [['def', '定義を思い出す', l => l.k === 'def' && !l.pick], ['defc', '意味を選ぶ（4択）', l => l.k === 'def' && !!l.pick], ['rev', KIND_JA.rev, l => l.k === 'rev'], ['sit', KIND_JA.sit + '（4択）', l => l.k === 'sit']];
+  const stage = STAGE.map(([k, label, f]) => { const xs = sched.filter(l => f(l) && l.st === 2); const ok = xs.filter(l => l.ok).length; return [label, xs.length, xs.length ? ok/xs.length : null]; }).filter(([label, n], i) => n || i !== 1);
+  const mcCount = logs.filter(l => l.pick && l.cf).length;
   // 取り違え
   const pairs = {};
-  for (const l of logs) if (l.pick && !l.ok){ const note = l.c.split(':')[0]; const key = note + '>' + l.pick; pairs[key] = (pairs[key] || 0) + 1; }
+  // 初めて見た日の答え（st===0）は当て推量なので数えない
+  for (const l of logs) if (l.pick && !l.ok && l.st !== 0){ const note = l.c.split(':')[0]; const key = note + '>' + l.pick; pairs[key] = (pairs[key] || 0) + 1; }
   const pairRows = Object.entries(pairs).sort((a,b) => b[1]-a[1]).slice(0, 12);
   const hiErr = logs.filter(l => l.cf === 3 && !l.ok).slice(-8).reverse();
   const leeches = Object.values(S.cards).filter(r => r.leech);
@@ -1255,10 +1307,11 @@ async function renderStats(){
       h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '回答前の自信'), h('th', {class:'n'}, '回数'), h('th', {class:'n'}, '正答率'))),
         h('tbody', {}, calib.map(([c, n, r]) => h('tr', {}, h('td', {}, CONF_JA[c]), h('td', {class:'n'}, n), h('td', {class:'n'}, pct(r)))))),
       h('p', {class:'small muted', style:'margin:10px 0 0'}, '「自信あり」の正答率が9割を切るなら、わかったつもりの用語が残っています。'),
+      mcCount ? h('p', {class:'small muted', style:'margin:4px 0 0'}, `このうち${mcCount}回は4択の答えです。4択は当て推量でも4回に1回は当たるため、正答率が高めに出ます。`) : null,
     ),
     h('div', {class:'card'}, h('h2', {}, '日を空けた後の正答率（段階別）'),
       h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '段階'), h('th', {class:'n'}, '回数'), h('th', {class:'n'}, '正答率'))),
-        h('tbody', {}, stage.map(([k, n, r]) => h('tr', {}, h('td', {}, KIND_JA[k]), h('td', {class:'n'}, n), h('td', {class:'n'}, pct(r)))))),
+        h('tbody', {}, stage.map(([label, n, r]) => h('tr', {}, h('td', {}, label), h('td', {class:'n'}, n), h('td', {class:'n'}, pct(r)))))),
       h('p', {class:'small muted', style:'margin:10px 0 0'}, '定義は言えるのに「状況から選ぶ」が低いなら、暗記はできていて当てはめができていません。'),
     ),
     h('div', {class:'card'}, h('h2', {}, 'よく取り違える組み合わせ'),
@@ -1307,7 +1360,7 @@ function renderSettings(){
     catch(e){ toast('コピーできませんでした'); }
   };
   const nq = newQuota();
-  const fmtBtns = [['auto', 'おまかせ（おすすめ）', '覚えたての語は4択で、定着してきた語は思い出す形で出します。思い出す方が記憶に残りやすいためです。'],
+  const fmtBtns = [['auto', 'おまかせ（おすすめ）', '覚えたての語は4択で、定着してきた語は思い出す形で出します。本番も4択ですが、思い出す練習のほうが記憶に残ります。'],
                    ['choice', 'いつも選択式', '用語を見て、4つの説明から正しいものを選びます。'],
                    ['recall', 'いつも思い出す式', '用語を見て説明を頭の中で言い、赤シートをめくって自分で採点します。']]
     .map(([v, label, sub]) => h('button', {class:'btn', id:'fmt-' + v, 'aria-pressed': defMode() === v ? 'true' : 'false', onclick:() => {

@@ -9,7 +9,8 @@ console.log('banner:',await p.locator('#banner').innerText());
 await p.screenshot({path:'/tmp/w_home.png'});
 await p.click('text=学習を始める');
 for(let i=0;i<8;i++){
-  if(await p.locator('.flash[data-kind="def-choice"]').count()){const nt=await p.locator('.flash').getAttribute('data-note');await p.evaluate(()=>{const x=[...document.querySelectorAll('#bar button')].find(e=>e.textContent==='選択肢を見る');if(x)x.click();});await p.locator(`.opt[data-id="${nt}"]`).click();await p.locator('.conf button').nth(2).click();await p.locator('.grades button').nth(1).click();}
+  if(await p.locator('.flash[data-kind="def-study"]').count()) await p.locator('#bar button:has-text("次へ")').click();
+     else if(await p.locator('.flash[data-kind="def-choice"]').count()){const nt=await p.locator('.flash').getAttribute('data-note');await p.evaluate(()=>{const x=[...document.querySelectorAll('#bar button')].find(e=>e.textContent==='選択肢を見る');if(x)x.click();});await p.locator(`.opt[data-id="${nt}"]`).click();await p.locator('.conf button').nth(2).click();await p.locator('.grades button').nth(1).click();}
   else { if(await p.locator('.conf button').count()) await p.locator('.conf button').nth(2).click(); await p.locator('.grades button').nth(2).click(); }
   await p.waitForTimeout(100);}
 const n1=await p.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('pmpv1:cards')||'{}')).length);console.log('cards saved',n1);
