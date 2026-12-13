@@ -39,7 +39,7 @@ ok(txt.includes('もしやる気が出ないなら、まず5問だけやる。')
 ok(!txt.includes('今夜できるなら'),'翌朝の計画でないのに「今夜できるなら」が出た');
 ok(await card.locator('button').innerText()==='まず5問だけ','ボタンの名前が「まず5問だけ」でない');
 ok(await p.locator('button:has-text("まず5問だけ")').count()===1,'「まず5問だけ」のボタンが2つある');
-ok(await p.evaluate(()=>{const c=document.querySelector('.ifcard'),g=document.querySelector('.grid3');return !!(c.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING);}),'もし〜ならが数字の上にない');
+ok(await p.evaluate(()=>{const c=document.querySelector('.ifcard'),g=document.querySelector('#today-sum');return !!(c.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING);}),'もし〜ならが数字の上にない');
 for(const [w,hgt] of [[320,568],[375,667]]){await p.setViewportSize({width:w,height:hgt});await p.evaluate(()=>window.scrollTo(0,0));
   const top=await card.locator('button').evaluate(x=>x.getBoundingClientRect().top);console.log(`button top at ${w}x${hgt}:`,Math.round(top));
   ok(top<hgt-60,`${w}x${hgt}でスクロールしないとボタンが見えない(${Math.round(top)})`);ok(await wide()<=w,`${w}幅で今日の画面が横にはみ出す`);}

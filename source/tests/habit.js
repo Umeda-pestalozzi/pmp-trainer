@@ -29,7 +29,9 @@ ok(/続けている日数\s*4/.test(band),'4日続けたのに続けている日
 await p.clock.runFor(3*24*3600e3); await open();
 const band2=await p.locator('.band .streak').innerText();console.log('after gap:',band2.replace(/\n/g,' / '));
 ok(/再開/.test(band2)&&/合計\s*4/.test(band2),'休み明けの表示が想定と違う');
-const cb=await p.locator('text=おかえりなさい').count();const nw=await p.locator('.stat .n').nth(1).innerText();
+const cb=await p.locator('text=おかえりなさい').count();const sum=p.locator('#today-sum');ok(await sum.count()===1,'休み明けの日に今日の1行のまとめがない');
+const sumTxt=await sum.innerText();const nw=await sum.getAttribute('data-new');const shownNew=Number((sumTxt.match(/新しい用語\s*(\d+)/)||[0,0])[1]);
+console.log('summary:',sumTxt.replace(/\n/g,' '));ok(shownNew===Number(nw),'1行のまとめの新しい用語の数が表示と合わない');
 console.log('comeback card',cb,'new terms',nw);ok(cb===1,'休み明けの案内が出ない');ok(Number(nw)<=3,'休み明けの新しい用語が3語を超える');
 await p.click('text=学習を始める'); const n=await play(); console.log('comeback day answered',n);
 ok(n<=90,'30分の上限(90問)を超えた');
