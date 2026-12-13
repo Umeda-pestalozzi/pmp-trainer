@@ -41,8 +41,16 @@ for t in out:   # 混同は相互に
 # 理解を助ける解説（一言・たとえ・違い・手順・式の記号）。STRICT_AIDS=1 で全語そろっていることを必須にする
 import os
 STRICT = os.environ.get('STRICT_AIDS') == '1'
+def common_run(a, b):   # a と b に共通する最長の連続部分文字列
+    best = ''
+    for i in range(len(a)):
+        j = i + len(best) + 1
+        while j <= len(a) and a[i:j] in b: best = a[i:j]; j += 1
+    return best
 missing_aids = 0
+sit_def = 0   # 状況文と定義の6字以上の一致（既存分は警告の件数だけ）
 for t in out:
+    if len(common_run(t['situation'], t['definition'])) >= 6: sit_def += 1
     g, an, df, st, pa = t.get('gist'), t.get('analogy'), t.get('diff'), t.get('steps'), t.get('parts')
     if g is None or an is None: missing_aids += 1
     if g is not None and not (isinstance(g, str) and 4 <= len(g) <= 24): errs.append(f"{t['id']}: gist は4〜24字（{len(g) if isinstance(g,str) else g}）")
@@ -55,12 +63,16 @@ for t in out:
                 if not (isinstance(v, str) and 6 <= len(v) <= 40): errs.append(f"{t['id']}: diff[{k}] は6〜40字")
     if st is not None and not (isinstance(st, list) and 3 <= len(st) <= 8 and all(isinstance(x, str) and 1 <= len(x) <= 16 for x in st)): errs.append(f"{t['id']}: steps は3〜8個、各16字以内")
     if pa is not None and not (isinstance(pa, list) and 1 <= len(pa) <= 6 and all(isinstance(x, dict) and set(x) == {'sym','label'} and 1 <= len(x['label']) <= 16 for x in pa)): errs.append(f"{t['id']}: parts は [{{sym,label}}] 1〜6個、label 16字以内")
+    if isinstance(g, str):   # 状況問題の文に一言が6字以上そのまま入ると、字面合わせで正解できてしまう
+        m = common_run(g, t['situation'])
+        if len(m) >= 6: (errs if STRICT else warns).append(f"{t['id']}: 状況文に一言の「{m}」（6字以上）がそのまま入っている")
     if STRICT:
         if g is None or an is None: errs.append(f"{t['id']}: gist/analogy がない")
         own = orig_conf.get(t['id'], [])
         if own and not (isinstance(df, dict) and df): errs.append(f"{t['id']}: diff がない")
         if t['type'] == '順序型' and not st: errs.append(f"{t['id']}: 順序型なのに steps がない")
         if t['type'] == '数式型' and t['formula'] and not pa: errs.append(f"{t['id']}: 数式型なのに parts がない")
+if sit_def: warns.append(f"状況文に定義と6字以上同じ部分がある語: {sit_def}（既存分。新たに増やさないこと）")
 if missing_aids: warns.append(f"解説（一言・たとえ）がまだない語: {missing_aids}")
 print('\n'.join('WARN ' + w for w in warns))
 if errs: print('\n'.join('ERR ' + e for e in errs)); sys.exit(1)
