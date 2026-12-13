@@ -271,6 +271,7 @@ body.in-session .toast{bottom:calc(var(--barh, 0px) + 12px)}
 .dopt.wrong .who{color:#ff96a8}
 .dopt.sel .mk{background:var(--hl);border-color:var(--hl);color:#0c2363}
 .fmt{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fmt .small,.fmt p{text-wrap:pretty}
 .fmt .btn{justify-content:flex-start;text-align:left;font-weight:400;border-color:#5a7bd2;min-height:48px}
 .fmt .btn[aria-pressed="true"]{border-color:var(--hl);background:var(--soft);font-weight:700}
 /* ===== 週のふりかえり ===== */
@@ -773,7 +774,7 @@ function applyGrade(rec, rating, meta){
   if (rating >= 2 && !out.okDays.includes(dayKey())) out.okDays = [...out.okDays, dayKey()].slice(-20);
   if (rating === 1 && res.card.lapses >= LEECH_LAPSES && rec.kind !== 'sit'){ out.suspended = true; out.leech = true; }
   saveCard(out);
-  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: rating >= 2, ...(meta.pick ? {pick: meta.pick} : {}), ...(meta.via ? {via: meta.via} : {}), ...(meta.study ? {study: true} : {}),
+  appendLog({t: now.toISOString(), c: rec.id, k: rec.kind, r: rating, cf: meta.conf, ms: meta.ms, ok: meta.study ? null : rating >= 2, ...(meta.pick ? {pick: meta.pick} : {}), ...(meta.via ? {via: meta.via} : {}), ...(meta.study ? {study: true} : {}),
              st: before.st, s: before.s, d: before.d, R: before.R, iv: res.card.scheduled_days, ...(meta.early ? {kind:'early'} : {})});
   return out;
 }
@@ -1100,7 +1101,7 @@ function renderCard(rec, ctx){
       // 正誤は選択肢のすぐ上に。自分の答えと正解を、戻らずに見比べられる
       const head = h('div', {class:'vline'},
         h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:0', tabindex:'-1'}, ok ? `正解：${no(t.id)}番` : '不正解'),
-        ok ? null : h('p', {class:'small', style:'margin:2px 0 0;font-weight:700'}, `あなた：${no(pick)}番（${termLabel(BY_ID[pick])}の説明）／`, h('span', {style:'display:inline-block'}, `正解：${no(t.id)}番`)));
+        ok ? null : h('p', {class:'small', style:'margin:2px 0 0;font-weight:700'}, h('span', {style:'display:block'}, `あなた：${no(pick)}番（${termLabel(BY_ID[pick])}の説明）`), h('span', {style:'display:block'}, `正解：${no(t.id)}番`)));
       hint.replaceWith(head);
       // 取り違えの見比べ：選んだ誤答を先に、選択肢の中の似ている用語を合わせて2つまで
       const near = id => (t.confusable || []).includes(id) || (BY_ID[id].confusable || []).includes(t.id);
@@ -1243,6 +1244,7 @@ function weekReview(logs){
         row('回答数', prev.answers, cur.answers, '問'),
         row('新しく始めた用語', prev.newTerms, cur.newTerms, '語'),
         row('復習の正答率', pct(prev.rate), pct(cur.rate), '%'))),
+    h('p', {class:'small muted', style:'margin:6px 0 0'}, '正答率には4択の答えも入ります。定着した語が思い出す形に変わっていくと、少し下がって見えることがあります。'),
     dow < 6 ? h('p', {class:'small muted', style:'margin:6px 0 0'}, '先週の列は、今週と同じ曜日までの数です。') : null,
     h('p', {class:'wk-note'}, weekNote(cur)));
 }
