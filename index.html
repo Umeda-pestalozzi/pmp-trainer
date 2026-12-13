@@ -220,6 +220,81 @@ body.in-session nav.tabs{display:none}
 .other{border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:var(--s-2) var(--s-3);font-size:var(--t-s)}
 details.memo summary{display:block;padding:10px 0;cursor:pointer;font-size:var(--t-s);color:var(--hl);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 textarea{width:100%;min-height:70px;font:inherit;font-size:var(--t-m);color:var(--ink);background:var(--sess);border:1.5px solid var(--edge);border-radius:3px;padding:8px 10px;margin-top:6px}
+/* 解説：一言（蛍光ペン）→ 図 → たとえ → 定義 → 違い → くわしく（畳む） */
+.ans .aid .lab,.aid-def .lab{margin-bottom:2px}
+.aid-gist p{font-size:var(--t-xl);font-weight:700;line-height:1.55;text-wrap:pretty}
+.aid-gist .mk{background:linear-gradient(transparent 80%, var(--hl) 80%, var(--hl) 96%, transparent 96%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.aid-ana{border-left:3px solid var(--rule);padding:2px 0 2px var(--s-3)}
+.aid-ana p{font-size:var(--t-m);line-height:1.75}
+.aid-def .ink{margin:0}
+.aid-fig{margin:0;background:var(--sess);border:1px solid var(--line);border-radius:4px;padding:var(--s-3)}
+/* EVM：総予算を1本のコースに見立て、PV・EV・AC の棒を並べる */
+.nw{white-space:nowrap}
+.evm-rows{position:relative;display:flex;flex-direction:column}
+.evm-r{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:var(--s-2);align-items:start;padding:3px 0 3px 6px;border-left:3px solid transparent}
+.evm-r.op,.evm-r.hi{border-left-color:var(--hl)}
+.evm-k{display:flex;flex-direction:column;line-height:1.25}
+.evm-k b{font-family:var(--num);font-style:italic;font-weight:800;font-size:var(--t-l);letter-spacing:.02em}
+.evm-k span{font-size:var(--t-xs);color:var(--muted)}
+.evm-t{position:relative;min-height:22px;margin-top:2px;background:rgba(255,255,255,.06);background-image:linear-gradient(90deg, transparent calc(var(--bac) - 1px), var(--muted) calc(var(--bac) - 1px), var(--muted) var(--bac), transparent var(--bac));}
+.evm-b{display:block;height:22px;font-style:normal;font-family:var(--num);font-weight:800;font-size:var(--t-s);line-height:22px;padding-left:6px;background:#2f4fa8;border:1px solid #7f97dc;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.evm-r.op .evm-b{background:#e9eefc;border-color:#fff;color:#0c2363}
+.evm-r.hi .evm-b{background:var(--hl);border-color:var(--hl);color:#0c2363}
+.evm-g{position:absolute;top:0;height:22px;background:repeating-linear-gradient(135deg, rgba(12,35,99,.55) 0 3px, transparent 3px 6px);outline:1.5px dashed #0c2363;outline-offset:-1.5px}
+.evm-g.hi{background:repeating-linear-gradient(135deg, var(--hl) 0 3px, rgba(255,201,6,.25) 3px 6px);outline-color:var(--hl)}
+.evm-gl{display:block;width:max-content;max-width:100%;font-size:var(--t-xs);font-weight:700;color:var(--ink);line-height:1.5;margin-top:2px}
+.evm-gl.hi{color:var(--hl)}
+.evm-calc{display:flex;flex-direction:column;gap:2px;margin-top:var(--s-2);padding-top:var(--s-2);border-top:1px dashed var(--line);font-size:var(--t-s);line-height:1.55}
+.evm-calc .f{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:var(--t-s);font-weight:700;overflow-wrap:anywhere}
+.evm-calc .c b{color:var(--hl);font-variant-numeric:tabular-nums}
+.evm-calc .n{color:var(--muted);font-size:var(--t-xs)}
+/* 式：記号ごとにチップ、意味をその下に */
+.fx-line{margin:0;font-size:var(--t-l);font-weight:700;line-height:2.1;overflow-wrap:anywhere}
+.fx-s{display:inline-block;padding:0 7px;border:1.5px solid var(--hl);border-radius:3px;background:var(--soft);font-weight:700;font-size:var(--t-m);line-height:1.6;white-space:nowrap;vertical-align:baseline}
+.fx-op{white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.fx-key{margin:var(--s-2) 0 0;padding-top:var(--s-2);border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.fx-key div{display:flex;gap:var(--s-2);align-items:baseline}
+.fx-key dt{flex:none}
+.fx-key dd{margin:0;font-size:var(--t-s);line-height:1.5}
+.fx-key .fx-s{font-size:var(--t-s)}
+/* 順序：番号つきの縦の流れ */
+.steps{list-style:none;margin:0!important;padding:0!important;counter-reset:none}
+.steps li{position:relative;display:flex;gap:var(--s-3);align-items:center;min-height:36px;padding:3px 0}
+.steps li+li::before{content:"";position:absolute;left:13px;top:-9px;height:15px;width:2px;background:var(--hl);opacity:.7}
+.steps .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--hl);display:grid;place-items:center;font-family:var(--num);font-style:italic;font-weight:800;font-size:var(--t-m);line-height:1;color:var(--hl);background:var(--sess);position:relative;z-index:1}
+.steps .tx{font-size:var(--t-m);font-weight:700;line-height:1.45}
+/* 違い：この用語を起点に、似ている用語を1行ずつ */
+.df{list-style:none;margin:0!important;padding:0 0 0 var(--s-3)!important;border-left:3px solid var(--hl);display:flex;flex-direction:column;gap:var(--s-2)}
+.df li p{margin:2px 0 0;font-size:var(--t-s);line-height:1.65}
+.df .nm{display:block;font-size:var(--t-s);font-weight:700;line-height:1.5}
+.df .df-me .nm{color:var(--hl)}
+.df li.picked{margin-left:calc(-1 * var(--s-3) - 3px);padding:var(--s-2) var(--s-3);border-left:3px solid var(--ng);background:var(--ng-soft)}
+.df .tag{display:inline-block;margin-left:var(--s-2);font-size:var(--t-xs);color:#ff96a8}
+.df-later{margin:0;font-size:var(--t-s);color:var(--muted)}
+.df-later .lab{margin-right:2px}
+.pick-diff{margin-top:var(--s-2);padding:var(--s-2) var(--s-3);border-left:4px solid var(--ng);background:var(--ng-soft);border-radius:0 3px 3px 0}
+.pick-diff .lab{color:#ffc2cd}
+.pick-diff p{margin:2px 0 0}
+.pick-diff .pd-diff{font-size:var(--t-m);font-weight:700;line-height:1.6}
+.pick-diff .small.muted{color:var(--muted)}
+/* くわしく（畳む） */
+details.more{border-top:1px solid var(--line)}
+details.more>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:var(--t-s);font-weight:700;color:var(--ink);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:focus-visible,details.memo>summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+details.more>summary::before{content:"";flex:none;width:0;height:0;margin-right:var(--s-2);border-left:7px solid var(--hl);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+.more-in{display:flex;flex-direction:column;gap:var(--s-3);padding-bottom:var(--s-2)}
+details.memo summary{min-height:44px}
+.ans.aids .aid-def .ink{font-size:var(--t-m);line-height:1.8}
+/* 赤シートの下の一言 */
+.sheet.has-gist .ink.gist{font-size:var(--t-xl);font-weight:700;min-height:0;padding-bottom:0}
+.sheet.has-gist .ink.gist+.ink{padding-top:var(--s-1)}
+.flash[data-kind="def-study"] .ans{margin-top:var(--s-3)}
+.flash[data-kind="def-study"] .term{margin-top:var(--s-2)}
+.en .area{display:block;font-size:var(--t-xs);line-height:1.5}
+@media (max-height:600px){.flash[data-kind="def-study"] .study-hint{display:none}.evm-r{padding-top:2px;padding-bottom:2px}}
+.sheet .sh-lab{display:block;font-family:var(--ui);font-size:var(--t-xs);font-weight:700;color:var(--muted);line-height:1.5}
 
 /* スタンプカード（直近4週、始めた週から） */
 .stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s-1);max-width:400px}
@@ -827,7 +902,7 @@ function h(tag, attrs = {}, ...kids){
   for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
   return el;
 }
-const termLabel = t => t.abbr ? `${t.ja}（${t.abbr}）` : t.ja;
+const termLabel = t => t.abbr && !t.ja.includes(t.abbr) ? `${t.ja}（${t.abbr}）` : t.ja;   // 用語名に略語が入っていれば重ねない（例：三点見積り（PERT））
 const termNode = t => { const parts = termLabel(t).split('・'); return parts.flatMap((x, i) => i < parts.length - 1 ? [x + '・', h('wbr')] : [x]); };
 function setTab(name){ document.body.classList.remove('in-session'); document.querySelectorAll('nav.tabs button').forEach(b => { if (b.id === 'tab-'+name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
 function render(el){ view.replaceChildren(el); setBar(); window.scrollTo({top:0}); }
@@ -1076,21 +1151,137 @@ function defChoices(t){   // 意味の4択 → [{id, text}]。似た用語を優
   const right = mine;   // 正解の説明だけを伏せると、伏せ字そのものが手がかりになる。用語名と同じ語を含むひっかけを優先して選ぶことで手がかりを消す
   return shuffle([{id: t.id, text: right}, ...pick.map((o, i) => ({id: o.id, text: texts[i]}))]);
 }
-function answerBlock(t, opts = {}){   // opts.noDef: 定義は赤シートの下に出しているので省く
-  const confs = (t.confusable || []).filter(id => BY_ID[id]);
+/* ===== 解説（一言 → 図 → たとえ → 説明 → 違い → 試験での要点 → くわしく） ===== */
+// 図はデータから作る（画像・外部ライブラリなし）。EVMの用語は共通の例（万円）で棒を並べる
+const EVM_V = {BAC:1000, PV:800, EV:600, AC:750, EAC:1250};
+const EVM_NAME = {BAC:'完成時総予算', PV:'計画価値', EV:'出来高', AC:'実コスト', EAC:'完成時の見込み'};
+const EVM_FIG = {   // rows: 並べる棒、hi: この用語そのもの（黄）、op: 比べる相手（白）、gaps: 差の区間、calc: 例の計算、sub: 計算に使う指数
+  pv: {hi:['PV'], calc:'1000 × 80% = 800', note:'今日までに終える予定だった分'},
+  ev: {hi:['EV'], calc:'1000 × 60% = 600', note:'実際に終わった分を予算で数えた額'},
+  ac: {hi:['AC'], op:['EV'], note:'実際に払った額。終わった分（EV 600）より多い＝予算超過'},
+  bac: {hi:['BAC'], note:'全体の総予算。PV・EV・AC はこの中で測る'},
+  percent_complete: {hi:['EV'], op:['BAC'], calc:'1000 × 60% = 600', note:'完了率 60%'},
+  cv: {op:['EV','AC'], gaps:[{row:'AC', a:600, b:750, label:'CV −150', hi:true}], calc:'600 − 750 = −150', note:'マイナス＝予算超過'},
+  sv: {op:['EV','PV'], gaps:[{row:'PV', a:600, b:800, label:'SV −200', hi:true}], calc:'600 − 800 = −200', note:'マイナス＝遅れ'},
+  cpi: {op:['EV','AC'], calc:'600 ÷ 750 = 0.8', note:'1未満＝予算超過'},
+  spi: {op:['EV','PV'], calc:'600 ÷ 800 = 0.75', note:'1未満＝遅れ'},
+  eac: {rows:['BAC','AC','EAC'], hi:['EAC'], op:['BAC'], sub:'CPI 0.8＝600÷750', calc:'1000 ÷ 0.8 = 1250', note:'今の効率（CPI 0.8）が続く場合'},
+  etc: {rows:['BAC','AC','EAC'], op:['AC','EAC'], gaps:[{row:'EAC', a:750, b:1250, label:'ETC 500', hi:true}], calc:'1250 − 750 = 500', note:'これから先にかかる分'},
+  vac: {rows:['BAC','AC','EAC'], op:['BAC','EAC'], gaps:[{row:'EAC', a:1000, b:1250, label:'VAC −250', hi:true}], calc:'1000 − 1250 = −250', note:'マイナス＝完了時に超過の見込み'},
+  tcpi: {rows:['BAC','EV','AC'], op:['BAC'], gaps:[{row:'EV', a:600, b:1000, label:'残りの作業 400', hi:true}, {row:'AC', a:750, b:1000, label:'残りの予算 250', hi:true}], calc:'(1000 − 600) ÷ (1000 − 750) = 400 ÷ 250 = 1.6', note:'1を超える＝今後もっと効率を上げる必要'},
+  eac_atypical: {rows:['BAC','EV','AC','EAC'], v:{EAC:1150}, hi:['EAC'], op:['AC'], gaps:[{row:'EAC', a:750, b:1150, label:'残り 400'}], calc:'750 + (1000 − 600) = 1150', note:'今までの差は一時的とみて、残りは予算どおり'},
+  eac_cpi_spi: {rows:['BAC','EV','AC','EAC'], v:{EAC:1417}, hi:['EAC'], op:['AC'], gaps:[{row:'EAC', a:750, b:1417, label:'残り 400 ÷ 0.6'}], sub:'CPI 0.8＝600÷750、SPI 0.75＝600÷800', calc:'750 + 400 ÷ (0.8 × 0.75) ≈ 1417', note:'費用と日程の両方の遅れが続く場合'},
+};
+const sameText = (a, b) => normDef(a) && normDef(a) === normDef(b);
+function fmlNode(s){   // 式の文字列。括弧の中では折り返さない
+  return String(s).split(/(\([^()]*\))/).filter(Boolean).map(x => x.startsWith('(') ? h('span', {class:'nw'}, x) : x);
+}
+function evmFig(t){
+  const cf = EVM_FIG[t.id]; if (!cf) return null;
+  const V = {...EVM_V, ...(cf.v || {})}; const rows = cf.rows || ['BAC','PV','EV','AC'];
+  const max = Math.max(...rows.map(k => V[k])); const pct = x => `${(x / max * 100).toFixed(2)}%`;
+  const hi = cf.hi || [], op = cf.op || [];
+  const note = cf.note && !sameText(cf.note, t.gist) ? cf.note : null;
+  return h('figure', {class:'aid-fig evm', 'data-fig':'evm'},
+    h('div', {class:'evm-rows', style:`--bac:${pct(V.BAC)}`},
+      rows.map(k => { const gaps = (cf.gaps || []).filter(g => g.row === k);
+        const cls = hi.includes(k) ? ' hi' : op.includes(k) ? ' op' : '';
+        return h('div', {class:'evm-r' + cls, 'data-row':k},
+          h('div', {class:'evm-k'}, h('b', {}, k), h('span', {}, EVM_NAME[k])),
+          h('div', {class:'evm-c'},
+            h('div', {class:'evm-t'},
+              h('i', {class:'evm-b', style:`width:${pct(V[k])}`}, String(V[k])),
+              gaps.map(g => h('i', {class:'evm-g' + (g.hi ? ' hi' : ''), style:`left:${pct(g.a)};width:${pct(g.b - g.a)}`, 'aria-hidden':'true'}))),
+            gaps.map(g => h('span', {class:'evm-gl' + (g.hi ? ' hi' : ''), style: g.b / max > 0.62 ? 'margin-left:auto;text-align:right' : `margin-left:${pct(g.a)}`}, g.label))));
+      })),
+    h('figcaption', {class:'evm-calc'}, t.formula ? h('b', {class:'f'}, fmlNode(t.formula)) : null,
+      cf.sub ? h('span', {class:'n'}, cf.sub) : null,
+      cf.calc ? h('span', {class:'c'}, '例（万円）：', h('b', {}, fmlNode(cf.calc))) : h('span', {class:'n'}, '例（万円）：総予算 1000'),
+      note ? h('span', {class:'n'}, note) : null));
+}
+const validParts = t => Array.isArray(t.parts) ? t.parts.filter(p => p && typeof p.sym === 'string' && p.sym.trim() && typeof p.label === 'string') : [];
+const validSteps = t => Array.isArray(t.steps) ? t.steps.filter(s => typeof s === 'string' && s.trim()) : [];
+const diffOf = (t, c) => { const own = t.diff && typeof t.diff === 'object' ? t.diff[c] : null; if (typeof own === 'string' && own.trim()) return own;
+  const o = BY_ID[c]; const back = o && o.diff && typeof o.diff === 'object' ? o.diff[t.id] : null; return typeof back === 'string' && back.trim() ? back : null; };   // 相手の側にだけ書いてあれば、それを使う
+function fxTokens(formula, parts){   // 式を記号とそれ以外に分ける（空白はそのまま）。英字の記号は前後が英字でないときだけ
+  const syms = parts.map(p => p.sym).sort((a,b) => b.length - a.length); const out = []; let buf = '';
+  const isW = c => /[A-Za-z]/.test(c || '');
+  for (let i = 0; i < formula.length;){
+    const s = syms.find(s => formula.startsWith(s, i) && !(isW(s[0]) && (isW(formula[i-1]) || isW(formula[i+s.length]))));
+    if (s){ if (buf) out.push({op: buf}); buf = ''; out.push({sym: s}); i += s.length; }
+    else { buf += formula[i]; i++; }
+  }
+  if (buf) out.push({op: buf});
+  return out;
+}
+function formulaFig(t){   // 式は1行の文として流し（記号はチップ、括弧の中は折り返さない）、その下に記号ごとの意味を並べる
+  const parts = validParts(t); if (!t.formula || !parts.length) return null;
+  const toks = fxTokens(t.formula, parts);
+  const line = h('p', {class:'fx-line', 'aria-label': t.formula}); let cur = line; let depth = 0;
+  for (const x of toks){
+    if (x.sym){ cur.append(h('span', {class:'fx-s'}, x.sym)); continue; }
+    for (const ch of x.op){
+      if (ch === '('){ if (depth++ === 0){ const g = h('span', {class:'nw'}); line.append(g); cur = g; } cur.append(ch); }
+      else if (ch === ')'){ cur.append(ch); if (depth > 0 && --depth === 0) cur = line; }
+      else cur.append(ch);
+    }
+  }
+  const used = [...new Set(toks.filter(x => x.sym).map(x => x.sym))];
+  const keys = [...used.map(sym => parts.find(p => p.sym === sym)), ...parts.filter(p => !used.includes(p.sym))];
+  return h('figure', {class:'aid-fig fx', 'data-fig':'formula'}, line,
+    h('dl', {class:'fx-key'}, keys.map(p => h('div', {}, h('dt', {}, h('span', {class:'fx-s'}, p.sym)), h('dd', {}, p.label)))));
+}
+function stepsFig(t){
+  const st = validSteps(t); if (st.length < 2) return null;
+  return h('figure', {class:'aid-fig'}, h('ol', {class:'steps', 'data-fig':'steps'}, st.map((s, i) => h('li', {}, h('span', {class:'n', 'aria-hidden':'true'}, String(i + 1)), h('span', {class:'tx'}, s)))));
+}
+const learned = id => Object.values(S.cards).some(r => r.note === id && r.fsrs && r.fsrs.state > 0);   // 一度でも評価した語
+function diffList(t, ids, pick){
+  if (!ids.length) return null;
+  return h('div', {class:'aid aid-diff'}, h('div', {class:'lab'}, '似ている用語との違い'),
+    h('ul', {class:'df', 'data-fig':'diff'},
+      h('li', {class:'df-me'}, h('span', {class:'nm'}, termLabel(t))),
+      ids.map(id => h('li', {class: id === pick ? 'picked' : null, 'data-id': id}, h('span', {class:'nm'}, termLabel(BY_ID[id]), id === pick ? h('span', {class:'tag'}, 'あなたが選んだ語') : null), h('p', {}, diffOf(t, id))))));
+}
+const hasAids = t => !!((typeof t.gist === 'string' && t.gist) || (typeof t.analogy === 'string' && t.analogy) || validSteps(t).length || validParts(t).length || (t.confusable || []).some(c => BY_ID[c] && diffOf(t, c)));
+function answerBlock(t, opts = {}){
+  // opts.noDef: 説明は別の場所（赤シートの下・正解の選択肢）に出している／noGist: 一言も赤シートの下／showTerm・showEn: 用語名・英語
+  // opts.pick: 選んだ（間違えた）語。違いの一覧でその行を強調／skip: 違いの一覧・似ている用語から省く語（上に出したもの）
+  // opts.study: 初めて覚える画面。まだ習っていない相手は名前だけ／brief: 慣れた語の正解。一言・説明・要点だけ見せ、ほかは「くわしく」に
+  const skip = opts.skip || [];
+  const confs = (t.confusable || []).filter(id => BY_ID[id] && !skip.includes(id));
   const memo = S.memos[t.id] || '';
   const ta = h('textarea', {id:'memo-'+t.id, placeholder:'例：前の案件の○○がこれに当たる'}); ta.value = memo;
   ta.addEventListener('change', () => saveMemo(t.id, ta.value.trim()));
-  return h('div', {class:'ans'},
+  const aids = hasAids(t);
+  const fig = evmFig(t) || formulaFig(t) || stepsFig(t);
+  const formulaShown = !!fig && (fig.dataset.fig === 'formula' || fig.dataset.fig === 'evm');
+  const def = opts.noDef ? null : h('div', {class:'aid-def'}, h('div', {class:'lab'}, '説明'), h('p', {class:'ink'}, t.definition));
+  const formula = t.formula && !formulaShown ? h('div', {}, h('span', {class:'formula'}, fmlNode(t.formula))) : null;
+  const point = t.point ? h('div', {class:'point'}, h('div', {class:'lab'}, '試験での要点'), h('p', {}, t.point)) : null;
+  const ex = (t.examples||[]).length ? h('div', {}, h('div', {class:'lab'}, '具体例'), h('ul', {}, t.examples.map(x => h('li', {}, x)))) : null;
+  const withDiff = confs.filter(id => diffOf(t, id));
+  const later = opts.study ? withDiff.filter(id => !learned(id)) : [];
+  const diffIds = withDiff.filter(id => !later.includes(id));
+  const diff = diffList(t, diffIds, opts.pick);
+  const laterRow = later.length ? h('p', {class:'df-later'}, h('span', {class:'lab'}, 'あとで比べる語：'), later.map(id => termLabel(BY_ID[id])).join('・')) : null;
+  const otherConfs = confs.filter(id => !withDiff.includes(id));
+  const confRow = otherConfs.length ? h('div', {class:'confs'}, h('div', {class:'lab'}, withDiff.length ? 'ほかに似ている用語' : '混同に注意'), h('div', {class:'row', style:'gap:6px'}, otherConfs.map(id => h('span', {class:'chip g'}, termLabel(BY_ID[id]))))) : null;
+  const memoEl = h('details', {class:'memo', open: memo ? true : null}, h('summary', {}, '自分の実務では？（メモ）'), ta);
+  const head = [
     opts.showTerm ? h('div', {}, h('div', {class:'term', style:'margin-top:0'}, termNode(t)), h('div', {class:'en'}, t.en)) : null,
-    opts.showEn ? h('div', {class:'en'}, t.en) : null,
-    opts.noDef ? null : h('div', {}, h('div', {class:'lab'}, '定義'), h('p', {class:'ink'}, t.definition)),
-    t.formula ? h('div', {}, h('span', {class:'formula'}, t.formula)) : null,
-    t.point ? h('div', {class:'point'}, h('div', {class:'lab'}, '試験での要点'), h('p', {}, t.point)) : null,
-    (t.examples||[]).length ? h('div', {}, h('div', {class:'lab'}, '具体例'), h('ul', {}, t.examples.map(x => h('li', {}, x)))) : null,
-    confs.length ? h('div', {}, h('div', {class:'lab'}, '混同に注意'), h('div', {class:'row', style:'gap:6px'}, confs.map(id => h('span', {class:'chip g'}, termLabel(BY_ID[id]))))) : null,
-    h('details', {class:'memo', open: memo ? true : null}, h('summary', {}, '自分の実務では？（メモ）'), ta),
-  );
+    opts.showEn ? h('div', {class:'en'}, t.en) : null];
+  if (!aids)   // 追加の項目がない語：今までどおりの並び（図があれば式の代わりに出す）。畳まない
+    return h('div', {class:'ans'}, head, def, fig, formula, point, ex, confRow, memoEl);
+  const gist = typeof t.gist === 'string' && t.gist && !opts.noGist ? h('div', {class:'aid aid-gist'}, h('div', {class:'lab'}, '一言で'), h('p', {}, h('span', {class:'mk'}, t.gist))) : null;
+  const ana = typeof t.analogy === 'string' && t.analogy ? h('div', {class:'aid aid-ana'}, h('div', {class:'lab'}, 'たとえ'), h('p', {}, t.analogy)) : null;
+  const moreBox = (items, labs) => { const m = items.map((x, i) => x ? labs[i] : null).filter(Boolean); items = items.filter(Boolean);
+    return items.length ? h('details', {class:'more'}, h('summary', {}, `くわしく（${[...new Set(m)].join('・')}）`), h('div', {class:'more-in'}, items)) : null; };
+  if (opts.brief)   // 慣れた語の正解：短く
+    return h('div', {class:'ans aids brief'}, head, gist, def, point,
+      moreBox([fig, ana, diff, laterRow, confRow, formula, ex], ['図', 'たとえ', '違い', '違い', '似ている用語', '式', '具体例']), memoEl);
+  return h('div', {class:'ans aids'}, head, gist, fig, ana, def, diff, laterRow, confRow, point,
+    moreBox([formula, ex], ['式', '具体例']), memoEl);
 }
 function renderCard(rec, ctx){
   const t = BY_ID[rec.note]; const shownAt = performance.now();
@@ -1098,7 +1289,8 @@ function renderCard(rec, ctx){
   const choice = !study && rec.kind === 'def' && useChoice(rec);
   const remain = Math.max(0, sess.startTotal - sess.done);
   const kindChip = h('span', {class:'chip'}, study ? '意味を覚える' : choice ? '意味を選ぶ' : KIND_JA[rec.kind]);
-  const aux = [h('span', {class:'chip g'}, `${DOMAIN_JA[t.domain]}・${t.area}`), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null];
+  const area = `${DOMAIN_JA[t.domain]}・${t.area}`;
+  const aux = [study ? null : h('span', {class:'chip g'}, area), ctx.isNew ? h('span', {class:'chip ok'}, '新しい') : null, ctx.early ? h('span', {class:'chip g'}, '前倒し') : null];
   const head = h('div', {},
     h('div', {class:'progress', role:'progressbar', 'aria-label':'このセッションの進み具合', 'aria-valuemin':'0', 'aria-valuemax':'100', 'aria-valuenow': String(Math.round(Math.min(100, sess.done / (sess.done + Math.max(1, remain)) * 100)))}, h('i', {style:`width:${Math.min(100, sess.done / (sess.done + Math.max(1, remain)) * 100)}%`})),
     h('div', {class:'qhead'},
@@ -1133,6 +1325,15 @@ function renderCard(rec, ctx){
   };
   const suggestFromConf = c => c === 1 ? 1 : 3;   // 「わからない」なら「もう一度」をすすめる
   const labStyle = 'font-size:12px;font-weight:700;color:var(--muted)';
+  const mature = rec.fsrs && rec.fsrs.state === 2 && rec.fsrs.stability >= SCAFFOLD_DAYS;   // 慣れた語：正解なら解説を短く
+  const pickBox = (id, choiceQ) => {   // 選んだ（間違えた）語との違い。判定のすぐ下に出す
+    const o = BY_ID[id]; const d = diffOf(t, id);
+    return h('div', {class:'pick-diff'},
+      h('div', {class:'lab'}, choiceQ ? `選んだ説明は「${termLabel(o)}」のもの` : `選んだ「${termLabel(o)}」は`),
+      d ? h('p', {class:'pd-diff'}, d) : null,
+      choiceQ ? (d ? null : o.point ? h('p', {class:'small'}, o.point) : null)
+              : [h('p', {class:'small'}, o.definition), !d && o.point ? h('p', {class:'small muted'}, o.point) : null]);
+  };
 
   // 意味の4択。fromRecall: 思い出す式で「思い出せない」を押して来たとき（正解でも「ギリギリ」まで）
   const runChoice = fromRecall => {
@@ -1160,25 +1361,25 @@ function renderCard(rec, ctx){
       const ok = pick === t.id; const quick = pickAt - optsAt < 6000;
       const no = id => ids.indexOf(id) + 1;
       btns.forEach((b, i) => { b.disabled = true; b.style.opacity = 1; b.classList.remove('sel'); b.removeAttribute('aria-pressed');
-        if (ids[i] === t.id) b.classList.add('right'); else if (ids[i] === pick) b.classList.add('wrong');
+        if (ids[i] === t.id){ b.classList.add('right'); const tx = b.querySelector('.tx'); if (tx && tx.firstChild) tx.firstChild.nodeValue = t.definition; }   // 答えたあとは正解の伏せ字を外す
+        else if (ids[i] === pick) b.classList.add('wrong');
         b.lastChild.append(h('span', {class:'who'}, ids[i] === t.id ? '正解' : `${termLabel(BY_ID[ids[i]])}の説明`)); });
       // 正誤は選択肢のすぐ上に。自分の答えと正解を、戻らずに見比べられる
       const head = h('div', {class:'vline'},
         h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:0', tabindex:'-1'}, ok ? `正解：${no(t.id)}番` : '不正解'),
-        ok ? null : h('p', {class:'small', style:'margin:2px 0 0;font-weight:700'}, h('span', {style:'display:block'}, `あなた：${no(pick)}番（${termLabel(BY_ID[pick])}の説明）`), h('span', {style:'display:block'}, `正解：${no(t.id)}番`)));
+        ok ? null : h('p', {class:'small', style:'margin:2px 0 0;font-weight:700'}, h('span', {style:'display:block'}, `あなた：${no(pick)}番（${termLabel(BY_ID[pick])}の説明）`), h('span', {style:'display:block'}, `正解：${no(t.id)}番`)),
+        ok ? null : pickBox(pick, true));
       hint.replaceWith(head);
       // 取り違えの見比べ：選んだ誤答を先に、選択肢の中の似ている用語を合わせて2つまで
       const near = id => (t.confusable || []).includes(id) || (BY_ID[id].confusable || []).includes(t.id);
-      const cmp = [...(ok ? [] : [pick]), ...ids.filter(id => id !== t.id && id !== pick && near(id))].slice(0, 2);
-      const wrongT = !ok ? BY_ID[pick] : null;
+      const cmp = ids.filter(id => id !== t.id && id !== pick && near(id) && !diffOf(t, id)).slice(0, 2);   // 選んだ語は判定のすぐ下に。違いの一覧に出る相手はここでは繰り返さない
+      const brief = ok && !fromRecall && mature;
       confArea.replaceChildren(...[
         !ok && c === 3 ? h('p', {class:'small', style:'margin:12px 0 0'}, '自信があったのに違った問題は、ここで覚え直すと特に残りやすいです。もう一度出します。') : null,
         cmp.length ? h('div', {class:'other contrast', style:'margin-top:12px'},
           cmp.map(id => { const o = BY_ID[id];
-            return id === pick ? h('div', {}, h('p', {style:'margin:0;font-weight:700'}, `選んだ説明は「${termLabel(o)}」のものです。`), o.point ? h('p', {class:'small', style:'margin:2px 0 0'}, o.point) : null)
-              : h('p', {class:'small', style:'margin:6px 0 0'}, h('span', {style:labStyle}, '似ている用語：'), h('b', {}, termLabel(o)), ' ― ', o.point || o.definition); })) : null,
-        h('div', {style:'margin-top:12px'}, h('div', {style:labStyle}, `「${termLabel(t)}」の説明`), h('p', {class:'ink', style:'margin:2px 0 0'}, t.definition)),
-        answerBlock(t, {noDef: true})].filter(Boolean));   // null をそのまま渡すと「null」と表示される
+            return h('p', {class:'small', style:'margin:6px 0 0'}, h('span', {style:labStyle}, '似ている用語：'), h('b', {}, termLabel(o)), ' ― ', o.point || o.definition); })) : null,
+        answerBlock(t, {noDef: true, pick: ok ? null : pick, skip: cmp, brief})].filter(Boolean));   // 説明は正解の選択肢に出ている。null をそのまま渡すと「null」と表示される
       gradeAt = new Date();
       if (!ok) setBar(oneButton(1, null, `次へ（${previews(rec, gradeAt)[1]}後にもう一度出ます）`));
       else if (fromRecall || c === 1)   // 思い出せずに4択で当てた／自信なしで当てた：当て推量かもしれないので「ギリギリ」だけ
@@ -1197,10 +1398,9 @@ function renderCard(rec, ctx){
 
   if (study){
     // 初めての語：用語と説明（式・要点・例）を読んで覚える。1分後に確かめる
-    box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en),
-      h('p', {class:'hint'}, '初めての用語です。説明を読んで、意味をつかんでください。'),
-      h('div', {style:'margin-top:12px'}, h('div', {style:labStyle}, '説明'), h('p', {class:'ink', style:'margin:2px 0 0'}, t.definition)),
-      answerBlock(t, {noDef: true}));
+    box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en, h('span', {class:'area'}, area)),
+      h('p', {class:'hint study-hint'}, hasAids(t) ? '初めての用語です。まず一言と図で。' : '初めての用語です。説明を読んで、意味をつかんでください。'),
+      answerBlock(t, {study: true}));
     gradeAt = new Date();
     setBar(oneButton(1, null, `次へ（${previews(rec, gradeAt)[1]}後に${defMode() === 'recall' ? '確かめます' : '4択で確かめます'}）`));
   } else if (choice){
@@ -1210,10 +1410,13 @@ function renderCard(rec, ctx){
   } else if (rec.kind === 'def' || rec.kind === 'rev'){
     // 答えは赤シートの下。自信を選ぶとシートがめくれる
     const inkEl = h('p', {class: rec.kind === 'def' ? 'ink' : 'ink t', 'aria-hidden':'true'}, rec.kind === 'def' ? t.definition : termLabel(t));
-    const sheet = h('div', {class:'sheet'}, inkEl, h('span', {class:'lab', 'aria-hidden':'true'}, '赤シート'));
+    const gistEl = rec.kind === 'def' && typeof t.gist === 'string' && t.gist ? h('p', {class:'ink gist', 'aria-hidden':'true'}, h('span', {class:'sh-lab'}, '一言'), t.gist) : null;   // 一言も答えなので赤シートの下に
+    if (gistEl) inkEl.prepend(h('span', {class:'sh-lab'}, '説明'));
+    const sheet = h('div', {class:'sheet' + (gistEl ? ' has-gist' : '')}, gistEl, inkEl, h('span', {class:'lab', 'aria-hidden':'true'}, '赤シート'));
     let recallHint;
     if (rec.kind === 'def'){
-      recallHint = h('p', {class:'hint'}, t.formula ? '定義と式を頭の中で言ってから、自信の度合いを選んでください。' : '定義を頭の中で言ってから、自信の度合いを選んでください。');
+      recallHint = h('p', {class:'hint'}, gistEl ? `まず一言、次に定義の要点${t.formula ? 'と式' : ''}まで言えるか、頭の中で言ってから自信の度合いを選んでください。`
+        : t.formula ? '定義と式を頭の中で言ってから、自信の度合いを選んでください。' : '定義を頭の中で言ってから、自信の度合いを選んでください。');
       box.append(h('h1', {class:'term'}, termNode(t)), h('div', {class:'en'}, t.en), recallHint, sheet);
     } else {
       box.append(h('p', {class:'prompt'}, maskTerm(t.definition, t)),
@@ -1227,9 +1430,9 @@ function renderCard(rec, ctx){
       rec.kind === 'def' ? h('button', {class:'btn link wide', id:'to-choice', style:'margin-top:2px;min-height:44px', onclick: toChoice}, '思い出せない → 4択で答える') : null);
     const reveal = c => {
       conf = c; ms = Math.round(performance.now() - shownAt);
-      sheet.classList.add('lift'); inkEl.removeAttribute('aria-hidden');
-      box.append(h('p', {class:'small muted', style:'margin:12px 0 0'}, `回答前の自信：${CONF_JA[c]}`), answerBlock(t, {noDef: true, showEn: rec.kind === 'rev'}));
-      setBar(gradeRow(suggestFromConf(c), [1,2,3,4], '思い出せた度合いを選んでください。'));
+      sheet.classList.add('lift'); inkEl.removeAttribute('aria-hidden'); if (gistEl) gistEl.removeAttribute('aria-hidden');
+      box.append(h('p', {class:'small muted', style:'margin:12px 0 0'}, `回答前の自信：${CONF_JA[c]}`), answerBlock(t, {noDef: true, noGist: !!gistEl, showEn: rec.kind === 'rev', brief: mature}));
+      setBar(gradeRow(suggestFromConf(c), [1,2,3,4], gistEl ? '目安：一言だけ＝ギリギリ／定義の要点まで＝思い出せた' : '思い出せた度合いを選んでください。'));
       inkEl.tabIndex = -1; inkEl.focus({preventScroll: true});
     };
   } else {
@@ -1254,8 +1457,8 @@ function renderCard(rec, ctx){
       confArea.replaceChildren(...[
         h('p', {class:`verdict ${ok ? 'ok' : 'ng'}`, style:'margin:14px 0 0', tabindex:'-1'}, ok ? '正解' : `不正解：正しくは「${termLabel(t)}」`),
         !ok && c === 3 ? h('p', {class:'small', style:'margin:4px 0 0'}, '自信を持って間違えた問題は、訂正後に特に定着しやすい種類です。10分後と明日にもう一度出します。') : null,
-        answerBlock(t, {showTerm:true}),
-        wrongT ? h('div', {class:'other'}, h('div', {class:'lab', style:'font-size:12px;font-weight:700;color:var(--muted)'}, `選んだ「${termLabel(wrongT)}」は`), h('p', {style:'margin:2px 0 0'}, wrongT.definition), wrongT.point ? h('p', {class:'small muted', style:'margin:4px 0 0'}, wrongT.point) : null) : null].filter(Boolean));
+        wrongT ? pickBox(pick, false) : null,   // 選んだ語は判定のすぐ下に（違いの一覧からは省く）
+        answerBlock(t, {showTerm:true, skip: wrongT && diffOf(t, pick) ? [pick] : []})].filter(Boolean));
       setBar(ok ? gradeRow(suggestFromConf(c), [2,3,4], '正解でした。思い出すのにかかった手間を選んでください。')
                 : h('button', {class:'btn primary wide', onclick:() => finish(1, pick)}, '次へ（10分後と明日にもう一度出ます）'));
       const vd = confArea.querySelector('.verdict'); if (vd) vd.focus({preventScroll: true});

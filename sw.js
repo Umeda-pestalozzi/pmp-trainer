@@ -1,5 +1,5 @@
-// 版: 065ce4a4f3（中身が変わると版も変わり、古い保存分を入れ替える）
-const CACHE = 'pmp-065ce4a4f3';
+// 版: d228078eb0（中身が変わると版も変わり、古い保存分を入れ替える）
+const CACHE = 'pmp-d228078eb0';
 const FONTS = 'pmp-fonts-v1';
 const FILES = ["./", "index.html", "terms.json", "fsrs.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 const TYPES = {'': 'text/html', 'index.html': 'text/html', 'terms.json': 'json', 'fsrs.js': 'javascript', 'manifest.webmanifest': 'json', 'icon-180.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png'};
