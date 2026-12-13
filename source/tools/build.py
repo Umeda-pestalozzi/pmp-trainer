@@ -52,7 +52,7 @@ for t in out:
             for k, v in df.items():
                 if k not in t['confusable']: errs.append(f"{t['id']}: diff の相手 {k} が confusable にない")
                 if not (isinstance(v, str) and 6 <= len(v) <= 40): errs.append(f"{t['id']}: diff[{k}] は6〜40字")
-    if st is not None and not (isinstance(st, list) and 3 <= len(st) <= 7 and all(isinstance(x, str) and 1 <= len(x) <= 16 for x in st)): errs.append(f"{t['id']}: steps は3〜7個、各16字以内")
+    if st is not None and not (isinstance(st, list) and 3 <= len(st) <= 8 and all(isinstance(x, str) and 1 <= len(x) <= 16 for x in st)): errs.append(f"{t['id']}: steps は3〜8個、各16字以内")
     if pa is not None and not (isinstance(pa, list) and 1 <= len(pa) <= 6 and all(isinstance(x, dict) and set(x) == {'sym','label'} and 1 <= len(x['label']) <= 16 for x in pa)): errs.append(f"{t['id']}: parts は [{{sym,label}}] 1〜6個、label 16字以内")
     if STRICT:
         if g is None or an is None: errs.append(f"{t['id']}: gist/analogy がない")

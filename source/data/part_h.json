@@ -21,7 +21,12 @@
   "situation": "2001年、軽量な開発手法の提唱者たちが集まり、文書や計画を否定はしないが、人どうしの対話や動く成果物、顧客との協働、変化への対応をより重んじるという4項目の価値観を表明した。",
   "confusable": [
    "agile_principles"
-  ]
+  ],
+  "gist": "アジャイルが大事にする4つの価値観",
+  "analogy": "家族で決めた「家のモットー」4か条。細かいルールでなく、迷ったときの優先順位を示す",
+  "diff": {
+   "agile_principles": "宣言は4つの価値観、原則はそれを行動に落とした12項目"
+  }
  },
  {
   "id": "agile_principles",
@@ -47,7 +52,13 @@
   "confusable": [
    "agile_manifesto",
    "sustainable_pace"
-  ]
+  ],
+  "gist": "4つの価値観を行動にした12の指針",
+  "analogy": "家のモットーを「毎週末に家族会議」など具体的な約束事に書き下したもの",
+  "diff": {
+   "agile_manifesto": "原則は具体的な12の行動指針、宣言は大もとの4つの価値観",
+   "sustainable_pace": "原則は12項目の全体、持続可能なペースはその中の1項目"
+  }
  },
  {
   "id": "predictive_approach",
@@ -73,7 +84,13 @@
   "confusable": [
    "adaptive_approach",
    "hybrid_approach"
-  ]
+  ],
+  "gist": "最初に全部決めて計画どおり進める",
+  "analogy": "設計図を完成させてから着工する注文住宅。途中の間取り変更は手続きと費用がかかる",
+  "diff": {
+   "adaptive_approach": "予測型は最初に計画を固める、適応型は作りながら見直す",
+   "hybrid_approach": "予測型は全体を一つの進め方で、ハイブリッドは部分ごとに使い分け"
+  }
  },
  {
   "id": "adaptive_approach",
@@ -100,7 +117,14 @@
    "predictive_approach",
    "hybrid_approach",
    "empiricism"
-  ]
+  ],
+  "gist": "短い周期で作っては見直す進め方",
+  "analogy": "味見しながら味付けを調整する料理。レシピは目安で、食べる人の反応で変える",
+  "diff": {
+   "predictive_approach": "適応型は途中で計画を見直す前提、予測型は最初に固める",
+   "hybrid_approach": "適応型は全体を短い周期で回す、ハイブリッドは部分的に組み合わせる",
+   "empiricism": "適応型はプロジェクトの進め方、経験主義はその土台となる考え方"
+  }
  },
  {
   "id": "hybrid_approach",
@@ -127,7 +151,14 @@
    "predictive_approach",
    "adaptive_approach",
    "suitability_filter"
-  ]
+  ],
+  "gist": "予測型と適応型のいいとこ取り",
+  "analogy": "家の基礎と構造は設計図どおり、内装は住みながら決めていく家づくり",
+  "diff": {
+   "predictive_approach": "ハイブリッドは部分で使い分け、予測型は全体を計画どおりに",
+   "adaptive_approach": "ハイブリッドは一部に予測型を残す、適応型は全体を反復で進める",
+   "suitability_filter": "ハイブリッドは進め方そのもの、適合性評価はどれが合うか選ぶ道具"
+  }
  },
  {
   "id": "iterative",
@@ -153,7 +184,13 @@
   "confusable": [
    "incremental",
    "prototype"
-  ]
+  ],
+  "gist": "同じものを繰り返し作り直して磨く",
+  "analogy": "下書き、清書、推敲と同じ絵を何度も描き直して完成度を上げていくこと",
+  "diff": {
+   "incremental": "反復型は同じものを磨く、漸進型は使える部分を足していく",
+   "prototype": "反復型は進め方、プロトタイプは確認用に作る試作品そのもの"
+  }
  },
  {
   "id": "incremental",
@@ -180,7 +217,13 @@
   "confusable": [
    "iterative",
    "increment"
-  ]
+  ],
+  "gist": "使える部分から少しずつ足して届ける",
+  "analogy": "家具を一部屋ずつそろえ、そろった部屋から暮らし始める引っ越し",
+  "diff": {
+   "iterative": "漸進型は完成部分を追加する、反復型は同じものを作り直して磨く",
+   "increment": "漸進型は進め方、インクリメントは届ける一つひとつの成果物"
+  }
  },
  {
   "id": "scrum",
@@ -204,7 +247,14 @@
    "kanban",
    "xp",
    "empiricism"
-  ]
+  ],
+  "gist": "固定期間を繰り返すアジャイルの枠組み",
+  "analogy": "毎月同じ流れで「計画・実行・発表・反省会」を回す部活動の年間運営",
+  "diff": {
+   "kanban": "スクラムは固定期間と役割がある、カンバンは流れを管理し期間を固定しない",
+   "xp": "スクラムは進め方の枠組み、XPはペア作業など技術的な実践が中心",
+   "empiricism": "スクラムは具体的な枠組み、経験主義はその土台となる考え方"
+  }
  },
  {
   "id": "scrum_team",
@@ -230,7 +280,14 @@
    "developers",
    "cross_functional_team",
    "self_managing_team"
-  ]
+  ],
+  "gist": "PO・SM・開発者からなる一つのチーム",
+  "analogy": "監督1人、キャプテン1人、選手数人の上下のない少人数スポーツチーム",
+  "diff": {
+   "developers": "スクラムチームはPOとSMを含む全体、開発者はその中の作る人たち",
+   "cross_functional_team": "スクラムチームは役割の決まった構成、機能横断型はスキルがそろう性質",
+   "self_managing_team": "スクラムチームは構成の名前、自己管理型はチームの働き方の性質"
+  }
  },
  {
   "id": "developers",
@@ -257,7 +314,14 @@
    "product_owner",
    "scrum_master",
    "scrum_team"
-  ]
+  ],
+  "gist": "各スプリントで成果物を作る人たち",
+  "analogy": "家を建てる大工・電気工・設計士の集まり。肩書きを問わず手を動かす職人たち",
+  "diff": {
+   "product_owner": "開発者はどう作るかを決める、POは何をどの順に作るかを決める",
+   "scrum_master": "開発者は成果物を作る、SMはスクラムがうまく回るよう支援する",
+   "scrum_team": "開発者はチームの一部、スクラムチームはPOとSMも含めた全体"
+  }
  },
  {
   "id": "sprint",
@@ -283,7 +347,14 @@
    "timebox",
    "sprint_cancellation",
    "release_planning"
-  ]
+  ],
+  "gist": "1か月以内の固定期間の開発サイクル",
+  "analogy": "毎月の締め切りがある連載漫画。締め切りは動かさず、月ごとに1話仕上げる",
+  "diff": {
+   "timebox": "スプリントはスクラムの具体的なイベント、タイムボックスは期間を区切る考え方",
+   "sprint_cancellation": "スプリントは通常の周期、中止はゴールが無意味になった時の打ち切り",
+   "release_planning": "スプリントは1回の短い周期、リリース計画は複数スプリント分の計画"
+  }
  },
  {
   "id": "sprint_planning",
@@ -310,7 +381,14 @@
    "sprint_goal",
    "sprint_backlog",
    "release_planning"
-  ]
+  ],
+  "gist": "スプリントの最初にやることを決める会",
+  "analogy": "旅行初日の朝の作戦会議。今日の目的、行く場所、回り方を全員で決める",
+  "diff": {
+   "sprint_goal": "プランニングは決める場、スプリントゴールはそこで決まる目的",
+   "sprint_backlog": "プランニングは決める場、スプリントバックログはその成果物",
+   "release_planning": "スプリントプランニングは1スプリント分、リリース計画は複数スプリント分"
+  }
  },
  {
   "id": "sprint_goal",
@@ -336,7 +414,14 @@
    "product_goal",
    "sprint_backlog",
    "definition_of_done"
-  ]
+  ],
+  "gist": "今回のスプリントでめざす一つの目的",
+  "analogy": "旅行の「今日は寺を3つ回る」という目標。回る順や道は当日変わってもよい",
+  "diff": {
+   "product_goal": "スプリントゴールは今回の目的、プロダクトゴールは長期の目標",
+   "sprint_backlog": "ゴールは目的、スプリントバックログは目的のための作業リスト",
+   "definition_of_done": "ゴールは今回めざす目的、完成の定義は毎回守る品質基準"
+  }
  },
  {
   "id": "product_goal",
@@ -362,7 +447,14 @@
    "sprint_goal",
    "product_roadmap",
    "product_backlog"
-  ]
+  ],
+  "gist": "プロダクトがめざす長期の目標",
+  "analogy": "「3年後にフルマラソン完走」という目標。毎月の練習目標はそこへの一歩",
+  "diff": {
+   "sprint_goal": "プロダクトゴールは長期の目標、スプリントゴールは今回の一歩",
+   "product_roadmap": "ゴールはめざす状態、ロードマップはいつ何を届けるかの大まかな計画",
+   "product_backlog": "ゴールは目標、バックログは目標に向けてやることの一覧"
+  }
  },
  {
   "id": "increment",
@@ -388,7 +480,14 @@
    "definition_of_done",
    "incremental",
    "mvp"
-  ]
+  ],
+  "gist": "完成の定義を満たした使える成果",
+  "analogy": "毎回積み上げるレゴのブロック。きちんとはまったものだけが作品の一部になる",
+  "diff": {
+   "definition_of_done": "インクリメントは成果物、完成の定義はそれと認める品質基準",
+   "incremental": "インクリメントは成果物そのもの、漸進型はそれを足していく進め方",
+   "mvp": "インクリメントは毎回の完成分、MVPは仮説検証用の最小の製品"
+  }
  },
  {
   "id": "backlog_refinement",
@@ -416,7 +515,14 @@
    "product_backlog",
    "definition_of_ready",
    "sprint_planning"
-  ]
+  ],
+  "gist": "バックログ項目を着手できる状態に整える",
+  "analogy": "料理の下ごしらえ。食材を切り分け、量を確かめ、使う順に並べておく",
+  "diff": {
+   "product_backlog": "リファインメントは整える活動、プロダクトバックログは整える対象",
+   "definition_of_ready": "リファインメントは整える活動、準備完了の定義は整った状態の条件",
+   "sprint_planning": "リファインメントは常に行う準備、プランニングは開始時のイベント"
+  }
  },
  {
   "id": "empiricism",
@@ -441,7 +547,13 @@
   "confusable": [
    "adaptive_approach",
    "scrum"
-  ]
+  ],
+  "gist": "見て確かめた事実で判断する考え方",
+  "analogy": "天気予報より窓の外を見て傘を持つか決める。実際の様子を見て行動を変える",
+  "diff": {
+   "adaptive_approach": "経験主義は土台の考え方、適応型はそれを生かした進め方",
+   "scrum": "経験主義は考え方、スクラムはそれを実践する具体的な枠組み"
+  }
  },
  {
   "id": "self_managing_team",
@@ -468,7 +580,14 @@
    "cross_functional_team",
    "servant_leadership",
    "scrum_team"
-  ]
+  ],
+  "gist": "誰が何をどうやるかを自分たちで決める",
+  "analogy": "文化祭の出し物で、先生に割り振られず生徒たちで役割と段取りを決めるクラス",
+  "diff": {
+   "cross_functional_team": "自己管理型は決め方の性質、機能横断型は必要なスキルがそろう性質",
+   "servant_leadership": "自己管理型はチームの性質、サーバントはそれを支えるリーダーの姿勢",
+   "scrum_team": "自己管理型は性質の名前、スクラムチームは役割の決まった構成"
+  }
  },
  {
   "id": "cross_functional_team",
@@ -494,7 +613,14 @@
    "self_managing_team",
    "t_shaped",
    "scrum_team"
-  ]
+  ],
+  "gist": "必要なスキルがチーム内にそろっている",
+  "analogy": "設計・大工・電気・水道の職人が一つの班にいて、他社を待たず家を建てられる工務店",
+  "diff": {
+   "self_managing_team": "機能横断型はスキルの揃い方、自己管理型は物事の決め方",
+   "t_shaped": "機能横断型はチームの性質、T字型は個人のスキルの形",
+   "scrum_team": "機能横断型は性質、スクラムチームはPO・SM・開発者という構成"
+  }
  },
  {
   "id": "kanban",
@@ -521,7 +647,14 @@
    "scrum",
    "kanban_board",
    "wip_limit"
-  ]
+  ],
+  "gist": "流れを見える化し仕掛りを絞る手法",
+  "analogy": "回転寿司の厨房。レーンに皿を載せすぎず、空いた分だけ握って流れを保つ",
+  "diff": {
+   "scrum": "カンバンは期間や役割を固定しない、スクラムは固定期間と役割がある",
+   "kanban_board": "カンバンは手法全体、カンバン・ボードはそれで使う見える化の道具",
+   "wip_limit": "カンバンは手法全体、WIP制限はその中心となる一つの仕組み"
+  }
  },
  {
   "id": "kanban_board",
@@ -548,7 +681,14 @@
    "task_board",
    "information_radiator",
    "kanban"
-  ]
+  ],
+  "gist": "工程の列でカードの流れを示す板",
+  "analogy": "クリーニング店の「受付・洗い・仕上げ・渡し待ち」の棚。各棚に置ける数の上限付き",
+  "diff": {
+   "task_board": "カンバン・ボードは続けて使い上限がある、タスクボードはスプリントごと",
+   "information_radiator": "カンバン・ボードは具体的な道具、情報ラジエーターは掲示物全般",
+   "kanban": "ボードは見える化の道具、カンバンは流れを管理する手法全体"
+  }
  },
  {
   "id": "cycle_time",
@@ -574,7 +714,14 @@
    "lead_time",
    "throughput",
    "littles_law"
-  ]
+  ],
+  "gist": "着手してから完了するまでの時間",
+  "analogy": "料理店で、調理を始めてから皿が出来上がるまでの時間。注文後の待ちは含まない",
+  "diff": {
+   "lead_time": "サイクル・タイムは着手から完了まで、リード・タイムは依頼から納品まで",
+   "throughput": "サイクル・タイムは1件の所要時間、スループットは期間内の完了数",
+   "littles_law": "サイクル・タイムは測る値、リトルの法則はそれとWIPなどの関係式"
+  }
  },
  {
   "id": "lead_time",
@@ -600,7 +747,14 @@
    "cycle_time",
    "lead",
    "flow_efficiency"
-  ]
+  ],
+  "gist": "依頼を受けてから届けるまでの時間",
+  "analogy": "ネット通販で注文ボタンを押してから荷物が届くまでの日数",
+  "diff": {
+   "cycle_time": "リード・タイムは依頼から納品まで、サイクル・タイムは着手から完了まで",
+   "lead": "リード・タイムは所要時間の指標、リードは後続作業を前倒しする期間",
+   "flow_efficiency": "リード・タイムは全体の時間、フロー効率はそのうち作業時間の割合"
+  }
  },
  {
   "id": "throughput",
@@ -624,7 +778,14 @@
    "velocity",
    "cycle_time",
    "team_capacity"
-  ]
+  ],
+  "gist": "一定期間に終わった作業の件数",
+  "analogy": "パン屋が1時間に焼き上げたパンの個数",
+  "diff": {
+   "velocity": "スループットは完了件数、ベロシティは完了したポイント数",
+   "cycle_time": "スループットは期間内の完了数、サイクル・タイムは1件の所要時間",
+   "team_capacity": "スループットは実際に終わった数、キャパシティは使える量の見込み"
+  }
  },
  {
   "id": "cfd",
@@ -650,7 +811,14 @@
    "burnup",
    "burndown",
    "cycle_time"
-  ]
+  ],
+  "gist": "工程ごとの作業数を積み上げた帯グラフ",
+  "analogy": "渋滞情報の地図。どの区間で車がたまっているかが帯の太さで分かる",
+  "diff": {
+   "burnup": "累積フロー図は工程ごとの帯、バーンアップは完了量と総量の2本線",
+   "burndown": "累積フロー図は工程別の滞留を見る、バーンダウンは残量の減り方を見る",
+   "cycle_time": "累積フロー図はグラフ、サイクル・タイムは1件の所要時間という値"
+  }
  },
  {
   "id": "lean",
@@ -677,7 +845,14 @@
    "seven_wastes",
    "kanban",
    "lean_startup"
-  ]
+  ],
+  "gist": "ムダを除き価値の流れを良くする考え方",
+  "analogy": "台所の動線を見直し、使わない道具を捨て、料理が手早く出る流れにすること",
+  "diff": {
+   "seven_wastes": "リーンは考え方全体、7つのムダは取り除く対象の分類",
+   "kanban": "リーンは考え方、カンバンはそれを流れの管理に使う具体的な手法",
+   "lean_startup": "リーンはムダ排除の考え方、リーン・スタートアップは事業の仮説検証法"
+  }
  },
  {
   "id": "seven_wastes",
@@ -703,7 +878,14 @@
    "lean",
    "value_stream_mapping",
    "gold_plating"
-  ]
+  ],
+  "gist": "価値を生まない7種類の活動",
+  "analogy": "作りすぎた料理、食材待ち、無駄な往復、余った在庫など、台所のムダの分類",
+  "diff": {
+   "lean": "7つのムダは取り除く対象、リーンはそれを含む考え方全体",
+   "value_stream_mapping": "7つのムダは分類、VSMはムダのある場所を図で探す手法",
+   "gold_plating": "7つのムダは分類全体、ゴールド・プレーティングは頼まれない上乗せ"
+  }
  },
  {
   "id": "value_stream_mapping",
@@ -730,7 +912,14 @@
    "seven_wastes",
    "process_analysis",
    "flow_efficiency"
-  ]
+  ],
+  "gist": "提供までの流れを図にしてムダを探す",
+  "analogy": "役所の手続きで窓口から窓口へ回る順と待ち時間を書き出し、ムダな待ちを見つけること",
+  "diff": {
+   "seven_wastes": "VSMはムダを探す手法、7つのムダは探す対象の分類",
+   "process_analysis": "VSMは顧客への流れ全体の作業と待ちを図示、プロセス分析は手順の改善全般",
+   "flow_efficiency": "VSMは流れを描く手法、フロー効率は作業時間の割合という指標"
+  }
  },
  {
   "id": "pull_system",
@@ -756,7 +945,13 @@
   "confusable": [
    "kanban",
    "wip_limit"
-  ]
+  ],
+  "gist": "後工程に余力ができたら引き取る仕組み",
+  "analogy": "スーパーの棚が空いた分だけ倉庫から補充する。空きがないのに押し込まない",
+  "diff": {
+   "kanban": "プル型は仕組みの考え方、カンバンはそれを使う具体的な手法",
+   "wip_limit": "プル型は空いたら引く仕組み、WIP制限は抱える量の上限"
+  }
  },
  {
   "id": "xp",
@@ -782,7 +977,14 @@
    "scrum",
    "pair_programming",
    "tdd"
-  ]
+  ],
+  "gist": "技術的な実践を重んじるアジャイル手法",
+  "analogy": "料理の手順だけでなく、包丁の研ぎ方や味見の仕方まで定めた厨房の流儀",
+  "diff": {
+   "scrum": "XPは開発の技術的な実践が中心、スクラムは進め方の枠組み",
+   "pair_programming": "XPは手法全体、ペア・プログラミングはその実践の一つ",
+   "tdd": "XPは手法全体、TDDはその中のテストを先に書く実践"
+  }
  },
  {
   "id": "pair_programming",
@@ -809,7 +1011,14 @@
    "mob_programming",
    "xp",
    "collective_code_ownership"
-  ]
+  ],
+  "gist": "2人で1つの画面を見て一緒に書く",
+  "analogy": "運転手とナビ役の2人ドライブ。ときどき運転を交代する",
+  "diff": {
+   "mob_programming": "ペアは2人で行う、モブは3人以上のチームで行う",
+   "xp": "ペア・プログラミングは実践の一つ、XPはそれを含む手法全体",
+   "collective_code_ownership": "ペアは書き方の実践、共同所有はコードを皆のものとする考え"
+  }
  },
  {
   "id": "tdd",
@@ -836,6 +1045,19 @@
    "bdd",
    "refactoring",
    "continuous_integration"
+  ],
+  "gist": "テストを先に書いてから実装する",
+  "analogy": "答え合わせの基準を先に作ってから問題を解く。基準を満たしたら書き方を整える",
+  "diff": {
+   "bdd": "TDDは開発者目線のテスト、BDDは利用者の振る舞いを業務の言葉で書く",
+   "refactoring": "TDDはテスト先行の流れ全体、リファクタリングはその最後の整理工程",
+   "continuous_integration": "TDDはテストを先に書く手順、CIは頻繁に統合し自動で検証する"
+  },
+  "steps": [
+   "失敗するテストを書く",
+   "テストが通る最小のコード",
+   "設計を整える（リファクタ）",
+   "次のテストへ繰り返す"
   ]
  },
  {
@@ -862,7 +1084,14 @@
    "continuous_delivery",
    "devops",
    "tdd"
-  ]
+  ],
+  "gist": "変更を頻繁に統合し自動で検証する",
+  "analogy": "みんなで書く寄せ書きを、少し書くたびに全体を見直して誤字をすぐ直すこと",
+  "diff": {
+   "continuous_delivery": "CIは統合と自動テスト、CDはいつでもリリースできる状態の維持",
+   "devops": "CIは具体的な実践、DevOpsは開発と運用の協働を含む文化全体",
+   "tdd": "CIは頻繁な統合と自動検証、TDDはテストを先に書く書き方"
+  }
  },
  {
   "id": "continuous_delivery",
@@ -885,7 +1114,13 @@
   "confusable": [
    "continuous_integration",
    "devops"
-  ]
+  ],
+  "gist": "いつでも本番に出せる状態を保つ",
+  "analogy": "いつ来客があってもすぐ出せるよう、料理を盛り付け直前まで整えておく",
+  "diff": {
+   "continuous_integration": "CDはリリース可能な状態まで保つ、CIは統合と自動テストまで",
+   "devops": "CDは具体的な実践、DevOpsはそれを支える文化と協働の総称"
+  }
  },
  {
   "id": "devops",
@@ -910,7 +1145,13 @@
   "confusable": [
    "continuous_delivery",
    "continuous_integration"
-  ]
+  ],
+  "gist": "開発と運用が協力して素早く安定して届ける",
+  "analogy": "作る厨房と出すホールが壁なく連携し、料理を早く確実に客席へ届ける店",
+  "diff": {
+   "continuous_delivery": "DevOpsは文化と実践の総称、CDはその中の具体的な実践",
+   "continuous_integration": "DevOpsは開発と運用の協働全体、CIは統合と自動テストの実践"
+  }
  },
  {
   "id": "refactoring",
@@ -933,7 +1174,13 @@
   "confusable": [
    "technical_debt",
    "tdd"
-  ]
+  ],
+  "gist": "動きは変えずに中身を整理する",
+  "analogy": "見た目や使い勝手は変えずに、押し入れの中を整理して出し入れしやすくすること",
+  "diff": {
+   "technical_debt": "リファクタリングは整理する作業、技術的負債は整理が必要な状態",
+   "tdd": "リファクタリングは整理の作業、TDDはそれを最後に含む開発の流れ"
+  }
  },
  {
   "id": "technical_debt",
@@ -956,7 +1203,13 @@
   "confusable": [
    "refactoring",
    "escaped_defects"
-  ]
+  ],
+  "gist": "手抜きのつけで将来かかる余分な手間",
+  "analogy": "片付けを後回しにした部屋。放っておくほど探し物に時間がかかるようになる",
+  "diff": {
+   "refactoring": "技術的負債は困った状態、リファクタリングはそれを減らす作業",
+   "escaped_defects": "技術的負債は変更しにくい内部の状態、流出欠陥は顧客が見つけた不具合"
+  }
  },
  {
   "id": "safe",
@@ -982,7 +1235,14 @@
    "scrum_of_scrums",
    "less",
    "wsjf"
-  ]
+  ],
+  "gist": "多数のチームを組織で連携させる枠組み",
+  "analogy": "何両もの車両をつないで同じ時刻表で走らせる列車。定期的に全員で運行計画を立てる",
+  "diff": {
+   "scrum_of_scrums": "SAFeは組織全体の枠組み、SoSはチーム代表が集まる調整の場",
+   "less": "SAFeは役割や仕組みが多い、LeSSは仕組みを増やさず簡素に拡大",
+   "wsjf": "SAFeは大規模化の枠組み、WSJFはその中で使う優先順位の付け方"
+  }
  },
  {
   "id": "scrum_of_scrums",
@@ -1008,7 +1268,14 @@
    "daily_scrum",
    "safe",
    "less"
-  ]
+  ],
+  "gist": "複数チームの代表が集まる調整の場",
+  "analogy": "マンションの各棟の代表が集まる連絡会。棟をまたぐ困りごとを調整する",
+  "diff": {
+   "daily_scrum": "SoSはチーム間の調整、デイリースクラムは1チーム内の毎日の同期",
+   "safe": "SoSは調整の場の一つ、SAFeは組織全体の大規模化の枠組み",
+   "less": "SoSは代表者の調整の場、LeSSはPO1人で複数チームを回す枠組み"
+  }
  },
  {
   "id": "story_points",
@@ -1034,7 +1301,14 @@
    "relative_estimating",
    "velocity",
    "t_shirt_sizing"
-  ]
+  ],
+  "gist": "作業の大きさを比べて表す単位のない数",
+  "analogy": "「この引っ越しは前回の倍くらい大変」と感覚で比べる目安。何時間かは問わない",
+  "diff": {
+   "relative_estimating": "ストーリーポイントは使う単位、相対見積りは比べて見積る考え方",
+   "velocity": "ポイントは1項目の大きさ、ベロシティは1スプリントで終えたポイント合計",
+   "t_shirt_sizing": "ポイントは数値、Tシャツ・サイジングはS・M・Lなどの大まかな区分"
+  }
  },
  {
   "id": "planning_poker",
@@ -1060,7 +1334,14 @@
    "affinity_estimating",
    "delphi",
    "t_shirt_sizing"
-  ]
+  ],
+  "gist": "カードを一斉に出して見積りを合わせる",
+  "analogy": "クイズ番組の一斉オープン。他人の答えに引きずられず、ずれたら理由を話す",
+  "diff": {
+   "affinity_estimating": "ポーカーは1項目ずつ話し合う、アフィニティは大量を一気に振り分け",
+   "delphi": "ポーカーは対面で話し合う、デルファイ法は匿名で意見を集め直す",
+   "t_shirt_sizing": "ポーカーは数字のカードで合意、Tシャツはサイズ区分で大まかに分ける"
+  }
  },
  {
   "id": "t_shirt_sizing",
@@ -1086,7 +1367,14 @@
    "story_points",
    "affinity_estimating",
    "relative_estimating"
-  ]
+  ],
+  "gist": "S・M・Lなどで大きさを大まかに分ける",
+  "analogy": "引っ越しの荷物を小・中・大の段ボールにざっと振り分けるようなもの",
+  "diff": {
+   "story_points": "Tシャツは大まかな区分、ストーリーポイントは数値で表す",
+   "affinity_estimating": "Tシャツは区分の付け方、アフィニティは大量項目を並べて振り分ける手順",
+   "relative_estimating": "Tシャツは具体的な手法、相対見積りは比べて見積る考え方"
+  }
  },
  {
   "id": "affinity_estimating",
@@ -1112,7 +1400,14 @@
    "planning_poker",
    "affinity_diagram",
    "t_shirt_sizing"
-  ]
+  ],
+  "gist": "多数の項目を比べながら一気に振り分ける",
+  "analogy": "洗濯物を「大・中・小」の山に見比べながら手早く仕分けるようなもの",
+  "diff": {
+   "planning_poker": "アフィニティは大量を素早く分ける、ポーカーは1項目ずつ話し合う",
+   "affinity_diagram": "アフィニティ見積りは大きさの区分け、親和図はアイデアを似たもの同士にまとめる",
+   "t_shirt_sizing": "アフィニティは振り分けの手順、Tシャツはその区分に使うサイズ"
+  }
  },
  {
   "id": "relative_estimating",
@@ -1138,7 +1433,14 @@
    "story_points",
    "analogous_estimating",
    "planning_poker"
-  ]
+  ],
+  "gist": "基準と比べて何倍かで見積る",
+  "analogy": "「この部屋の掃除は台所の2倍くらい」と比べて考える。何分かを直接当てない",
+  "diff": {
+   "story_points": "相対見積りは考え方、ストーリーポイントはそれに使う単位",
+   "analogous_estimating": "相対見積りは項目どうしを比べる、類推見積りは過去の案件の実績を使う",
+   "planning_poker": "相対見積りは考え方、プランニング・ポーカーはその具体的な手法"
+  }
  },
  {
   "id": "epic",
@@ -1161,7 +1463,13 @@
   "confusable": [
    "user_story",
    "mmf"
-  ]
+  ],
+  "gist": "分割が必要な大きな要求のかたまり",
+  "analogy": "「家を引っ越す」という大仕事。荷造り、住所変更などの小さな作業に分けて進める",
+  "diff": {
+   "user_story": "エピックは大きなかたまり、ユーザーストーリーはそれを分けた1スプリント分",
+   "mmf": "エピックは大きさで見た要求の単位、MMFは単体で市場に出せる最小の機能"
+  }
  },
  {
   "id": "invest",
@@ -1185,7 +1493,14 @@
    "user_story",
    "definition_of_ready",
    "acceptance_criteria"
-  ]
+  ],
+  "gist": "良いユーザーストーリーの6つの条件",
+  "analogy": "良い買い物リストの点検表。一品ずつ独立し、量が分かり、買えたか確かめられるか",
+  "diff": {
+   "user_story": "INVESTは点検の観点、ユーザーストーリーは点検される対象",
+   "definition_of_ready": "INVESTは一般的な6つの性質、準備完了の定義はチームが決める着手条件",
+   "acceptance_criteria": "INVESTはストーリーの質の観点、受け入れ基準は個々の完了条件"
+  }
  },
  {
   "id": "story_mapping",
@@ -1212,7 +1527,14 @@
    "product_roadmap",
    "release_planning",
    "user_story"
-  ]
+  ],
+  "gist": "利用者の行動順にストーリーを並べた地図",
+  "analogy": "旅行の行程表を左から日付順に並べ、各日のやりたいことを大事な順に縦に書く",
+  "diff": {
+   "product_roadmap": "マップは利用者の流れ順の全体像、ロードマップは時期ごとの計画",
+   "release_planning": "マップは全体の見える化、リリース計画はいつ何を出すかの計画",
+   "user_story": "マップはストーリーを並べた図、ユーザーストーリーは一つひとつの要求"
+  }
  },
  {
   "id": "persona",
@@ -1235,7 +1557,13 @@
   "confusable": [
    "user_story",
    "story_mapping"
-  ]
+  ],
+  "gist": "調査に基づく典型的な利用者の人物像",
+  "analogy": "料理を作る前に「30代共働きで平日は時短重視の田中さん」と食べる人を思い描く",
+  "diff": {
+   "user_story": "ペルソナは利用者像、ユーザーストーリーはその人が何をしたいかの要求",
+   "story_mapping": "ペルソナは利用者の人物像、マップはその人の行動順に要求を並べた図"
+  }
  },
  {
   "id": "release_planning",
@@ -1261,7 +1589,14 @@
    "sprint_planning",
    "product_roadmap",
    "story_mapping"
-  ]
+  ],
+  "gist": "何をいつ頃出すかの複数スプリント計画",
+  "analogy": "連載漫画の「次の単行本に何話分を収録するか」を、毎月の進み具合から見積る計画",
+  "diff": {
+   "sprint_planning": "リリース計画は複数スプリント分、スプリントプランニングは1回分",
+   "product_roadmap": "リリース計画は具体的な時期と範囲、ロードマップはより大まかな方向",
+   "story_mapping": "リリース計画は時期を決める、ストーリー・マッピングは全体を並べた図"
+  }
  },
  {
   "id": "product_roadmap",
@@ -1286,7 +1621,13 @@
   "confusable": [
    "release_planning",
    "product_goal"
-  ]
+  ],
+  "gist": "何をいつ頃届けるかの大まかな見取り図",
+  "analogy": "家族の数年分の大まかな予定表。「来年は車、再来年は引っ越し」程度の粒度",
+  "diff": {
+   "release_planning": "ロードマップは高レベルの大まかな計画、リリース計画はより具体的",
+   "product_goal": "ロードマップは時期と道筋、プロダクトゴールはめざす状態そのもの"
+  }
  },
  {
   "id": "mmf",
@@ -1313,7 +1654,14 @@
    "mvp",
    "epic",
    "incremental"
-  ]
+  ],
+  "gist": "単体で市場に出せる最小の機能",
+  "analogy": "新しい店で、まず看板メニュー1品だけ売り出すようなもの。それだけで客に価値がある",
+  "diff": {
+   "mvp": "MMFは価値提供のための機能単位、MVPは仮説を学ぶための最小の製品",
+   "epic": "MMFは市場に出せる単位、エピックは大きくて分割が必要な要求",
+   "incremental": "MMFは届ける単位、漸進型はそれを順に足していく進め方"
+  }
  },
  {
   "id": "information_radiator",
@@ -1339,7 +1687,14 @@
    "kanban_board",
    "task_board",
    "osmotic_communication"
-  ]
+  ],
+  "gist": "誰でも見える場所に貼った状況の掲示",
+  "analogy": "台所の冷蔵庫に貼った家族の予定表。聞かなくても通りがかりに分かる",
+  "diff": {
+   "kanban_board": "情報ラジエーターは掲示物全般、カンバン・ボードはその一例",
+   "task_board": "情報ラジエーターは掲示物全般、タスクボードはその一例",
+   "osmotic_communication": "ラジエーターは目で見る掲示、浸透的は耳に入る会話で伝わる"
+  }
  },
  {
   "id": "task_board",
@@ -1366,7 +1721,14 @@
    "kanban_board",
    "information_radiator",
    "sprint_backlog"
-  ]
+  ],
+  "gist": "スプリントの作業を列で示すボード",
+  "analogy": "今週の家事を「未着手・やってる・済み」に付箋で並べ、週が替われば貼り替えるもの",
+  "diff": {
+   "kanban_board": "タスクボードはスプリントごとに作り直す、カンバンは上限付きで継続",
+   "information_radiator": "タスクボードは具体的な道具、情報ラジエーターは掲示物全般",
+   "sprint_backlog": "タスクボードは見せ方、スプリントバックログは中身の作業一覧"
+  }
  },
  {
   "id": "osmotic_communication",
@@ -1389,7 +1751,13 @@
   "confusable": [
    "colocation",
    "information_radiator"
-  ]
+  ],
+  "gist": "近くの会話が自然と耳に入り伝わる",
+  "analogy": "台所で家族の話が聞こえてきて、言われなくても夕飯の予定が分かるようなこと",
+  "diff": {
+   "colocation": "浸透的は情報が伝わる現象、コロケーションは同じ場所に集まる配置",
+   "information_radiator": "浸透的は耳に入る会話、情報ラジエーターは目で見る掲示"
+  }
  },
  {
   "id": "swarming",
@@ -1413,7 +1781,14 @@
    "mob_programming",
    "pair_programming",
    "wip_limit"
-  ]
+  ],
+  "gist": "皆で一つの作業に集まり先に終わらせる",
+  "analogy": "引っ越し当日、全員でまず大型家具を一つずつ運び終えてから次へ移ること",
+  "diff": {
+   "mob_programming": "スウォーミングは一つの項目に集中すること、モブは同じ画面で一緒に作業",
+   "pair_programming": "スウォーミングは多人数で一項目に集中、ペアは2人で一緒に書く",
+   "wip_limit": "スウォーミングは集中して終わらせる行動、WIP制限は抱える量の上限"
+  }
  },
  {
   "id": "fail_fast",
@@ -1439,7 +1814,14 @@
    "spike",
    "mvp",
    "lean_startup"
-  ]
+  ],
+  "gist": "小さく試して早く失敗し早く学ぶ",
+  "analogy": "新しい料理はまず一人分で試作する。失敗しても材料が少なく済み、すぐ直せる",
+  "diff": {
+   "spike": "フェイル・ファストは考え方、スパイクは調べるための短い作業",
+   "mvp": "フェイル・ファストは考え方、MVPは仮説を試すための最小の製品",
+   "lean_startup": "フェイル・ファストは考え方、リーン・スタートアップは仮説検証の進め方全体"
+  }
  },
  {
   "id": "cost_of_delay",
@@ -1466,7 +1848,14 @@
    "wsjf",
    "value_based_prioritization",
    "opportunity_cost"
-  ]
+  ],
+  "gist": "遅れることで失う価値",
+  "analogy": "夏祭り前に作るはずのかき氷屋台が開店に遅れると、1日ごとに失う売上",
+  "diff": {
+   "wsjf": "遅延コストは損失の大きさ、WSJFはそれを作業規模で割った優先度",
+   "value_based_prioritization": "遅延コストは時間で失う価値、価値に基づく優先順位は価値の大きさで並べる",
+   "opportunity_cost": "遅延コストは遅れによる損失、機会費用は選ばなかった案の価値"
+  }
  },
  {
   "id": "wsjf",
@@ -1492,6 +1881,27 @@
    "cost_of_delay",
    "value_based_prioritization",
    "safe"
+  ],
+  "gist": "遅延コストを規模で割り着手順を決める",
+  "analogy": "締め切りが迫り短時間で済む家事から片付ける。損が大きく手早いものが先",
+  "diff": {
+   "cost_of_delay": "WSJFは割り算した優先度、遅延コストはその分子",
+   "value_based_prioritization": "WSJFは計算式で順位付け、価値に基づく優先順位は考え方全般",
+   "safe": "WSJFは優先順位の手法、SAFeはそれを用いる大規模化の枠組み"
+  },
+  "parts": [
+   {
+    "sym": "WSJF",
+    "label": "着手の優先度"
+   },
+   {
+    "sym": "遅延コスト",
+    "label": "遅れで失う価値"
+   },
+   {
+    "sym": "ジョブ・サイズ",
+    "label": "作業の規模や期間"
+   }
   ]
  },
  {
@@ -1518,7 +1928,14 @@
    "wsjf",
    "moscow",
    "kano_model"
-  ]
+  ],
+  "gist": "価値の大きいものから先に届ける",
+  "analogy": "限られた予算の引っ越し準備で、生活に一番困るものから先にそろえること",
+  "diff": {
+   "wsjf": "価値に基づくは考え方全般、WSJFは遅延コストを規模で割る具体的な式",
+   "moscow": "価値に基づくは順位付けの考え方、MoSCoWは4区分に分ける手法",
+   "kano_model": "価値に基づくは並べ方の考え方、狩野モデルは満足度の型で機能を分類"
+  }
  },
  {
   "id": "definition_of_ready",
@@ -1545,7 +1962,14 @@
    "definition_of_done",
    "backlog_refinement",
    "invest"
-  ]
+  ],
+  "gist": "スプリントに入れてよい状態の条件",
+  "analogy": "料理を始める前の「材料がそろい、分量が分かっている」という確認",
+  "diff": {
+   "definition_of_done": "準備完了は着手前の条件、完成の定義は完了時の品質基準",
+   "backlog_refinement": "準備完了は満たすべき条件、リファインメントはそこへ整える活動",
+   "invest": "準備完了はチームが決める条件、INVESTは一般的な6つの性質"
+  }
  },
  {
   "id": "impediment",
@@ -1572,7 +1996,14 @@
    "issue",
    "scrum_master",
    "risk"
-  ]
+  ],
+  "gist": "チームの作業の進行を妨げているもの",
+  "analogy": "引っ越し作業中に、エレベーターが止まって荷物を運べないような障害",
+  "diff": {
+   "issue": "障害はチームの作業を止めるもの、課題はプロジェクトで起きた対応すべき問題全般",
+   "scrum_master": "障害は取り除く対象、スクラムマスターはその除去を助ける人",
+   "risk": "障害はすでに起きて邪魔しているもの、リスクはまだ起きていない不確実な事象"
+  }
  },
  {
   "id": "agile_coach",
@@ -1598,7 +2029,14 @@
    "scrum_master",
    "servant_leadership",
    "coaching"
-  ]
+  ],
+  "gist": "組織やチームのアジャイル実践を指導する人",
+  "analogy": "複数の部をまたいで指導する学校の巡回コーチ。答えを教えるより気づかせる",
+  "diff": {
+   "scrum_master": "コーチは複数チームや組織を支える、SMは1つのチームを支える",
+   "servant_leadership": "コーチは役割、サーバント・リーダーシップは支える姿勢",
+   "coaching": "アジャイルコーチは役割の名前、コーチングは対話で気づきを促す手法"
+  }
  },
  {
   "id": "suitability_filter",
@@ -1624,7 +2062,13 @@
   "confusable": [
    "hybrid_approach",
    "tailoring"
-  ]
+  ],
+  "gist": "どの進め方が合うかを点数で見る道具",
+  "analogy": "体質チェックの問診票。答えをグラフにして、合う運動の種類を選ぶようなもの",
+  "diff": {
+   "hybrid_approach": "適合性評価は選ぶための道具、ハイブリッドは選ばれる進め方の一つ",
+   "tailoring": "適合性評価は進め方を選ぶ道具、テーラリングは手法を状況に合わせ調整すること"
+  }
  },
  {
   "id": "escaped_defects",
@@ -1649,7 +2093,13 @@
   "confusable": [
    "technical_debt",
    "definition_of_done"
-  ]
+  ],
+  "gist": "リリース後に利用者が見つけた欠陥",
+  "analogy": "出荷検品をすり抜け、買った客から「壊れていた」と連絡が来た商品",
+  "diff": {
+   "technical_debt": "流出欠陥は顧客が見つけた不具合、技術的負債は変更しにくい内部の状態",
+   "definition_of_done": "流出欠陥は結果の指標、完成の定義はそれを防ぐ品質基準"
+  }
  },
  {
   "id": "sprint_cancellation",
@@ -1674,7 +2124,13 @@
   "confusable": [
    "sprint",
    "sprint_goal"
-  ]
+  ],
+  "gist": "ゴールが無意味になったスプリントの打ち切り",
+  "analogy": "雨で遠足の目的地が閉鎖され、当日の行程を途中で取りやめるような判断",
+  "diff": {
+   "sprint": "中止は例外的な打ち切り、スプリントは通常の固定期間の周期",
+   "sprint_goal": "中止は打ち切りの判断、スプリントゴールが意味を失ったときに行う"
+  }
  },
  {
   "id": "team_capacity",
@@ -1701,7 +2157,14 @@
    "velocity",
    "throughput",
    "resource_calendar"
-  ]
+  ],
+  "gist": "今回のスプリントで使える作業量の見込み",
+  "analogy": "来月の家計で、臨時出費を引いて実際に使えるお金の見込み",
+  "diff": {
+   "velocity": "キャパシティは今回使える見込み、ベロシティは過去の完了実績",
+   "throughput": "キャパシティは使える量の見込み、スループットは実際に終わった件数",
+   "resource_calendar": "キャパシティはチームの作業量の見込み、資源カレンダーは使える日の一覧"
+  }
  },
  {
   "id": "bdd",
@@ -1727,7 +2190,13 @@
   "confusable": [
    "tdd",
    "acceptance_criteria"
-  ]
+  ],
+  "gist": "利用者の振る舞いを例で書きテストにする",
+  "analogy": "「お湯を入れたら、3分後に食べられる」と使い方の例で約束を書いておく",
+  "diff": {
+   "tdd": "BDDは業務の言葉の具体例で書く、TDDは開発者がコードのテストを先に書く",
+   "acceptance_criteria": "BDDは開発手法、受け入れ基準はストーリーの完了条件そのもの"
+  }
  },
  {
   "id": "mob_programming",
@@ -1754,7 +2223,13 @@
   "confusable": [
    "pair_programming",
    "swarming"
-  ]
+  ],
+  "gist": "3人以上で一つの画面を囲んで作業する",
+  "analogy": "家族全員で一つの料理を作り、包丁を握る人を交代しながら皆で口を出すようなもの",
+  "diff": {
+   "pair_programming": "モブは3人以上、ペアは2人で行う",
+   "swarming": "モブは同じ画面で一緒に作業、スウォーミングは一つの項目に皆で集中"
+  }
  },
  {
   "id": "collective_code_ownership",
@@ -1779,7 +2254,13 @@
   "confusable": [
    "pair_programming",
    "xp"
-  ]
+  ],
+  "gist": "コードは全員のもので誰でも直せる",
+  "analogy": "共用の台所。誰の担当と決めず、気づいた人が片付けや修理をしてよい",
+  "diff": {
+   "pair_programming": "共同所有はコードの持ち方、ペアは2人で書くやり方",
+   "xp": "共同所有は実践の一つ、XPはそれを含む手法全体"
+  }
  },
  {
   "id": "littles_law",
@@ -1803,6 +2284,27 @@
    "cycle_time",
    "throughput",
    "wip_limit"
+  ],
+  "gist": "仕掛り・処理の速さ・所要時間の関係",
+  "analogy": "レジ待ちの列。並ぶ人が多いほど、同じ処理速度なら待ち時間は長くなる",
+  "diff": {
+   "cycle_time": "リトルの法則は関係式、サイクル・タイムはその式で求める値の一つ",
+   "throughput": "リトルの法則は関係式、スループットはその式の分母",
+   "wip_limit": "リトルの法則は理屈の裏付け、WIP制限はそれに基づく実践"
+  },
+  "parts": [
+   {
+    "sym": "平均サイクル・タイム",
+    "label": "1件にかかる平均時間"
+   },
+   {
+    "sym": "平均WIP",
+    "label": "平均の仕掛り数"
+   },
+   {
+    "sym": "平均スループット",
+    "label": "単位期間の平均完了数"
+   }
   ]
  },
  {
@@ -1827,6 +2329,27 @@
    "value_stream_mapping",
    "lead_time",
    "cycle_time"
+  ],
+  "gist": "所要時間のうち実際に作業した割合",
+  "analogy": "病院に3時間いて診察は10分だけなら、残りはすべて待ち時間という見方",
+  "diff": {
+   "value_stream_mapping": "フロー効率は割合の指標、VSMは作業と待ちを図示する手法",
+   "lead_time": "フロー効率は作業時間の割合、リード・タイムは依頼から納品までの時間",
+   "cycle_time": "フロー効率は割合、サイクル・タイムは着手から完了までの時間"
+  },
+  "parts": [
+   {
+    "sym": "実作業時間",
+    "label": "実際に手を動かした時間"
+   },
+   {
+    "sym": "全体の所要時間",
+    "label": "作業時間と待ち時間の合計"
+   },
+   {
+    "sym": "待ち時間",
+    "label": "作業されずに止まった時間"
+   }
   ]
  },
  {
@@ -1853,7 +2376,14 @@
    "moscow",
    "timebox",
    "fdd"
-  ]
+  ],
+  "gist": "期間とコストを固定し機能で調整する手法",
+  "analogy": "予算と日程が決まった旅行で、行き先の数で調整する計画。必須の場所から決める",
+  "diff": {
+   "moscow": "DSDMは開発手法、MoSCoW法はその中で使う優先順位の付け方",
+   "timebox": "DSDMは手法全体、タイムボックスはその中で使う期間の区切り方",
+   "fdd": "DSDMは期間とコストを固定しスコープで調整、FDDは機能単位で設計・構築"
+  }
  },
  {
   "id": "fdd",
@@ -1879,6 +2409,19 @@
   "confusable": [
    "dsdm",
    "xp"
+  ],
+  "gist": "小さな機能を単位に5段階で進める手法",
+  "analogy": "家の全体像を描き、部屋の一覧を作り、部屋ごとに設計して建てていく家づくり",
+  "diff": {
+   "dsdm": "FDDは機能単位で5つの活動、DSDMは時間とコストを固定しMoSCoWで調整",
+   "xp": "FDDは機能単位の計画と構築が中心、XPはペア作業などの技術的実践が中心"
+  },
+  "steps": [
+   "全体モデルを作る",
+   "機能リストを作る",
+   "機能ごとに計画する",
+   "機能ごとに設計する",
+   "機能ごとに構築する"
   ]
  },
  {
@@ -1905,7 +2448,13 @@
   "confusable": [
    "safe",
    "scrum_of_scrums"
-  ]
+  ],
+  "gist": "1つの製品を複数スクラムで簡素に拡大",
+  "analogy": "一人の料理長が一冊の献立表で、複数の厨房班を同じ周期で動かす大きな店",
+  "diff": {
+   "safe": "LeSSは仕組みを足さず簡素に拡大、SAFeは役割や仕組みが多い",
+   "scrum_of_scrums": "LeSSは大規模化の枠組み、SoSはチーム代表が集まる調整の場"
+  }
  },
  {
   "id": "sustainable_pace",
@@ -1930,6 +2479,12 @@
   "confusable": [
    "team_capacity",
    "agile_principles"
-  ]
+  ],
+  "gist": "無理なく長く続けられる働き方の速さ",
+  "analogy": "マラソンで最初に飛ばしすぎず、最後まで同じペースで走り切ること",
+  "diff": {
+   "team_capacity": "持続可能なペースは働き方の原則、キャパシティは使える作業量の見込み",
+   "agile_principles": "持続可能なペースは12の原則の一つ、原則はその全体"
+  }
  }
 ]

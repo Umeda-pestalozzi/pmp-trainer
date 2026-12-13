@@ -22,7 +22,13 @@
   "confusable": [
    "servant_leadership",
    "transformational_leadership"
-  ]
+  ],
+  "gist": "人を動かす力と仕組みを回す力",
+  "analogy": "旅行で「次はここへ行こう」と皆を盛り上げる役と、切符や宿を確実に手配する役",
+  "diff": {
+   "servant_leadership": "この対比は二つの働きの区別、サーバントは支えることを重んじる型",
+   "transformational_leadership": "この対比は働きの区別、変革型はビジョンで鼓舞する一つの型"
+  }
  },
  {
   "id": "situational_leadership",
@@ -50,7 +56,14 @@
    "transformational_leadership",
    "laissez_faire",
    "delegation"
-  ]
+  ],
+  "gist": "相手の成熟度で指示と支援の量を変える",
+  "analogy": "自転車の練習で、最初は後ろを支えて教え、慣れたら手を離して見守ること",
+  "diff": {
+   "transformational_leadership": "状況対応型は相手に応じて変える、変革型はビジョンで鼓舞する",
+   "laissez_faire": "状況対応型の委任は成熟した人に限る、放任型は相手を問わず任せる",
+   "delegation": "状況対応型はスタイルの選び方、権限委譲は仕事と権限を任す行為"
+  }
  },
  {
   "id": "transformational_leadership",
@@ -76,7 +89,14 @@
    "transactional_leadership",
    "charismatic_leadership",
    "situational_leadership"
-  ]
+  ],
+  "gist": "ビジョンで鼓舞し期待以上を引き出す",
+  "analogy": "「全国大会で戦えるチームになろう」と夢を語り、一人ひとりの成長に目を配る部活の監督",
+  "diff": {
+   "transactional_leadership": "変革型はビジョンと鼓舞、交換型は成果と報酬の取引",
+   "charismatic_leadership": "変革型はメンバー個々を育てる、カリスマ型はリーダー個人の魅力頼み",
+   "situational_leadership": "変革型は鼓舞する型、状況対応型は相手に応じて型を変える"
+  }
  },
  {
   "id": "transactional_leadership",
@@ -102,7 +122,13 @@
   "confusable": [
    "transformational_leadership",
    "power_reward"
-  ]
+  ],
+  "gist": "成果と報酬の取引で人を動かす",
+  "analogy": "「テストで80点取ったらお小遣いアップ、下回ったら注意」という親の約束",
+  "diff": {
+   "transformational_leadership": "交換型は報酬と罰の取引、変革型はビジョンで鼓舞する",
+   "power_reward": "交換型はリーダーのスタイル、報酬力はその背景にある力の源"
+  }
  },
  {
   "id": "laissez_faire",
@@ -129,7 +155,14 @@
    "servant_leadership",
    "situational_leadership",
    "delegation"
-  ]
+  ],
+  "gist": "口を出さずにほぼすべてを任せる",
+  "analogy": "自由研究のテーマも進め方も子ども任せにする親。慣れた子には良いが、慣れない子は迷う",
+  "diff": {
+   "servant_leadership": "放任型は関与しない、サーバントは任せつつ障害を取り除き支える",
+   "situational_leadership": "放任型は誰にでも任せる、状況対応型は成熟度を見て任せ方を変える",
+   "delegation": "放任型は関与しないスタイル、権限委譲は特定の仕事を任せ説明責任は残る"
+  }
  },
  {
   "id": "democratic_leadership",
@@ -156,7 +189,14 @@
    "laissez_faire",
    "autocratic_decision",
    "consensus"
-  ]
+  ],
+  "gist": "皆の意見を聞いてから決める",
+  "analogy": "家族旅行の行き先を、全員の希望を聞いて話し合ってから決める親",
+  "diff": {
+   "laissez_faire": "民主型は意見を聞いてリーダーが決める、放任型は決定も任せる",
+   "autocratic_decision": "民主型は皆を議論に参加させる、独裁的は一人で決める",
+   "consensus": "民主型はリーダーのスタイル、コンセンサスは全員が受け入れる決め方"
+  }
  },
  {
   "id": "charismatic_leadership",
@@ -181,7 +221,13 @@
   "confusable": [
    "transformational_leadership",
    "power_referent"
-  ]
+  ],
+  "gist": "個人の魅力と熱意で人を引きつける",
+  "analogy": "話がうまく人気のある先生に、生徒が自然とついていくクラス",
+  "diff": {
+   "transformational_leadership": "カリスマ型は本人の魅力が源で依存しやすい、変革型は人を育てる",
+   "power_referent": "カリスマ型はリーダーのスタイル、準拠力は好意や尊敬から来る力の種類"
+  }
  },
  {
   "id": "emotional_intelligence",
@@ -208,7 +254,13 @@
   "confusable": [
    "active_listening",
    "psychological_safety"
-  ]
+  ],
+  "gist": "自分と他人の感情を読み取り生かす力",
+  "analogy": "イライラに気づいて一呼吸置き、落ち込んだ同僚には声をかけられる人の力",
+  "diff": {
+   "active_listening": "EIは感情を扱う能力全体、アクティブ・リスニングは聞き方の技術",
+   "psychological_safety": "EIは個人の能力、心理的安全性はチームの状態"
+  }
  },
  {
   "id": "influence",
@@ -233,7 +285,13 @@
   "confusable": [
    "power_referent",
    "political_awareness"
-  ]
+  ],
+  "gist": "権限に頼らず人を動かす力",
+  "analogy": "町内会で役職がなくても、信頼されている人の呼びかけに皆が協力してくれること",
+  "diff": {
+   "power_referent": "影響力は働きかけ全般、準拠力は好意と尊敬に基づく力の一種",
+   "political_awareness": "影響力は人を動かす力、政治的認識は組織の力関係を読み取ること"
+  }
  },
  {
   "id": "power_legitimate",
@@ -261,7 +319,14 @@
    "power_expert",
    "power_reward",
    "power_coercive"
-  ]
+  ],
+  "gist": "職位や任命から来る力",
+  "analogy": "学級委員に選ばれたので、号令をかけると皆が従うようなもの",
+  "diff": {
+   "power_expert": "正当権力は役職が源、専門力は知識と技能が源",
+   "power_reward": "正当権力は役職が源、報酬力は見返りを与えられることが源",
+   "power_coercive": "正当権力は役職が源、強制力は罰を与えられることが源"
+  }
  },
  {
   "id": "power_expert",
@@ -289,7 +354,14 @@
    "power_referent",
    "power_legitimate",
    "power_informational"
-  ]
+  ],
+  "gist": "知識や技能を認められて生まれる力",
+  "analogy": "キャンプで火おこしが上手な人の言うことに、役職がなくても皆が従う",
+  "diff": {
+   "power_referent": "専門力は知識と技能が源、準拠力は人柄への好意と尊敬が源",
+   "power_legitimate": "専門力は知識が源、正当権力は職位や任命が源",
+   "power_informational": "専門力は本人の知識と技能、情報力は情報を持ち流れを握ること"
+  }
  },
  {
   "id": "power_referent",
@@ -317,7 +389,14 @@
    "power_expert",
    "charismatic_leadership",
    "influence"
-  ]
+  ],
+  "gist": "尊敬や好意を寄せられて生まれる力",
+  "analogy": "憧れの先輩に頼まれると、つい引き受けてしまうようなもの",
+  "diff": {
+   "power_expert": "準拠力は人柄と信頼が源、専門力は知識と技能が源",
+   "charismatic_leadership": "準拠力は力の種類、カリスマ型はそれを強く使うスタイル",
+   "influence": "準拠力は影響力の源の一つ、影響力は人を動かす働きかけ全般"
+  }
  },
  {
   "id": "power_reward",
@@ -344,7 +423,14 @@
    "power_coercive",
    "transactional_leadership",
    "power_legitimate"
-  ]
+  ],
+  "gist": "見返りを与えられることから来る力",
+  "analogy": "お手伝いをしたらお小遣いをあげられる親の立場から来る力",
+  "diff": {
+   "power_coercive": "報酬力は良いものを与える力、強制力は罰を与える力",
+   "transactional_leadership": "報酬力は力の種類、交換型はそれを使うリーダーのスタイル",
+   "power_legitimate": "報酬力は見返りが源、正当権力は職位や任命が源"
+  }
  },
  {
   "id": "power_coercive",
@@ -372,7 +458,14 @@
    "power_reward",
    "power_legitimate",
    "conflict_force"
-  ]
+  ],
+  "gist": "罰を与えられることから来る力",
+  "analogy": "「宿題をしないとゲーム禁止」と言える親の立場から来る力",
+  "diff": {
+   "power_reward": "強制力は罰を与える力、報酬力は見返りを与える力",
+   "power_legitimate": "強制力は罰が源、正当権力は職位や任命が源",
+   "conflict_force": "強制力は力の種類、強制／指示は対立を一方的に決着させる手法"
+  }
  },
  {
   "id": "power_informational",
@@ -398,7 +491,13 @@
   "confusable": [
    "power_expert",
    "power_legitimate"
-  ]
+  ],
+  "gist": "必要な情報を握ることから来る力",
+  "analogy": "クラスの連絡網を回す係が、誰にいつ伝えるかで周りに影響を持つようなもの",
+  "diff": {
+   "power_expert": "情報力は情報の入手と流れが源、専門力は本人の知識と技能が源",
+   "power_legitimate": "情報力は情報を握ることが源、正当権力は職位や任命が源"
+  }
  },
  {
   "id": "coaching",
@@ -422,7 +521,14 @@
    "mentoring",
    "constructive_feedback",
    "agile_coach"
-  ]
+  ],
+  "gist": "問いかけで本人の答えを引き出す",
+  "analogy": "答えを教えず「どこでつまずいたと思う？」と聞いて、子どもに自分で気づかせる家庭教師",
+  "diff": {
+   "mentoring": "コーチングは問いで引き出す、メンタリングは経験者が知恵を授ける",
+   "constructive_feedback": "コーチングは問いで考えを引き出す、フィードバックは行動と影響を伝える",
+   "agile_coach": "コーチングは関わり方の手法、アジャイルコーチは役割の名前"
+  }
  },
  {
   "id": "mentoring",
@@ -447,7 +553,13 @@
   "confusable": [
    "coaching",
    "onboarding"
-  ]
+  ],
+  "gist": "経験者が知恵を分け長い成長を支える",
+  "analogy": "職場の先輩が自分の経験を話し、数年にわたって相談に乗ってくれる関係",
+  "diff": {
+   "coaching": "メンタリングは経験と助言を授ける、コーチングは問いで本人から引き出す",
+   "onboarding": "メンタリングは長期の成長支援、オンボーディングは加入直後のなじむ支援"
+  }
  },
  {
   "id": "constructive_feedback",
@@ -472,7 +584,13 @@
   "confusable": [
    "coaching",
    "team_performance_assessment"
-  ]
+  ],
+  "gist": "行動と影響を具体的に伝えて改善を促す",
+  "analogy": "「あなたはだらしない」でなく「昨日の会議に10分遅れて開始が遅れた」と伝えること",
+  "diff": {
+   "coaching": "フィードバックは行動と影響を伝える、コーチングは問いで答えを引き出す",
+   "team_performance_assessment": "フィードバックは個人への伝え方、評価はチーム全体の有効性を測る"
+  }
  },
  {
   "id": "delegation",
@@ -499,7 +617,14 @@
    "empowerment",
    "laissez_faire",
    "situational_leadership"
-  ]
+  ],
+  "gist": "仕事と権限を任せ、説明責任は残す",
+  "analogy": "親が子に買い物を任せてお金も渡す。何かあれば責任を負うのは親",
+  "diff": {
+   "empowerment": "委譲は特定の仕事を任せる、エンパワーメントは裁量全般を広げる",
+   "laissez_faire": "委譲は任せても説明責任を持つ、放任型は関与自体を減らす",
+   "situational_leadership": "委譲は任せる行為、状況対応型は任せるかを成熟度で選ぶ考え方"
+  }
  },
  {
   "id": "empowerment",
@@ -525,7 +650,14 @@
    "delegation",
    "self_managing_team",
    "servant_leadership"
-  ]
+  ],
+  "gist": "自分で判断し動ける裁量を与える",
+  "analogy": "アルバイトに「お客さんのためなら1000円までは自分の判断で値引きしていい」と任せる店",
+  "diff": {
+   "delegation": "エンパワーメントは裁量全般を広げる、委譲は特定の仕事を任せる",
+   "self_managing_team": "エンパワーメントは裁量を与えること、自己管理型はそれで動くチーム",
+   "servant_leadership": "エンパワーメントは権限を与える行為、サーバントは支える姿勢全体"
+  }
  },
  {
   "id": "mcgregor_xy",
@@ -551,7 +683,13 @@
   "confusable": [
    "ouchi_z",
    "intrinsic_motivation"
-  ]
+  ],
+  "gist": "人は怠けるか自ら働くかの2つの見方",
+  "analogy": "子どもを「見張らないと勉強しない」と見る親と「任せれば自分でやる」と見る親",
+  "diff": {
+   "ouchi_z": "X・Yは人の見方の対比、Z理論は長期雇用と集団決定の日本型経営",
+   "intrinsic_motivation": "X・Yは管理者の人間観、内発的動機づけは本人の内から来る意欲"
+  }
  },
  {
   "id": "ouchi_z",
@@ -576,7 +714,12 @@
   "situation": "その会社は社員を長期にわたり雇用し、部署を越えた異動で幅広い経験を積ませ、重要な決定は関係者の合議で行う。会社は社員の生活全体に気を配り、社員は会社への強い忠誠心を持って働いている。",
   "confusable": [
    "mcgregor_xy"
-  ]
+  ],
+  "gist": "長期雇用と信頼で忠誠を高める日本型経営",
+  "analogy": "社員を家族のように大切にし、長く勤めてもらいながら皆で話し合って決める会社",
+  "diff": {
+   "mcgregor_xy": "Z理論は日本型経営の長所に着目、X・Yは人が働く動機の見方の対比"
+  }
  },
  {
   "id": "mcclelland",
@@ -604,7 +747,14 @@
    "maslow",
    "herzberg",
    "vroom"
-  ]
+  ],
+  "gist": "達成・親和・権力の3つの欲求で考える",
+  "analogy": "同じ部活でも、記録更新が好きな子、仲間と楽しみたい子、部長をやりたい子がいるようなもの",
+  "diff": {
+   "maslow": "マクレランドは3つの欲求の強さ、マズローは5段階の欲求の階層",
+   "herzberg": "マクレランドは欲求の種類、ハーズバーグは不満と満足の要因の区別",
+   "vroom": "マクレランドはどんな欲求か、ブルームは意欲が生まれる条件の掛け算"
+  }
  },
  {
   "id": "vroom",
@@ -631,6 +781,31 @@
    "mcclelland",
    "maslow",
    "herzberg"
+  ],
+  "gist": "期待・道具性・魅力の掛け算で意欲が決まる",
+  "analogy": "「頑張れば合格できる」「合格すれば留学できる」「留学したい」がそろって勉強に熱が入る",
+  "diff": {
+   "mcclelland": "ブルームは意欲が生まれる条件、マクレランドは欲求の種類",
+   "maslow": "ブルームは期待と報酬の掛け算、マズローは欲求の階層",
+   "herzberg": "ブルームは意欲の計算、ハーズバーグは不満要因と満足要因の区別"
+  },
+  "parts": [
+   {
+    "sym": "動機づけの強さ",
+    "label": "やる気の大きさ"
+   },
+   {
+    "sym": "期待",
+    "label": "努力すれば成果が出る見込み"
+   },
+   {
+    "sym": "道具性",
+    "label": "成果が報酬につながる見込み"
+   },
+   {
+    "sym": "誘意性",
+    "label": "その報酬の魅力"
+   }
   ]
  },
  {
@@ -657,7 +832,14 @@
    "extrinsic_motivation",
    "herzberg",
    "mcgregor_xy"
-  ]
+  ],
+  "gist": "仕事そのものから湧く内側の意欲",
+  "analogy": "誰にも言われないのに、面白くて夜まで続けてしまう趣味の模型作り",
+  "diff": {
+   "extrinsic_motivation": "内発的は仕事自体の面白さ、外発的は報酬や罰など外からの刺激",
+   "herzberg": "内発的は意欲の種類、ハーズバーグは満足と不満の要因を分ける理論",
+   "mcgregor_xy": "内発的は本人の意欲、X・Yは管理者が人をどう見るかの理論"
+  }
  },
  {
   "id": "extrinsic_motivation",
@@ -682,7 +864,13 @@
   "confusable": [
    "intrinsic_motivation",
    "power_reward"
-  ]
+  ],
+  "gist": "報酬や罰など外から与えられる意欲",
+  "analogy": "お小遣いがもらえるから皿洗いをする。もらえなくなると続かない",
+  "diff": {
+   "intrinsic_motivation": "外発的は外からの報酬や圧力、内発的は仕事自体の面白さ",
+   "power_reward": "外発的は本人の意欲の種類、報酬力はそれを与える側の力"
+  }
  },
  {
   "id": "psychological_safety",
@@ -705,7 +893,13 @@
   "confusable": [
    "high_performing_team",
    "emotional_intelligence"
-  ]
+  ],
+  "gist": "失敗や反対を言っても責められない安心感",
+  "analogy": "「わからない」と手を挙げても誰も笑わない教室",
+  "diff": {
+   "high_performing_team": "心理的安全性はチームの土台、高業績チームはその上に育つ状態",
+   "emotional_intelligence": "心理的安全性はチームの状態、EIは個人の感情を扱う能力"
+  }
  },
  {
   "id": "team_building",
@@ -731,7 +925,14 @@
    "tuckman",
    "high_performing_team",
    "drexler_sibbet"
-  ]
+  ],
+  "gist": "信頼と協力を育てる継続的な活動",
+  "analogy": "新学期のクラスで、行事や係活動を通じて少しずつ仲間意識を育てていくこと",
+  "diff": {
+   "tuckman": "チーム・ビルディングは育てる活動、タックマンは育つ段階を示すモデル",
+   "high_performing_team": "ビルディングは活動、高業績チームはめざす状態",
+   "drexler_sibbet": "ビルディングは育てる活動、ドレクスラー/シベットは育つ7段階のモデル"
+  }
  },
  {
   "id": "high_performing_team",
@@ -757,7 +958,14 @@
    "psychological_safety",
    "tuckman",
    "self_managing_team"
-  ]
+  ],
+  "gist": "信頼と自律で高い成果を出し続けるチーム",
+  "analogy": "声をかけ合わなくても息が合い、毎年安定して勝ち続ける強豪チーム",
+  "diff": {
+   "psychological_safety": "高業績チームはめざす状態、心理的安全性はその土台の一つ",
+   "tuckman": "高業績チームは状態の名前、タックマンはそこへ至る段階のモデル",
+   "self_managing_team": "高業績チームは成果で見た状態、自己管理型は決め方で見た性質"
+  }
  },
  {
   "id": "drexler_sibbet",
@@ -783,6 +991,21 @@
   "confusable": [
    "tuckman",
    "team_building"
+  ],
+  "gist": "チームの立ち上げから再生までの7段階",
+  "analogy": "バンドを組んで、目的を確かめ、仲良くなり、曲を決め、練習し、ライブを重ね、また次へ",
+  "diff": {
+   "tuckman": "ドレクスラー/シベットは7段階、タックマンは形成期から解散期の5段階",
+   "team_building": "ドレクスラー/シベットは段階のモデル、ビルディングは育てる活動"
+  },
+  "steps": [
+   "方向づけ",
+   "信頼構築",
+   "目標の明確化",
+   "コミットメント",
+   "実行",
+   "高業績",
+   "再生"
   ]
  },
  {
@@ -810,7 +1033,14 @@
    "conflict_collaborate",
    "negotiation",
    "conflict_compromise"
-  ]
+  ],
+  "gist": "対立を状況に合った方法で扱い解決する",
+  "analogy": "兄弟げんかの理由を聞き、場合に応じて話し合わせたり折り合いをつけさせたりする親",
+  "diff": {
+   "conflict_collaborate": "マネジメントは対立の扱い全体、協力／問題解決はその手法の一つ",
+   "negotiation": "コンフリクト・マネジメントは対立の扱い全体、交渉は合意を結ぶ過程",
+   "conflict_compromise": "マネジメントは扱い全体、妥協はお互いに少しずつ譲る手法の一つ"
+  }
  },
  {
   "id": "negotiation",
@@ -836,7 +1066,14 @@
    "batna",
    "principled_negotiation",
    "conflict_management"
-  ]
+  ],
+  "gist": "話し合いで互いに受け入れられる合意を探る",
+  "analogy": "フリーマーケットで、売り手と買い手が値段や付けるおまけを話し合って決めること",
+  "diff": {
+   "batna": "交渉は合意を探る過程、BATNAは決裂した時の最善の代わりの手",
+   "principled_negotiation": "交渉は過程全般、原則立脚型は利害と客観基準で進める進め方",
+   "conflict_management": "交渉は合意を結ぶ過程、コンフリクト・マネジメントは対立の扱い全体"
+  }
  },
  {
   "id": "batna",
@@ -863,7 +1100,13 @@
   "confusable": [
    "negotiation",
    "principled_negotiation"
-  ]
+  ],
+  "gist": "交渉が決裂したときの最善の代わりの手",
+  "analogy": "家を買う交渉で、条件が合わなければ借りている今の家に住み続けるという選択肢",
+  "diff": {
+   "negotiation": "BATNAは決裂時の代替案、交渉は合意を探る過程そのもの",
+   "principled_negotiation": "BATNAは判断の基準となる代替案、原則立脚型は交渉の進め方全体"
+  }
  },
  {
   "id": "principled_negotiation",
@@ -890,7 +1133,14 @@
    "negotiation",
    "batna",
    "conflict_collaborate"
-  ]
+  ],
+  "gist": "利害と客観的基準で双方が得をする合意",
+  "analogy": "一つのオレンジを取り合う姉妹が、皮が欲しい姉と実が欲しい妹と分かって両方満足する",
+  "diff": {
+   "negotiation": "原則立脚型は交渉の一つの進め方、交渉は合意を探る過程全般",
+   "batna": "原則立脚型は進め方全体、BATNAはその中で備える決裂時の代替案",
+   "conflict_collaborate": "原則立脚型は交渉の進め方、協力／問題解決は対立の解決手法"
+  }
  },
  {
   "id": "ground_rules",
@@ -916,7 +1166,13 @@
   "confusable": [
    "working_agreements",
    "team_charter"
-  ]
+  ],
+  "gist": "チームで決めた許される振る舞いの約束",
+  "analogy": "シェアハウスの「夜10時以降は静かに」「共用部はすぐ片付ける」などの決まり",
+  "diff": {
+   "working_agreements": "行動規範は振る舞いの線引き、作業合意はアジャイルチームの協働の約束",
+   "team_charter": "行動規範は取り決めの一部、チーム憲章はそれを含む文書全体"
+  }
  },
  {
   "id": "working_agreements",
@@ -943,7 +1199,14 @@
    "ground_rules",
    "team_charter",
    "definition_of_done"
-  ]
+  ],
+  "gist": "アジャイルチームが自ら決めた協働の約束",
+  "analogy": "家族で話し合って決め、合わなくなったら見直す「家事の分担と連絡のルール」",
+  "diff": {
+   "ground_rules": "作業合意はアジャイルで協働の仕方を随時更新、行動規範は振る舞いの線引き",
+   "team_charter": "作業合意は協働の約束事、チーム憲章は価値観なども含む文書全体",
+   "definition_of_done": "作業合意は働き方の約束、完成の定義は成果物の品質基準"
+  }
  },
  {
   "id": "team_performance_assessment",
@@ -969,7 +1232,14 @@
    "constructive_feedback",
    "skill_matrix",
    "high_performing_team"
-  ]
+  ],
+  "gist": "チーム全体の有効性を測り改善につなぐ",
+  "analogy": "個人の成績ではなく、部活全体の技術の伸びや結束、辞めた部員の数を見て練習を見直すこと",
+  "diff": {
+   "constructive_feedback": "評価はチーム全体の有効性、フィードバックは個人の行動への伝え方",
+   "skill_matrix": "評価はチームの有効性を測る活動、スキル・マトリックスは技能の一覧表",
+   "high_performing_team": "評価は測る活動、高業績チームはめざす状態"
+  }
  },
  {
   "id": "diversity_inclusion",
@@ -995,7 +1265,13 @@
   "confusable": [
    "cultural_awareness",
    "psychological_safety"
-  ]
+  ],
+  "gist": "違う人がいて、全員が生かされること",
+  "analogy": "多国籍の料理教室で、いろいろな国の人が集まり、全員のレシピが献立に取り入れられる",
+  "diff": {
+   "cultural_awareness": "多様性と包摂はチームの在り方、文化的認識は違いを理解する個人の姿勢",
+   "psychological_safety": "多様性と包摂は違いを生かすこと、心理的安全性は発言しても安心な状態"
+  }
  },
  {
   "id": "cultural_awareness",
@@ -1022,7 +1298,14 @@
    "diversity_inclusion",
    "hofstede",
    "organizational_culture"
-  ]
+  ],
+  "gist": "文化による違いを理解して配慮する",
+  "analogy": "海外の友人を家に招くとき、食べられない物や挨拶の習慣を事前に確かめること",
+  "diff": {
+   "diversity_inclusion": "文化的認識は違いを理解する姿勢、多様性と包摂はチームの在り方",
+   "hofstede": "文化的認識は配慮する姿勢、ホフステードは文化の違いを測る枠組み",
+   "organizational_culture": "文化的認識は国や地域も含む違いへの配慮、組織文化は会社の価値観"
+  }
  },
  {
   "id": "distributed_team",
@@ -1048,7 +1331,14 @@
    "virtual_team",
    "colocation",
    "cultural_awareness"
-  ]
+  ],
+  "gist": "複数の拠点や時間帯に分かれたチーム",
+  "analogy": "東京と大阪とシンガポールに分かれて住む家族が、時差を考えて連絡を取り合うようなもの",
+  "diff": {
+   "virtual_team": "分散は拠点と時間帯が分かれる点に注目、仮想はオンライン協働の形に注目",
+   "colocation": "分散は離れて働く、コロケーションは同じ場所に集まって働く",
+   "cultural_awareness": "分散はチームの形、文化的認識はそこで必要になる配慮"
+  }
  },
  {
   "id": "onboarding",
@@ -1073,7 +1363,13 @@
   "confusable": [
    "mentoring",
    "tuckman"
-  ]
+  ],
+  "gist": "新メンバーが早くなじめるよう支える",
+  "analogy": "転校生に校内を案内し、クラスのルールや友達を紹介して早くなじめるようにすること",
+  "diff": {
+   "mentoring": "オンボーディングは加入直後の受け入れ支援、メンタリングは長期の成長支援",
+   "tuckman": "オンボーディングは受け入れ支援、タックマンは新加入で段階が戻り得るモデル"
+  }
  },
  {
   "id": "skill_matrix",
@@ -1100,7 +1396,14 @@
    "t_shaped",
    "team_performance_assessment",
    "raci"
-  ]
+  ],
+  "gist": "誰が何をどれだけできるかの一覧表",
+  "analogy": "家族の家事の得意不得意表。料理は母と兄、風呂掃除は自分だけ、のように偏りが分かる",
+  "diff": {
+   "t_shaped": "スキル・マトリックスはチームの技能表、T字型は個人のスキルの形",
+   "team_performance_assessment": "マトリックスは技能の一覧、評価はチームの有効性を測る活動",
+   "raci": "スキル・マトリックスは誰ができるか、RACIは誰が何の責任を持つか"
+  }
  },
  {
   "id": "t_shaped",
@@ -1126,7 +1429,13 @@
   "confusable": [
    "cross_functional_team",
    "skill_matrix"
-  ]
+  ],
+  "gist": "深い専門と幅広い対応力を併せ持つ人",
+  "analogy": "本業は和食の料理人だが、洗い場もレジも手伝える店員",
+  "diff": {
+   "cross_functional_team": "T字型は個人のスキルの形、機能横断型はチームで技能がそろうこと",
+   "skill_matrix": "T字型は人材の型、スキル・マトリックスは技能を一覧にした表"
+  }
  },
  {
   "id": "facilitation",
@@ -1151,7 +1460,13 @@
   "confusable": [
    "facilitated_workshop",
    "nominal_group"
-  ]
+  ],
+  "gist": "中立の進行役として話し合いを導く",
+  "analogy": "町内会の会議で、自分の意見は控えて全員に話を振り、結論をまとめる司会役",
+  "diff": {
+   "facilitated_workshop": "ファシリテーションは進行の技術、ワークショップはそれを使う会議の形",
+   "nominal_group": "ファシリテーションは進行全般、ノミナル・グループは決まった手順の技法"
+  }
  },
  {
   "id": "social_loafing",
@@ -1177,7 +1492,13 @@
   "confusable": [
    "groupthink",
    "team_performance_assessment"
-  ]
+  ],
+  "gist": "集団だと一人ひとりが手を抜く現象",
+  "analogy": "綱引きで人数が増えるほど、一人あたりが力を抜いてしまうこと",
+  "diff": {
+   "groupthink": "社会的手抜きは努力が減る現象、集団浅慮は同調で誤った決定をする現象",
+   "team_performance_assessment": "手抜きは起こり得る現象、評価はチームの有効性を測る活動"
+  }
  },
  {
   "id": "consensus",
@@ -1204,7 +1525,14 @@
    "unanimity",
    "fist_of_five",
    "majority_vote"
-  ]
+  ],
+  "gist": "全員が納得して支持できる状態で決める",
+  "analogy": "家族旅行の行き先で、一番の希望でなくても全員が「それでいいよ」と言える案に決める",
+  "diff": {
+   "unanimity": "コンセンサスは全員が受け入れればよい、全会一致は全員の賛成が必要",
+   "fist_of_five": "コンセンサスは決め方、フィスト・オブ・ファイブは支持度を確かめる道具",
+   "majority_vote": "コンセンサスは全員が受け入れる、過半数は半数超の賛成で決まる"
+  }
  },
  {
   "id": "unanimity",
@@ -1229,7 +1557,13 @@
   "confusable": [
    "consensus",
    "majority_vote"
-  ]
+  ],
+  "gist": "全員が賛成したときだけ決まる",
+  "analogy": "陪審員の評決のように、一人でも反対すれば決まらない決め方",
+  "diff": {
+   "consensus": "全会一致は全員の賛成が必要、コンセンサスは全員が受け入れればよい",
+   "majority_vote": "全会一致は一人の反対で決まらない、過半数は半数超の賛成で決まる"
+  }
  },
  {
   "id": "majority_vote",
@@ -1256,7 +1590,14 @@
    "plurality_vote",
    "unanimity",
    "consensus"
-  ]
+  ],
+  "gist": "半数を超える支持で決まる",
+  "analogy": "クラス30人の投票で、16人以上が賛成した案に決めること",
+  "diff": {
+   "plurality_vote": "過半数は半数超が必要、相対多数は半数未満でも最多なら決まる",
+   "unanimity": "過半数は半数超で決まる、全会一致は全員の賛成が必要",
+   "consensus": "過半数は票数で決める、コンセンサスは全員が受け入れる状態で決める"
+  }
  },
  {
   "id": "plurality_vote",
@@ -1281,7 +1622,13 @@
   "confusable": [
    "majority_vote",
    "dot_voting"
-  ]
+  ],
+  "gist": "半数未満でも最多票の案に決める",
+  "analogy": "3つの候補から選ぶ学級委員選挙で、得票が4割でも一番多ければ当選するようなもの",
+  "diff": {
+   "majority_vote": "相対多数は最多なら決まる、過半数は半数超の支持が必要",
+   "dot_voting": "相対多数は1人1票で最多を選ぶ、ドット投票は複数の印を配分する"
+  }
  },
  {
   "id": "autocratic_decision",
@@ -1308,7 +1655,14 @@
    "consensus",
    "conflict_force",
    "democratic_leadership"
-  ]
+  ],
+  "gist": "一人が最終的に単独で決める",
+  "analogy": "夕飯のメニューを、家族の希望は聞きつつも最後は料理する人が一人で決めること",
+  "diff": {
+   "consensus": "独裁的は一人で決めて速い、コンセンサスは全員が受け入れるまで話す",
+   "conflict_force": "独裁的は意思決定の方法、強制／指示は対立を一方的に決着させる手法",
+   "democratic_leadership": "独裁的は一人で決める、民主型は皆の意見を聞いてから決める"
+  }
  },
  {
   "id": "fist_of_five",
@@ -1335,7 +1689,14 @@
    "roman_voting",
    "dot_voting",
    "consensus"
-  ]
+  ],
+  "gist": "指の本数0〜5で支持の度合いを示す",
+  "analogy": "「この店でいい？」に指の本数で答え、少ない人の理由を聞いてから決める友人同士",
+  "diff": {
+   "roman_voting": "フィスト・オブ・ファイブは6段階、ローマ式は親指の上・横・下の3択",
+   "dot_voting": "フィスト・オブ・ファイブは1案への支持度、ドット投票は多数の候補から選ぶ",
+   "consensus": "フィスト・オブ・ファイブは確認の道具、コンセンサスは決め方そのもの"
+  }
  },
  {
   "id": "roman_voting",
@@ -1361,7 +1722,13 @@
   "confusable": [
    "fist_of_five",
    "dot_voting"
-  ]
+  ],
+  "gist": "親指の上・横・下で賛否を示す",
+  "analogy": "「今日は外食でいい？」に家族が親指を上げ下げして一斉に答えるようなもの",
+  "diff": {
+   "fist_of_five": "ローマ式は賛成・中立・反対の3択、フィスト・オブ・ファイブは0〜5の段階",
+   "dot_voting": "ローマ式は1案への賛否、ドット投票は複数候補に印を配る"
+  }
  },
  {
   "id": "dot_voting",
@@ -1388,7 +1755,14 @@
    "roman_voting",
    "multicriteria_decision",
    "nominal_group"
-  ]
+  ],
+  "gist": "持ち票のシールを配って優先度を決める",
+  "analogy": "文化祭の出し物候補に、一人3枚のシールを好きな案に貼って人気を見る",
+  "diff": {
+   "roman_voting": "ドット投票は多数の候補に印を配る、ローマ式は1案への賛否",
+   "multicriteria_decision": "ドット投票は好みで印を配る、多基準分析は基準と重みで採点",
+   "nominal_group": "ドット投票は投票の方法、ノミナル・グループは発想から順位付けまでの手順"
+  }
  },
  {
   "id": "multicriteria_decision",
@@ -1414,7 +1788,13 @@
   "confusable": [
    "dot_voting",
    "alternatives_analysis"
-  ]
+  ],
+  "gist": "基準と重みで採点し選択肢を比べる",
+  "analogy": "家選びで「家賃3割・駅からの距離4割・広さ3割」と重みを決めて各物件を点数化すること",
+  "diff": {
+   "dot_voting": "多基準分析は基準と重みで採点、ドット投票は好みで印を配る",
+   "alternatives_analysis": "多基準分析は採点で比べる具体的な手法、代替案分析は選択肢を比べること全般"
+  }
  },
  {
   "id": "nominal_group",
@@ -1440,6 +1820,19 @@
    "brainstorming",
    "dot_voting",
    "delphi"
+  ],
+  "gist": "個人で考え、順に共有し、投票で絞る",
+  "analogy": "学級会で各自が紙に案を書き、順番に読み上げ、話し合ってから投票で決めるやり方",
+  "diff": {
+   "brainstorming": "ノミナル・グループはまず黙って個人で考える、ブレストは自由に口に出す",
+   "dot_voting": "ノミナル・グループは一連の手順、ドット投票はその中でも使える投票方法",
+   "delphi": "ノミナル・グループは対面で行う、デルファイ法は匿名で意見を繰り返し集める"
+  },
+  "steps": [
+   "各自が黙って書き出す",
+   "順番に一つずつ共有",
+   "討議で内容を明確化",
+   "投票で順位を付ける"
   ]
  },
  {
@@ -1466,7 +1859,14 @@
    "nominal_group",
    "mind_mapping",
    "affinity_diagram"
-  ]
+  ],
+  "gist": "批判せず自由にたくさん案を出す",
+  "analogy": "旅行先の候補を、「それは無理」と言わずに家族で思いつくまま挙げていくこと",
+  "diff": {
+   "nominal_group": "ブレストは自由に口に出す、ノミナル・グループはまず個人で書き順番に出す",
+   "mind_mapping": "ブレストは案を出す話し合い、マインド・マッピングは放射状に図で広げる",
+   "affinity_diagram": "ブレストは案を出す、親和図は出た案を似たもの同士にまとめる"
+  }
  },
  {
   "id": "mind_mapping",
@@ -1491,7 +1891,13 @@
   "confusable": [
    "brainstorming",
    "affinity_diagram"
-  ]
+  ],
+  "gist": "中心の主題から枝分かれで考えを広げる図",
+  "analogy": "紙の真ん中に「引っ越し」と書き、荷造り・手続き・掃除と枝を伸ばしていくメモ",
+  "diff": {
+   "brainstorming": "マインド・マッピングは放射状の図、ブレストは自由な話し合い",
+   "affinity_diagram": "マインド・マップは中心から広げる、親和図は出た案をグループにまとめる"
+  }
  },
  {
   "id": "cognitive_bias",
@@ -1517,7 +1923,14 @@
    "confirmation_bias",
    "anchoring_bias",
    "halo_effect"
-  ]
+  ],
+  "gist": "判断を系統的にゆがめる思考の癖",
+  "analogy": "「最近事故のニュースを見たから飛行機は危ない」と感じてしまうような思い込み",
+  "diff": {
+   "confirmation_bias": "認知バイアスは偏りの総称、確証バイアスはその一種",
+   "anchoring_bias": "認知バイアスは総称、アンカリングは最初の数字に引きずられる一種",
+   "halo_effect": "認知バイアスは総称、ハロー効果は目立つ長所に全体が引きずられる一種"
+  }
  },
  {
   "id": "confirmation_bias",
@@ -1543,7 +1956,14 @@
    "cognitive_bias",
    "anchoring_bias",
    "groupthink"
-  ]
+  ],
+  "gist": "自説に合う情報ばかり集める癖",
+  "analogy": "欲しい家電を決めてから、良い口コミばかり読んで悪い口コミは読み飛ばすこと",
+  "diff": {
+   "cognitive_bias": "確証バイアスは一種類、認知バイアスはその総称",
+   "anchoring_bias": "確証は自説に合う情報を集める、アンカリングは最初の数字に引きずられる",
+   "groupthink": "確証は個人の思考の癖、集団浅慮は集団が同調して誤る現象"
+  }
  },
  {
   "id": "anchoring_bias",
@@ -1570,7 +1990,14 @@
    "confirmation_bias",
    "cognitive_bias",
    "planning_poker"
-  ]
+  ],
+  "gist": "最初の数字に判断が引きずられる",
+  "analogy": "「定価10万円が今なら5万円」と見ると、5万円が安く感じてしまうこと",
+  "diff": {
+   "confirmation_bias": "アンカリングは最初の数字に引きずられる、確証は自説に合う情報を集める",
+   "cognitive_bias": "アンカリングは一種類、認知バイアスはその総称",
+   "planning_poker": "アンカリングは防ぎたい偏り、ポーカーは一斉に出してそれを防ぐ手法"
+  }
  },
  {
   "id": "halo_effect",
@@ -1596,7 +2023,13 @@
   "confusable": [
    "cognitive_bias",
    "confirmation_bias"
-  ]
+  ],
+  "gist": "一つの長所で全体を高く評価してしまう",
+  "analogy": "字がきれいな生徒を見ると、成績や性格まで良さそうに思えてしまうこと",
+  "diff": {
+   "cognitive_bias": "ハロー効果は一種類、認知バイアスはその総称",
+   "confirmation_bias": "ハロー効果は目立つ一面に全体が引きずられる、確証は自説に合う情報を集める"
+  }
  },
  {
   "id": "groupthink",
@@ -1623,7 +2056,14 @@
    "social_loafing",
    "confirmation_bias",
    "delphi"
-  ]
+  ],
+  "gist": "和を優先して異論が出ず誤る現象",
+  "analogy": "仲の良いグループで、誰も反対せず無理な旅行計画に決まってしまうこと",
+  "diff": {
+   "social_loafing": "集団浅慮は同調で判断を誤る、社会的手抜きは努力が減る",
+   "confirmation_bias": "集団浅慮は集団の現象、確証バイアスは個人の思考の癖",
+   "delphi": "集団浅慮は防ぎたい現象、デルファイ法は匿名で意見を集めてそれを防ぐ"
+  }
  },
  {
   "id": "ethics_code",
@@ -1650,7 +2090,14 @@
    "value_responsibility",
    "value_fairness",
    "aspirational_mandatory"
-  ]
+  ],
+  "gist": "PMが守る4つの価値と行動の基準",
+  "analogy": "医師の倫理綱領のように、その職業に就く人が守るべき行動の約束を明文化したもの",
+  "diff": {
+   "value_responsibility": "倫理規定は4価値の全体、責任はその中の一つ",
+   "value_fairness": "倫理規定は4価値の全体、公正はその中の一つ",
+   "aspirational_mandatory": "倫理規定は全体、願望的・強制的はその各価値の中の2種類の基準"
+  }
  },
  {
   "id": "aspirational_mandatory",
@@ -1674,7 +2121,12 @@
   "situation": "倫理研修で講師は、規定の各価値には「常に相手の文化を理解しようと努める」のような努めるべき理想と、「欺く行為をしない」のように違反すれば資格処分の対象となり得る義務の、二つの水準があると説明した。",
   "confusable": [
    "ethics_code"
-  ]
+  ],
+  "gist": "目指す基準と必ず守る基準の2種類",
+  "analogy": "学校の「毎日元気に挨拶しよう」という目標と「いじめは禁止」という校則の違い",
+  "diff": {
+   "ethics_code": "願望的・強制的は基準の種類、倫理規定はそれを含む規定全体"
+  }
  },
  {
   "id": "value_responsibility",
@@ -1700,7 +2152,14 @@
    "value_honesty",
    "ethics_violation_reporting",
    "value_respect"
-  ]
+  ],
+  "gist": "自分の決定と結果を引き受けること",
+  "analogy": "自分が割った皿を隠さず「私が割りました」と言い、弁償や片付けをすること",
+  "diff": {
+   "value_honesty": "責任は結果を引き受ける、誠実は偽らずに事実を伝える",
+   "ethics_violation_reporting": "責任は価値全般、違反の報告はその中の具体的な行動の一つ",
+   "value_respect": "責任は自分の決定と結果を引き受ける、尊重は相手や資源を大切に扱う"
+  }
  },
  {
   "id": "value_respect",
@@ -1726,7 +2185,14 @@
    "value_fairness",
    "cultural_awareness",
    "value_responsibility"
-  ]
+  ],
+  "gist": "自分・他者・資源を大切に扱うこと",
+  "analogy": "借りた物を丁寧に使い、相手の話を最後まで聞き、陰口でなく本人と直接話すこと",
+  "diff": {
+   "value_fairness": "尊重は相手を大切に扱う、公正は偏らず公平に判断する",
+   "cultural_awareness": "尊重は倫理規定の価値、文化的認識は文化の違いへの理解と配慮",
+   "value_responsibility": "尊重は他者や資源を大切にする、責任は自分の結果を引き受ける"
+  }
  },
  {
   "id": "value_fairness",
@@ -1753,7 +2219,14 @@
    "conflict_of_interest",
    "value_honesty",
    "value_respect"
-  ]
+  ],
+  "gist": "私情や偏りなく公平に判断すること",
+  "analogy": "審判が、自分の子どもが出ている試合でも判定を変えないこと",
+  "diff": {
+   "conflict_of_interest": "公正は価値全般、利益相反は公正を損ないかねない具体的な状況",
+   "value_honesty": "公正は偏らず判断する、誠実は偽りなく伝える",
+   "value_respect": "公正は公平に扱う、尊重は相手を大切に扱う"
+  }
  },
  {
   "id": "value_honesty",
@@ -1779,7 +2252,13 @@
   "confusable": [
    "value_responsibility",
    "value_fairness"
-  ]
+  ],
+  "gist": "偽らず事実をそのまま伝えること",
+  "analogy": "遅れている宿題を「ほぼ終わった」とごまかさず、残りの量を正直に言うこと",
+  "diff": {
+   "value_responsibility": "誠実は事実を偽りなく伝える、責任は結果を引き受ける",
+   "value_fairness": "誠実は偽らない、公正は偏らずに判断する"
+  }
  },
  {
   "id": "conflict_of_interest",
@@ -1804,7 +2283,13 @@
   "confusable": [
    "value_fairness",
    "ethics_violation_reporting"
-  ]
+  ],
+  "gist": "私的な利益が判断をゆがめかねない状況",
+  "analogy": "業者選びの担当者が、選考に親戚の会社が入っていると気づいた場面",
+  "diff": {
+   "value_fairness": "利益相反は具体的な状況、公正はそこで守るべき価値",
+   "ethics_violation_reporting": "利益相反は自ら開示する状況、違反の報告は他者の違反を伝える行動"
+  }
  },
  {
   "id": "ethics_violation_reporting",
@@ -1830,6 +2315,13 @@
    "value_responsibility",
    "conflict_of_interest",
    "compliance"
-  ]
+  ],
+  "gist": "違法・非倫理の行為を事実確認して報告",
+  "analogy": "同僚の経費の水増しに気づき、うわさで広めず証拠を確かめて上司や窓口に伝えること",
+  "diff": {
+   "value_responsibility": "違反の報告は具体的な行動、責任はそれを含む価値全般",
+   "conflict_of_interest": "違反の報告は不正を伝える行動、利益相反は判断がゆがみかねない状況",
+   "compliance": "違反の報告は個人の行動、コンプライアンスは法令や規則を守ること全般"
+  }
  }
 ]

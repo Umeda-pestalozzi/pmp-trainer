@@ -23,7 +23,14 @@
    "stakeholder_register",
    "stakeholder_identification",
    "sponsor"
-  ]
+  ],
+  "gist": "プロジェクトに影響を与える人や受ける人",
+  "analogy": "家の建て替えでの家族、大工、近所の人、役所。工事に口を出す人も騒音を受ける人も含む",
+  "diff": {
+   "stakeholder_register": "ステークホルダーは人そのもの、登録簿はその情報をまとめた記録",
+   "stakeholder_identification": "ステークホルダーは対象の人、特定はそれを洗い出す活動",
+   "sponsor": "ステークホルダーは関係者全般、スポンサーは資金と後ろ盾を出す一人"
+  }
  },
  {
   "id": "stakeholder_engagement_plan",
@@ -49,7 +56,14 @@
    "stakeholder_register",
    "communication_management_plan",
    "engagement_assessment_matrix"
-  ]
+  ],
+  "gist": "関係者をどう関わらせるかの方針書",
+  "analogy": "結婚式で、どの親戚にいつどう相談し味方になってもらうかを書いた段取りメモ",
+  "diff": {
+   "stakeholder_register": "計画書はどう関与させるか、登録簿は誰がいるかの記録",
+   "communication_management_plan": "関与計画は関係者を巻き込む戦略、コミュ計画は情報の伝え方",
+   "engagement_assessment_matrix": "計画書は方針と行動、評価マトリックスは関与度の現状と目標の表"
+  }
  },
  {
   "id": "engagement_assessment_matrix",
@@ -75,7 +89,14 @@
    "stakeholder_engagement_plan",
    "stakeholder_analysis",
    "desired_engagement"
-  ]
+  ],
+  "gist": "関与度の今と目標を5段階で並べる表",
+  "analogy": "通知表に「今の成績」と「目標の成績」を並べて書き、差のある科目から手を打つ",
+  "diff": {
+   "stakeholder_engagement_plan": "評価マトリックスは関与度の比較表、計画書は関与させる方針全体",
+   "stakeholder_analysis": "評価マトリックスは関与度に絞った表、分析は利害や権力など全般を調べる",
+   "desired_engagement": "マトリックスは比べる表、望ましいレベルはそこに書くD（目標）の値"
+  }
  },
  {
   "id": "engagement_unaware",
@@ -100,7 +121,13 @@
   "confusable": [
    "engagement_neutral",
    "engagement_resistant"
-  ]
+  ],
+  "gist": "プロジェクトがあること自体を知らない",
+  "analogy": "近所で工事が始まると知らされていない住人。まだ賛成も反対もしていない",
+  "diff": {
+   "engagement_neutral": "不認識は存在を知らない、中立は知っているが賛否を示さない",
+   "engagement_resistant": "不認識は知らないだけ、抵抗は知った上で反対している"
+  }
  },
  {
   "id": "engagement_resistant",
@@ -126,7 +153,14 @@
    "engagement_neutral",
    "resistance_to_change",
    "engagement_unaware"
-  ]
+  ],
+  "gist": "知った上で変化に反対している",
+  "analogy": "マンションの大規模修繕を知って「費用が高い」と反対している住人",
+  "diff": {
+   "engagement_neutral": "抵抗は反対している、中立は知っていて賛否を示さない",
+   "resistance_to_change": "抵抗は関与度の段階名、変化への抵抗は人の反応そのもの",
+   "engagement_unaware": "抵抗は知った上で反対、不認識はまだ知らない"
+  }
  },
  {
   "id": "engagement_neutral",
@@ -152,7 +186,14 @@
    "engagement_unaware",
    "engagement_supportive",
    "engagement_resistant"
-  ]
+  ],
+  "gist": "知っているが賛成も反対もしていない",
+  "analogy": "町内の祭りの計画を知っているが、手伝いも反対もしない住人",
+  "diff": {
+   "engagement_unaware": "中立は知っている、不認識はそもそも知らない",
+   "engagement_supportive": "中立は賛否を示さない、支援は変化を受け入れ支持する",
+   "engagement_resistant": "中立は反対していない、抵抗は反対している"
+  }
  },
  {
   "id": "engagement_supportive",
@@ -177,7 +218,13 @@
   "confusable": [
    "engagement_leading",
    "engagement_neutral"
-  ]
+  ],
+  "gist": "変化を受け入れて支持している",
+  "analogy": "町内の祭りに賛成して協賛金を出すが、運営には加わらない住人",
+  "diff": {
+   "engagement_leading": "支援は支持している、指導は自ら成功に向けて推進する",
+   "engagement_neutral": "支援は支持している、中立は賛否を示さない"
+  }
  },
  {
   "id": "engagement_leading",
@@ -202,7 +249,13 @@
   "confusable": [
    "engagement_supportive",
    "change_champion"
-  ]
+  ],
+  "gist": "成功に向けて自ら積極的に推進している",
+  "analogy": "町内の祭りの実行委員として、自ら人を集め段取りを進める住人",
+  "diff": {
+   "engagement_supportive": "指導は自ら推進する、支援は支持にとどまる",
+   "change_champion": "指導は関与度の段階名、チェンジ・チャンピオンは変革を広める人の役割"
+  }
  },
  {
   "id": "power_influence_grid",
@@ -228,7 +281,14 @@
    "power_interest_grid",
    "impact_influence_grid",
    "salience_model"
-  ]
+  ],
+  "gist": "権力と能動的な関与度の2軸で分ける図",
+  "analogy": "学校行事で、決定権の強さと口出しの多さで保護者を4つに分けて接し方を決める表",
+  "diff": {
+   "power_interest_grid": "権力・影響度は能動的な関与が軸、権力・関心度は関心の高さが軸",
+   "impact_influence_grid": "権力・影響度は権限が軸、影響度・インパクトは変更を起こす力が軸",
+   "salience_model": "グリッドは2軸の4分類、突出モデルは権力・緊急性・正当性の3属性"
+  }
  },
  {
   "id": "impact_influence_grid",
@@ -253,7 +313,13 @@
   "confusable": [
    "power_influence_grid",
    "power_interest_grid"
-  ]
+  ],
+  "gist": "関与の度合いと変更を起こす力の2軸の図",
+  "analogy": "家づくりで、口出しの多さと、設計を変えさせる力の大きさで親族を4つに分ける表",
+  "diff": {
+   "power_influence_grid": "影響度・インパクトは変更を起こす力が軸、権力・影響度は権限が軸",
+   "power_interest_grid": "影響度・インパクトは変更を起こす力が軸、権力・関心度は権限と関心が軸"
+  }
  },
  {
   "id": "salience_model",
@@ -280,7 +346,14 @@
    "power_influence_grid",
    "stakeholder_cube",
    "power_interest_grid"
-  ]
+  ],
+  "gist": "権力・緊急性・正当性の3つで重要度を見る",
+  "analogy": "来客の対応順を「偉い人か」「急ぎか」「用件がもっともか」の3つで決めるようなもの",
+  "diff": {
+   "power_influence_grid": "突出モデルは3属性の重なり、権力・影響度グリッドは2軸の4分類",
+   "stakeholder_cube": "突出モデルは3つの円の重なり、キューブはグリッドの軸を立体にした図",
+   "power_interest_grid": "突出モデルは3属性、権力・関心度グリッドは2軸"
+  }
  },
  {
   "id": "stakeholder_cube",
@@ -303,7 +376,13 @@
   "confusable": [
    "salience_model",
    "power_interest_grid"
-  ]
+  ],
+  "gist": "グリッドの軸を組み合わせた立体の図",
+  "analogy": "平面の地図に高さを加えた立体模型。関係者を縦・横・奥行きの3方向から見る",
+  "diff": {
+   "salience_model": "キューブは3軸の立方体、突出モデルは3属性の円の重なり",
+   "power_interest_grid": "キューブは3次元、権力・関心度グリッドは2軸の平面"
+  }
  },
  {
   "id": "directions_of_influence",
@@ -328,7 +407,13 @@
   "confusable": [
    "power_interest_grid",
    "escalation"
-  ]
+  ],
+  "gist": "上・下・外・横の向きで関係者を分ける",
+  "analogy": "会社員から見た上司、部下、取引先、同期のように、相手のいる方向で分けること",
+  "diff": {
+   "power_interest_grid": "影響の方向は向きで分ける、権力・関心度グリッドは強さと関心で分ける",
+   "escalation": "影響の方向は関係者の分類、エスカレーションは上位へ問題を引き上げる行動"
+  }
  },
  {
   "id": "stakeholder_analysis",
@@ -352,7 +437,14 @@
    "stakeholder_identification",
    "stakeholder_register",
    "engagement_assessment_matrix"
-  ]
+  ],
+  "gist": "関係者の利害や影響力を調べ扱いを決める",
+  "analogy": "結婚式の招待客について、関係の深さや発言力、期待を整理して席次や配慮を決めること",
+  "diff": {
+   "stakeholder_identification": "分析は洗い出した人を深く調べる、特定は誰がいるか洗い出す",
+   "stakeholder_register": "分析は調べる手法、登録簿は結果を記録した文書",
+   "engagement_assessment_matrix": "分析は利害や権力など全般、評価マトリックスは関与度に絞った表"
+  }
  },
  {
   "id": "expectation_management",
@@ -379,7 +471,14 @@
    "stakeholder_satisfaction",
    "scope_creep",
    "communication_requirements_analysis"
-  ]
+  ],
+  "gist": "期待を早めにつかみ現実に合わせ続ける",
+  "analogy": "リフォームで「この予算ならここまで」と最初に伝え、途中経過もこまめに共有すること",
+  "diff": {
+   "stakeholder_satisfaction": "期待のマネジメントは働きかけ、満足はその結果の状態",
+   "scope_creep": "期待のマネジメントは期待を調整する、クリープは管理されずに範囲が広がること",
+   "communication_requirements_analysis": "期待のマネジメントは期待の調整、要求事項分析は情報ニーズの把握"
+  }
  },
  {
   "id": "resistance_to_change",
@@ -405,7 +504,14 @@
    "engagement_resistant",
    "change_curve",
    "wiifm"
-  ]
+  ],
+  "gist": "変化への不安から起きる反発",
+  "analogy": "慣れた家計簿アプリから新しいアプリへ替えると言われ、面倒で替えたくないと思う気持ち",
+  "diff": {
+   "engagement_resistant": "変化への抵抗は人の反応、抵抗（関与度）は5段階の一つの区分",
+   "change_curve": "変化への抵抗は反応そのもの、変化曲線は感情が移る段階のモデル",
+   "wiifm": "変化への抵抗は反発、WIIFMは答えると受け入れが進む「自分の得は」の問い"
+  }
  },
  {
   "id": "organizational_change_management",
@@ -432,7 +538,14 @@
    "kotter",
    "adkar",
    "organizational_readiness"
-  ]
+  ],
+  "gist": "人に働きかけ新しいやり方を定着させる",
+  "analogy": "新しい家電を買って置くだけでなく、家族が使い方を覚え毎日使うまで手助けすること",
+  "diff": {
+   "kotter": "組織変革マネジメントは取り組み全体、コッターはその進め方の8段階モデル",
+   "adkar": "組織変革マネジメントは組織全体、ADKARは個人が変化を受け入れる過程",
+   "organizational_readiness": "変革マネジメントは取り組み、準備度は変化を受け入れられる状態"
+  }
  },
  {
   "id": "kotter",
@@ -459,6 +572,23 @@
    "lewin",
    "adkar",
    "bridges"
+  ],
+  "gist": "組織変革を進める8つの段階",
+  "analogy": "町内の古い慣習を変えるのに、危機感を共有し、仲間を集め、目標を示し、成果を見せて根付かせる流れ",
+  "diff": {
+   "lewin": "コッターは8段階で細かい、レヴィンは解凍・変革・再凍結の3段階",
+   "adkar": "コッターは組織が変革を進める手順、ADKARは個人が受け入れる過程",
+   "bridges": "コッターは変革の進め方、ブリッジズは人の心理的な移行"
+  },
+  "steps": [
+   "危機意識を高める",
+   "推進チームを作る",
+   "ビジョンを作る",
+   "ビジョンを伝える",
+   "障害を取り除く",
+   "短期的な成果を出す",
+   "成果を足場に広げる",
+   "文化に定着させる"
   ]
  },
  {
@@ -485,6 +615,20 @@
    "kotter",
    "lewin",
    "bridges"
+  ],
+  "gist": "個人が変化を受け入れる5つの段階",
+  "analogy": "運動習慣を始める人が、必要性に気づき、やる気になり、やり方を知り、できるようになり、続ける流れ",
+  "diff": {
+   "kotter": "ADKARは個人の受け入れ過程、コッターは組織が変革を進める8段階",
+   "lewin": "ADKARは個人の5要素、レヴィンは組織の解凍・変革・再凍結",
+   "bridges": "ADKARは受け入れに必要な要素の順、ブリッジズは心理的な移行の3段階"
+  },
+  "steps": [
+   "認識（A）",
+   "欲求（D）",
+   "知識（K）",
+   "能力（A）",
+   "定着（R）"
   ]
  },
  {
@@ -512,6 +656,18 @@
    "kotter",
    "force_field_analysis",
    "adkar"
+  ],
+  "gist": "解かし、変え、固めるの3段階",
+  "analogy": "氷を溶かして水にし、新しい型に流し、また凍らせて新しい形に固めるようなもの",
+  "diff": {
+   "kotter": "レヴィンは3段階の大枠、コッターは8段階の詳しい手順",
+   "force_field_analysis": "3段階は変革の流れ、力の場分析は推進力と抑止力を比べる手法",
+   "adkar": "レヴィンは組織の変化の3段階、ADKARは個人の受け入れの5要素"
+  },
+  "steps": [
+   "解凍（現状を解きほぐす）",
+   "変革（新しい状態へ移る）",
+   "再凍結（定着させる）"
   ]
  },
  {
@@ -538,6 +694,18 @@
    "kotter",
    "change_curve",
    "satir"
+  ],
+  "gist": "変化に伴う心の移行の3段階",
+  "analogy": "引っ越しで、前の家に別れを告げ、落ち着かない時期を経て、新しい暮らしに慣れる心の流れ",
+  "diff": {
+   "kotter": "ブリッジズは人の心の移行、コッターは組織が変革を進める手順",
+   "change_curve": "ブリッジズは終わりから始まりの3段階、変化曲線は否認から受容の感情の5段階",
+   "satir": "ブリッジズは心理的な移行、サティアは成果の上下の推移"
+  },
+  "steps": [
+   "終わり",
+   "ニュートラル・ゾーン",
+   "新たな始まり"
   ]
  },
  {
@@ -564,6 +732,20 @@
    "bridges",
    "change_curve",
    "tuckman"
+  ],
+  "gist": "変化で成果が落ちて持ち直すまでの5段階",
+  "analogy": "新しいスマホに替えて、最初は戸惑い操作が遅くなり、慣れると前より速くなる流れ",
+  "diff": {
+   "bridges": "サティアは成果の推移、ブリッジズは心理的な移行の3段階",
+   "change_curve": "サティアは成果の推移の5段階、変化曲線は感情の移り変わりの5段階",
+   "tuckman": "サティアは変化への反応、タックマンはチームが育つ段階"
+  },
+  "steps": [
+   "旧来の現状",
+   "抵抗",
+   "混乱",
+   "統合",
+   "新たな現状"
   ]
  },
  {
@@ -590,6 +772,19 @@
   "confusable": [
    "chasm",
    "change_champion"
+  ],
+  "gist": "新しいものが広まる順に人を5層に分ける",
+  "analogy": "新型スマホが、発売日に並ぶ人、評判を見て買う人、周りが持ってから買う人へと広がる流れ",
+  "diff": {
+   "chasm": "普及理論は5層への広がり全体、キャズムは初期層と多数派の間の溝",
+   "change_champion": "普及理論は広まり方の理論、チャンピオンは周囲に広める人の役割"
+  },
+  "steps": [
+   "イノベーター",
+   "アーリーアダプター",
+   "アーリーマジョリティ",
+   "レイトマジョリティ",
+   "ラガード"
   ]
  },
  {
@@ -614,7 +809,14 @@
    "communication_channels",
    "communication_technology",
    "communication_management_plan"
-  ]
+  ],
+  "gist": "誰が何の情報をいつ必要とするかを調べる",
+  "analogy": "家族の誰がどの連絡を、いつ、電話かメッセージかで欲しがっているかを確かめること",
+  "diff": {
+   "communication_channels": "要求事項分析は情報ニーズの把握、チャネル数は経路の数の計算",
+   "communication_technology": "要求事項分析は何が必要か、技術はどの手段で伝えるか",
+   "communication_management_plan": "要求事項分析は調べる活動、計画書はその結果を踏まえた方針"
+  }
  },
  {
   "id": "communication_technology",
@@ -638,7 +840,14 @@
    "communication_requirements_analysis",
    "push_communication",
    "communication_management_plan"
-  ]
+  ],
+  "gist": "情報をやり取りする手段の選択",
+  "analogy": "急ぎなら電話、記録を残すならメール、全員に知らせるなら掲示板と手段を選ぶこと",
+  "diff": {
+   "communication_requirements_analysis": "技術はどの手段で伝えるか、要求事項分析は何が必要か",
+   "push_communication": "技術は手段の選択全般、プッシュ型は送り手から届ける伝え方の一つ",
+   "communication_management_plan": "技術は手段そのもの、計画書は伝え方全体の方針"
+  }
  },
  {
   "id": "escalation",
@@ -664,7 +873,14 @@
    "risk_escalate",
    "steering_committee",
    "sponsor"
-  ]
+  ],
+  "gist": "権限を超える問題を上位者に上げる",
+  "analogy": "アルバイトが対応できない客の要望を、決まった手順で店長に引き継ぐこと",
+  "diff": {
+   "risk_escalate": "エスカレーションは問題を上げる行動全般、リスク対応では範囲外のリスクを渡す戦略",
+   "steering_committee": "エスカレーションは上げる行動、ステアリング・コミッティは上げ先の会議体",
+   "sponsor": "エスカレーションは行動、スポンサーはその主な上げ先の一人"
+  }
  },
  {
   "id": "change_champion",
@@ -690,7 +906,14 @@
    "change_agent",
    "engagement_leading",
    "diffusion_of_innovation"
-  ]
+  ],
+  "gist": "現場で変革の良さを広める支持者",
+  "analogy": "新しいゴミ分別ルールを、自ら実践して近所に勧めてくれる顔の広い住人",
+  "diff": {
+   "change_agent": "チャンピオンは現場で支持を広める、エージェントは変革を公式に主導する",
+   "engagement_leading": "チャンピオンは役割、指導は関与度の段階名",
+   "diffusion_of_innovation": "チャンピオンは広める人、普及理論は広まり方の理論"
+  }
  },
  {
   "id": "steering_committee",
@@ -717,7 +940,14 @@
    "ccb",
    "sponsor",
    "escalation"
-  ]
+  ],
+  "gist": "上位者が方向性と重要判断を担う会議体",
+  "analogy": "マンション管理組合の理事会。大きな方針や、管理人では決められない問題を決める",
+  "diff": {
+   "ccb": "ステアリング・コミッティは方向付けと上位判断、CCBは個々の変更要求の審議",
+   "sponsor": "コミッティは複数人の会議体、スポンサーは資金と後ろ盾を出す個人や集団",
+   "escalation": "コミッティは判断の場、エスカレーションはそこへ問題を上げる行動"
+  }
  },
  {
   "id": "political_awareness",
@@ -743,7 +973,14 @@
    "informal_organization",
    "influence",
    "stakeholder_analysis"
-  ]
+  ],
+  "gist": "組織内の力関係を読み取って動く",
+  "analogy": "親族の集まりで、誰の意見が通りやすいか、誰と誰が仲が悪いかを知って話を進めること",
+  "diff": {
+   "informal_organization": "政治的認識は読み取る力、非公式組織は読み取る対象のつながり",
+   "influence": "政治的認識は力関係を理解すること、影響力は実際に人を動かす力",
+   "stakeholder_analysis": "政治的認識は個人の感覚と行動、分析は関係者を体系的に調べる手法"
+  }
  },
  {
   "id": "organizational_culture",
@@ -770,7 +1007,14 @@
    "eef",
    "schein",
    "hofstede"
-  ]
+  ],
+  "gist": "組織で共有された価値観や慣行",
+  "analogy": "家ごとの「当たり前」。食事は全員そろってから、などの言葉にしない決まり",
+  "diff": {
+   "eef": "組織文化は環境要因の一つ、組織体の環境要因はそれを含む全体",
+   "schein": "組織文化は対象そのもの、シャインはそれを3層で捉えるモデル",
+   "hofstede": "組織文化は組織の価値観、ホフステードは国の文化の違いを比べる枠組み"
+  }
  },
  {
   "id": "hofstede",
@@ -797,7 +1041,14 @@
    "power_distance",
    "uncertainty_avoidance",
    "high_low_context"
-  ]
+  ],
+  "gist": "国の文化の違いを複数の次元で比べる",
+  "analogy": "各国の家庭を「親に意見を言いやすいか」「個人か家族優先か」などの物差しで比べること",
+  "diff": {
+   "power_distance": "ホフステードは枠組み全体、権力格差はその次元の一つ",
+   "uncertainty_avoidance": "ホフステードは枠組み全体、不確実性の回避はその次元の一つ",
+   "high_low_context": "ホフステードは複数次元の枠組み、高低コンテキストはホールの区分"
+  }
  },
  {
   "id": "stakeholder_identification",
@@ -823,7 +1074,14 @@
    "stakeholder_analysis",
    "stakeholder_register",
    "stakeholder"
-  ]
+  ],
+  "gist": "関係する人や組織を洗い出し記録する",
+  "analogy": "引っ越しの前に、住所変更を知らせる相手を家族、勤め先、役所、銀行と書き出すこと",
+  "diff": {
+   "stakeholder_analysis": "特定は誰がいるか洗い出す、分析はその人の利害や影響を調べる",
+   "stakeholder_register": "特定は洗い出す活動、登録簿はその結果の記録",
+   "stakeholder": "特定は洗い出す活動、ステークホルダーは洗い出される対象"
+  }
  },
  {
   "id": "stakeholder_performance_domain",
@@ -846,7 +1104,13 @@
   "confusable": [
    "stakeholder_satisfaction",
    "stakeholder_analysis"
-  ]
+  ],
+  "gist": "関係者と良い関係を築く活動の領域",
+  "analogy": "家づくりで、家族・近所・業者と良い関係を保つための心配りをまとめた章",
+  "diff": {
+   "stakeholder_satisfaction": "パフォーマンス領域は活動のまとまり、満足はその成果の一つ",
+   "stakeholder_analysis": "パフォーマンス領域は活動全体、分析はその中の手法の一つ"
+  }
  },
  {
   "id": "manage_stakeholder_engagement",
@@ -870,7 +1134,14 @@
    "monitor_stakeholder_engagement",
    "stakeholder_engagement_plan",
    "issue_log"
-  ]
+  ],
+  "gist": "計画に沿って関係者に働きかけ協働する",
+  "analogy": "結婚式の準備中、親戚の心配事を聞いてその都度対応し、協力してもらうこと",
+  "diff": {
+   "monitor_stakeholder_engagement": "マネジメントは実際の働きかけ、監視は関与の状態を測り見直す",
+   "stakeholder_engagement_plan": "マネジメントは実行する活動、計画書は事前に決めた方針",
+   "issue_log": "マネジメントは働きかけの活動、課題ログは出た懸念を記録し追う文書"
+  }
  },
  {
   "id": "monitor_stakeholder_engagement",
@@ -893,7 +1164,13 @@
   "confusable": [
    "manage_stakeholder_engagement",
    "engagement_assessment_matrix"
-  ]
+  ],
+  "gist": "関与の状態を測り戦略を見直す",
+  "analogy": "ダイエット中に体重を定期的に測り、減っていなければ食事の計画を変えること",
+  "diff": {
+   "manage_stakeholder_engagement": "監視は状態を測り見直す、マネジメントは実際に働きかける",
+   "engagement_assessment_matrix": "監視は継続的な活動、評価マトリックスはそこで使う表"
+  }
  },
  {
   "id": "desired_engagement",
@@ -918,7 +1195,13 @@
   "confusable": [
    "engagement_assessment_matrix",
    "stakeholder_engagement_plan"
-  ]
+  ],
+  "gist": "各関係者に求める関与の度合いの目標",
+  "analogy": "クラス全員に学級委員を求めず、人ごとに「係を一つ担当」など役割に合った目標を決める",
+  "diff": {
+   "engagement_assessment_matrix": "望ましいレベルは目標値、評価マトリックスは現状と並べる表",
+   "stakeholder_engagement_plan": "望ましいレベルは目標、計画書はそこへ導く戦略と行動"
+  }
  },
  {
   "id": "customer",
@@ -943,7 +1226,13 @@
   "confusable": [
    "end_user",
    "sponsor"
-  ]
+  ],
+  "gist": "成果物を求め、受け入れ、対価を払う側",
+  "analogy": "子どもにランドセルを買う親。お金を払い選ぶのは親だが、使うのは子ども",
+  "diff": {
+   "end_user": "顧客は購入し承認する側、エンドユーザーは実際に使う人",
+   "sponsor": "顧客は成果物を受け取り対価を払う、スポンサーは資金と後ろ盾を出す"
+  }
  },
  {
   "id": "end_user",
@@ -969,7 +1258,13 @@
   "confusable": [
    "customer",
    "persona"
-  ]
+  ],
+  "gist": "成果物を実際に使う人",
+  "analogy": "親が買ったランドセルを毎日背負って通う子ども",
+  "diff": {
+   "customer": "エンドユーザーは実際に使う人、顧客は購入や承認をする人",
+   "persona": "エンドユーザーは実在の利用者、ペルソナはそれを表す架空の人物像"
+  }
  },
  {
   "id": "stakeholder_satisfaction",
@@ -995,7 +1290,14 @@
    "expectation_management",
    "nps",
    "stakeholder_performance_domain"
-  ]
+  ],
+  "gist": "関係者がどれだけ満足しているか",
+  "analogy": "リフォームが予定どおり終わっても、住む家族が気に入らなければ成功とは言いにくい",
+  "diff": {
+   "expectation_management": "満足は結果の状態、期待のマネジメントはそこへ導く働きかけ",
+   "nps": "満足は関係者の満足全般、NPSは推奨意向で測る指標の一つ",
+   "stakeholder_performance_domain": "満足は成果の一つ、パフォーマンス領域は活動全体"
+  }
  },
  {
   "id": "stakeholder_prioritization",
@@ -1018,7 +1320,13 @@
   "confusable": [
    "stakeholder_analysis",
    "salience_model"
-  ]
+  ],
+  "gist": "重点的に関わる相手と順序を決める",
+  "analogy": "限られた年末の挨拶回りを、お世話になった度合いや影響の大きさで順番を決めること",
+  "diff": {
+   "stakeholder_analysis": "優先順位付けは順序を決める、分析はその判断材料を集めて調べる",
+   "salience_model": "優先順位付けは決める行為、突出モデルはそこで使える分類の手法"
+  }
  },
  {
   "id": "change_curve",
@@ -1045,6 +1353,20 @@
    "satir",
    "bridges",
    "resistance_to_change"
+  ],
+  "gist": "変化を受け入れるまでの感情の5段階",
+  "analogy": "異動の内示を受け「まさか」「なぜ私が」「せめて」と揺れ、落ち込み、やがて受け入れる流れ",
+  "diff": {
+   "satir": "変化曲線は感情の移り変わり、サティアは成果の推移",
+   "bridges": "変化曲線は否認から受容の5段階、ブリッジズは終わりから始まりの3段階",
+   "resistance_to_change": "変化曲線は段階のモデル、変化への抵抗は反発という反応そのもの"
+  },
+  "steps": [
+   "否認",
+   "怒り",
+   "取引",
+   "抑うつ",
+   "受容"
   ]
  },
  {
@@ -1070,7 +1392,13 @@
   "confusable": [
    "organizational_culture",
    "organizational_change_management"
-  ]
+  ],
+  "gist": "組織を7要素で捉え整合を確かめる",
+  "analogy": "家のリフォームで、間取りだけ変えても配線や家具、家族の暮らし方が合わないと住みにくい",
+  "diff": {
+   "organizational_culture": "7Sは7要素の枠組み、組織文化はその中の共通の価値観に近い要素",
+   "organizational_change_management": "7Sは整合を見る枠組み、変革マネジメントは取り組み全体"
+  }
  },
  {
   "id": "change_agent",
@@ -1095,7 +1423,13 @@
   "confusable": [
    "change_champion",
    "sponsor"
-  ]
+  ],
+  "gist": "組織変革を計画し主導する人や集団",
+  "analogy": "町の再開発で、計画を立てて住民説明会を開き事業を進める担当者やコンサルタント",
+  "diff": {
+   "change_champion": "エージェントは変革を公式に主導する、チャンピオンは現場で支持を広める",
+   "sponsor": "エージェントは変革を進める実務役、スポンサーは資金と後ろ盾を出す"
+  }
  },
  {
   "id": "force_field_analysis",
@@ -1122,7 +1456,14 @@
    "lewin",
    "resistance_to_change",
    "swot"
-  ]
+  ],
+  "gist": "変化を押す力と止める力を比べる",
+  "analogy": "禁煙で「健康・節約」の押す力と「ストレス・付き合い」の止める力を書き出して比べる",
+  "diff": {
+   "lewin": "力の場分析は推進力と抑止力を比べる手法、3段階は変革の流れ",
+   "resistance_to_change": "力の場分析は分析手法、変化への抵抗は抑止力となる反応の一つ",
+   "swot": "力の場分析は変化を押す力と止める力、SWOTは強み・弱み・機会・脅威"
+  }
  },
  {
   "id": "chasm",
@@ -1144,7 +1485,12 @@
   "situation": "新しい分析ツールは、新しもの好きの社員の間では評判になったが、実績や手厚い支援を求める大多数の社員にはなかなか広がらず、普及が途中で止まってしまった。",
   "confusable": [
    "diffusion_of_innovation"
-  ]
+  ],
+  "gist": "初期採用者と多数派の間にある深い溝",
+  "analogy": "新しい調理家電が、料理好きには売れても、一般家庭に広がる前で売れ行きが止まる壁",
+  "diff": {
+   "diffusion_of_innovation": "キャズムは普及の途中の溝、普及理論は5層に広がる過程全体"
+  }
  },
  {
   "id": "change_impact_assessment",
@@ -1169,7 +1515,13 @@
   "confusable": [
    "organizational_change_management",
    "organizational_readiness"
-  ]
+  ],
+  "gist": "誰の仕事がどれだけ変わるかを見積る",
+  "analogy": "引っ越しで、家族それぞれの通勤・通学や買い物がどう変わるかを書き出すこと",
+  "diff": {
+   "organizational_change_management": "影響評価は変化の大きさを調べる、変革マネジメントは取り組み全体",
+   "organizational_readiness": "影響評価は何がどれだけ変わるか、準備度は受け入れられる状態か"
+  }
  },
  {
   "id": "change_fatigue",
@@ -1194,7 +1546,13 @@
   "confusable": [
    "resistance_to_change",
    "organizational_readiness"
-  ]
+  ],
+  "gist": "変化が重なりすぎて疲れ切った状態",
+  "analogy": "転勤、引っ越し、転校が一度に重なり、家族がもう新しいことを受け入れられない状態",
+  "diff": {
+   "resistance_to_change": "変革疲れは変化の多さによる消耗、変化への抵抗は特定の変化への反発",
+   "organizational_readiness": "変革疲れは準備度を下げる状態、準備度は受け入れられる度合い"
+  }
  },
  {
   "id": "wiifm",
@@ -1219,7 +1577,13 @@
   "confusable": [
    "resistance_to_change",
    "adkar"
-  ]
+  ],
+  "gist": "自分にとって何の得があるかという問い",
+  "analogy": "家族に新しい家計簿アプリを勧めるとき「小遣いの残りがすぐ分かる」と本人の得を伝えること",
+  "diff": {
+   "resistance_to_change": "WIIFMは本人が抱く問い、変化への抵抗は答えがないと起きやすい反発",
+   "adkar": "WIIFMは個人の問い、ADKARは受け入れの5段階で主に欲求の段階に関わる"
+  }
  },
  {
   "id": "power_distance",
@@ -1245,7 +1609,14 @@
    "hofstede",
    "individualism_collectivism",
    "psychological_safety"
-  ]
+  ],
+  "gist": "上下の力の差をどれだけ受け入れるか",
+  "analogy": "先生の言うことに生徒が意見しにくい学校と、気軽に意見できる学校の違い",
+  "diff": {
+   "hofstede": "権力格差は次元の一つ、ホフステードはそれを含む枠組み全体",
+   "individualism_collectivism": "権力格差は上下関係の受け止め方、個人・集団主義は個と集団の優先",
+   "psychological_safety": "権力格差は文化の傾向、心理的安全性はチームの安心して話せる状態"
+  }
  },
  {
   "id": "individualism_collectivism",
@@ -1270,7 +1641,13 @@
   "confusable": [
    "hofstede",
    "power_distance"
-  ]
+  ],
+  "gist": "個人を優先するか集団の和を優先するか",
+  "analogy": "自分の希望で進路を決める家庭と、家族全体のことを考えて決める家庭の違い",
+  "diff": {
+   "hofstede": "個人・集団主義は次元の一つ、ホフステードはそれを含む枠組み全体",
+   "power_distance": "個人・集団主義は個と集団の優先、権力格差は上下関係の受け止め方"
+  }
  },
  {
   "id": "uncertainty_avoidance",
@@ -1295,7 +1672,13 @@
   "confusable": [
    "hofstede",
    "power_distance"
-  ]
+  ],
+  "gist": "先の見えない状況をどれだけ避けたいか",
+  "analogy": "旅行で分刻みの計画を立てたい人と、行き当たりばったりを楽しめる人の違い",
+  "diff": {
+   "hofstede": "不確実性の回避は次元の一つ、ホフステードはそれを含む枠組み全体",
+   "power_distance": "不確実性の回避は曖昧さへの耐性、権力格差は上下関係の受け止め方"
+  }
  },
  {
   "id": "high_low_context",
@@ -1321,7 +1704,14 @@
    "hofstede",
    "monochronic_polychronic",
    "nonverbal_communication"
-  ]
+  ],
+  "gist": "察しで伝えるか言葉で明示するか",
+  "analogy": "「そろそろ…」で帰る合図が通じる家と、「9時に帰ります」とはっきり言う家の違い",
+  "diff": {
+   "hofstede": "高低コンテキストはホールの伝え方の区分、ホフステードは国の価値観の多次元比較",
+   "monochronic_polychronic": "高低コンテキストは伝え方の違い、モノ・ポリは時間感覚の違い",
+   "nonverbal_communication": "高低コンテキストは文化の区分、非言語は表情や身振りによる伝達"
+  }
  },
  {
   "id": "monochronic_polychronic",
@@ -1346,7 +1736,13 @@
   "confusable": [
    "high_low_context",
    "hofstede"
-  ]
+  ],
+  "gist": "一つずつ進めるか並行して進めるかの時間感覚",
+  "analogy": "予定表どおり家事を一つずつ片付ける人と、料理しながら電話も洗濯もこなす人の違い",
+  "diff": {
+   "high_low_context": "モノ・ポリは時間感覚、高低コンテキストは伝え方の違い",
+   "hofstede": "モノ・ポリはホールの時間感覚の区分、ホフステードは価値観の多次元比較"
+  }
  },
  {
   "id": "schein",
@@ -1371,6 +1767,17 @@
   "confusable": [
    "organizational_culture",
    "mckinsey_7s"
+  ],
+  "gist": "組織文化を見える層から深い層の3層で見る",
+  "analogy": "家の外観と家具（見える物）、家訓（言っていること）、暗黙の当たり前（無意識）の3層",
+  "diff": {
+   "organizational_culture": "シャインは文化を捉えるモデル、組織文化は捉える対象そのもの",
+   "mckinsey_7s": "シャインは文化の深さの3層、7Sは組織全体の7要素の整合"
+  },
+  "steps": [
+   "人工物（目に見える表層）",
+   "標榜される価値観",
+   "基本的な前提認識（深層）"
   ]
  },
  {
@@ -1398,6 +1805,13 @@
    "political_awareness",
    "organizational_culture",
    "change_champion"
-  ]
+  ],
+  "gist": "組織図にない人のつながり",
+  "analogy": "会社の喫煙所やランチ仲間のつながり。役職と関係なく情報や影響力が流れる",
+  "diff": {
+   "political_awareness": "非公式組織はつながりそのもの、政治的認識はそれを読み取る力",
+   "organizational_culture": "非公式組織は人のつながり、組織文化は共有された価値観",
+   "change_champion": "非公式組織はつながり、チャンピオンはそれを生かして変革を広める人"
+  }
  }
 ]
